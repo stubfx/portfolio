@@ -32,7 +32,7 @@ if mode == 'hold':
     index = open(os.path.join(content, 'index.md')).read()
     for slug in slugs:  # "- [Title](work/slug.md): note" becomes "- Title: note", a planned card
         index = re.sub(rf'^- \[([^\]]+)\]\(work/{re.escape(slug)}\.md\):', r'- \1:', index, flags=re.M)
-        # a table row that links to it (the Generated section's production table) waits with it
+        # a table row that links to it waits with it
         index = re.sub(rf'^\|[^\n]*\]\(work/{re.escape(slug)}\.md\)[^\n]*\|\n', '', index, flags=re.M)
     open(os.path.join(content, 'index.md'), 'w').write(index)
     print('held:', ', '.join(slugs), f'({len(posters)} embed posters)')

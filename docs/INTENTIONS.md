@@ -121,7 +121,7 @@ History: v1 handwritten marks (dropped: I work digitally). v2 dense review layer
 
 Homepage (`index.md`), then cases in the Idea · Logic · Proof format:
 
-1. **Direction as code** (or the real equivalent): an agentic pipeline driven by a written art direction. (On the site as the first fully generated campaign, in `## Generated`; the real project would get its own case.)
+1. **Direction as code** (or the real equivalent): an agentic pipeline driven by a written art direction. (A planned slot on the site for now.)
 2. **Live, in the browser:** a luxury object I art-direct, running in real time, shown in footage. The point is the direction, not the product UI.
 3. **One frame:** an Unreal scene, moodboard to final light.
 4. **Procedural:** the intent first, then the graph.

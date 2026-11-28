@@ -18,11 +18,3 @@ test('entry splits the year from the title: a year, a span, an open span', () =>
   assert.equal(entry('Hired at IBM.'), null);
   assert.equal(entry('17: Short.'), null);
 });
-
-test('rows: a file list renders as a row of cards in ## Timeline and in ## Generated, nowhere else', async () => {
-  const { rowMask } = await import('../lib/timeline.mjs');
-  const { parse } = await import('../lib/parse.mjs');
-  const { blocks } = parse('# T\n\n> d\n\n## Timeline\n\n- [A](a.md): a.\n\n## Generated\n\n- [B](b.md): b.\n\n## Contact\n\n- [C](c.md): c.\n');
-  const files = blocks.map((b, k) => [b, k]).filter(([b]) => b.type === 'files').map(([, k]) => rowMask(blocks)[k]);
-  assert.deepEqual(files, [true, true, false]);
-});

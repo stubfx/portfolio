@@ -89,7 +89,7 @@ class Run:
 def shots(r):
     SHOTS.mkdir(parents=True, exist_ok=True)
     # the frame look in both themes; a case page is a world, seen as presented: no theme switch (DESIGN.md section 10)
-    for path, name, themes in (('/', 'home', ('day', 'night')), ('/about/', 'about', ('day', 'night')), ('/work/direction-as-code/', 'case', ('world',))):
+    for path, name, themes in (('/', 'home', ('day', 'night')), ('/about/', 'about', ('day', 'night')), ('/work/frammenti/', 'case', ('world',))):
         for w, h in VIEWS:
             for theme in themes:
                 ctx, pg = r.page(w, h, reduced_motion='reduce')
@@ -235,7 +235,7 @@ def nojs(r):
 @check
 def cls(r):
     for w, h in VIEWS:
-        for url in (r.dist + '/', r.dist + '/work/direction-as-code/'):
+        for url in (r.dist + '/', r.dist + '/work/frammenti/'):
             ctx, pg = r.page(w, h)
             pg.route('**/*.woff2', lambda route: (time.sleep(0.8), route.continue_()))
             pg.goto(url, wait_until='load')
@@ -414,12 +414,12 @@ GRAPH_STATE = """(() => { const g = document.querySelector('svg.graph'); if (!g)
 
 @check
 def graph(r):
-    url = r.dist + '/work/direction-as-code/'
+    url = r.dist + '/work/frammenti/'  # a world with a logic graph
     ctx, pg = r.page()
     pg.goto(url, wait_until='networkidle')
     before = pg.evaluate(GRAPH_STATE)
     if before is None:
-        r.fail('graph', 'no logic graph on /work/direction-as-code/')
+        r.fail('graph', 'no logic graph on /work/frammenti/')
         ctx.close()
         return
     if 'armed' not in before['cls'] or 'play' in before['cls'] or before['hidden'] == 0:

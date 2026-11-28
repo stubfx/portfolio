@@ -14,6 +14,7 @@ Before AI, a person who covered both the art and the engineering of a project wa
 
 At Accenture, in Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" sessions. I founded the gaming and streaming corner.
 
+- Direction as code: What if the art direction were the input, not the review?
 - Live, in the browser: A luxury object, directed and running in real time.
 - One frame: An Unreal scene, from moodboard to final light.
 - Procedural: The intent first, then the graph.
@@ -57,23 +58,6 @@ Mods got me in. No joke.
 ### 2015: First Arma 3 mod.
 
 High school, side projects, pocket money. It compiled.
-
-## Generated
-
-Fully generated campaigns, for agencies of the future that never sleep. One line of brief from me; agents made the rest: the brand, the idea, the identity, the films and the page, all as code. Invented brands, no clients. Each one says what it took.
-
-- [Direction as code](work/direction-as-code.md): One file plays a whole campaign while the agency sleeps.
-- [2bis](work/2bis.md): The hour the clocks go back happens twice. A festival for the second one.
-- [Say something](work/say-something.md): The launch of Tall Talk, an invented game your chat builds word by word.
-- [Ink for one letter](work/ink-for-one-letter.md): An invented maison launches a pen with ink for one letter, and draws one line around the world in a day.
-
-| Campaign | Brief to live | Agents' tokens |
-| --- | --- | --- |
-| [Direction as code](work/direction-as-code.md) | 2 h 36 min | 536,347 |
-| [2bis](work/2bis.md) | 2 h 03 min | 500,279 |
-| [Say something](work/say-something.md) | 2 h 03 min | 592,726 |
-| [Ink for one letter](work/ink-for-one-letter.md) | 2 h 36 min | 589,217 |
-| Average | 2 h 20 min | 554,642 |
 
 ## Now
 

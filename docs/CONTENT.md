@@ -35,7 +35,7 @@ Anything not on this list fails the build, so content can't drift. The build rep
 | A paragraph | Body text | Short. Lines join with a space: no hard line breaks |
 | `==One line.==` alone in a paragraph | The punch line, large, in Maroon | **At most one per page.** Not allowed inside a sentence |
 | `- item` / `1. item` | Lists | One level, no nesting. `*` and `+` bullets fail. No "**Label:** text" bullets: they read like a chat answer |
-| A file list (below) | The index, or a row of cards | Inside `## Timeline` or `## Generated`: a row of cards; anywhere else: the index table |
+| A file list (below) | The index, or a row of cards | Inside `## Timeline`: a row of cards; anywhere else: the index table |
 | A table | A table in the index's look | Every row has the header's number of columns |
 | `![alt](photo.jpg)` alone on a line | A full-width photo with its line as caption | Alt text required, written as a caption |
 | `![alt](image.png)` alone on a line | An image with transparency, kept | Only for masters with transparency (section 4) |
@@ -265,7 +265,7 @@ Accenture is always named with its branch: Accenture, in Accenture Song, the Acc
 
 | # | Case | Idea | Status |
 | --- | --- | --- | --- |
-| 01 | Direction as code | One file plays a whole campaign while the agency sleeps | Since 2026-11-28 a fully generated campaign, the first card of `## Generated` (not a case); the real agentic project, when it exists, gets its own slot |
+| 01 | Direction as code | What if the art direction were the input, not the review? | Planned: needs the real project (a fully generated version was built and removed on 2026-11-28; Luca: generated campaigns "truly show that ai is not ready to do everything alone") |
 | 02 | Live, in the browser | A luxury object, directed and running in real time | To capture |
 | 03 | One frame | An Unreal scene, from moodboard to final light | To capture |
 | 04 | Procedural | The intent first, then the graph | To capture |
