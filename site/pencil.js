@@ -79,14 +79,14 @@ if (!root.classList.contains('world') && matchMedia('(hover: hover) and (pointer
       // a jump or a pause starts a new line instead of a straight connector
       if (!prev || raw.t - prev.t > 90 || Math.hypot(raw.x - prev.x, raw.y - prev.y) > 160) {
         pen = { ...raw };
-        strokes.push([{ ...pen, w: 2 }]);
+        strokes.push([{ ...pen, w: 4 }]);
         continue;
       }
       pen.x += (raw.x - pen.x) * STEADY;
       pen.y += (raw.y - pen.y) * STEADY;
       const speed = Math.hypot(pen.x - prev.x, pen.y - prev.y) / Math.max(1, raw.t - prev.t);
       // a quick stroke lays down less graphite: thinner
-      s.push({ x: pen.x, y: pen.y, t: raw.t, w: Math.min(2.6, Math.max(1.1, 2.6 - speed * 0.5)) });
+      s.push({ x: pen.x, y: pen.y, t: raw.t, w: Math.min(5.2, Math.max(2.2, 5.2 - speed * 1)) }); // Luca: "2x thicker"
     }
     if (!frame) frame = requestAnimationFrame(draw);
   }, { passive: true });
