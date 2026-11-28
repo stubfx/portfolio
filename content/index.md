@@ -37,7 +37,7 @@ Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" s
 - Roma Game Jam: The identity of a game jam.
 - 3D: Renders and loops.
 - AI gallery: One look, held across a whole project.
-- Photoshop: Before and after.
+- [Photoshop](work/photoshop.md): Retouching and compositing, before and after. Someone had to hold the cape.
 
 ### 2021: Accenture.
 

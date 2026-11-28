@@ -1380,6 +1380,754 @@
       }
     }
   },
+  "work/photoshop/bay-1.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "551468003ff45635a38a36b94c83e672bdb922ed2f04925e7826f893bde41b84",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-1.750.avif",
+        "width": 750,
+        "bytes": 12552,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-1.jpg",
+        "width": 750,
+        "bytes": 26631,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/bay-2.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "cb32065349ebb2bd5b57347117fdf1bbd17767ae8cd12536b93b148432daecb9",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-2.750.avif",
+        "width": 750,
+        "bytes": 46636,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-2.jpg",
+        "width": 750,
+        "bytes": 81424,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/bay-3.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "b048398c0170e65f4db6e583f1b8fba014c8e723dca309df37369d52414662e7",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-3.750.avif",
+        "width": 750,
+        "bytes": 47526,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-3.jpg",
+        "width": 750,
+        "bytes": 82492,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/bay-4.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "dca153d1443e50b51426b2726ee6fd1f54f2a10f2eddb2e618c81106ae7a2b71",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-4.750.avif",
+        "width": 750,
+        "bytes": 47527,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-4.jpg",
+        "width": 750,
+        "bytes": 82496,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/bay-5.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "e7884238df677601e483d374aff7b7d1455fd5d4e1e5ca8c0c5ee2d94b98e135",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-5.750.avif",
+        "width": 750,
+        "bytes": 47416,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-5.jpg",
+        "width": 750,
+        "bytes": 82386,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/bay-6.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "fac4716214186df2d220a9dcf40903afea6983b43d737950583b12f06bc44933",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-6.750.avif",
+        "width": 750,
+        "bytes": 47651,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-6.jpg",
+        "width": 750,
+        "bytes": 82646,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/bay-7.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "ee1ca1b4e5c8da346fa7e151e6e049d0a05bbe7ce5c38983b3e0a5a10bcb9526",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-7.750.avif",
+        "width": 750,
+        "bytes": 44190,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-7.jpg",
+        "width": 750,
+        "bytes": 79209,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/bay-8.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "2edbeb87479ff9fde457adc7b8264207e872ed251d1ac7763d248966418eac45",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-8.750.avif",
+        "width": 750,
+        "bytes": 40344,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-8.jpg",
+        "width": 750,
+        "bytes": 73745,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/bay-9.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 470,
+    "master": "1a69eadeed5ce4c7d722dd1c23ce5ac313a808df77f6ceb7529ecb0835d43359",
+    "variants": [
+      {
+        "file": "work/photoshop/bay-9.750.avif",
+        "width": 750,
+        "bytes": 44169,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/bay-9.jpg",
+        "width": 750,
+        "bytes": 78608,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/desk.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1350,
+    "master": "74e522d0290cbf766214ddbefe1b6ed8f177134c0a5ef362dc02fb56bac528d2",
+    "variants": [
+      {
+        "file": "work/photoshop/desk.800.avif",
+        "width": 800,
+        "bytes": 16168,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/desk.1600.avif",
+        "width": 1600,
+        "bytes": 42686,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/desk.2400.avif",
+        "width": 2400,
+        "bytes": 89567,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/desk.800.jpg",
+        "width": 800,
+        "bytes": 45937,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/desk.1600.jpg",
+        "width": 1600,
+        "bytes": 158587,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/desk.jpg",
+        "width": 2400,
+        "bytes": 339558,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-1.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "64b23bf613ad046462d400e2bc96faad4f2a55e0fc0381b27c03c525dd4c9bcc",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-1.800.avif",
+        "width": 800,
+        "bytes": 882,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-1.1101.avif",
+        "width": 1101,
+        "bytes": 1072,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-1.800.jpg",
+        "width": 800,
+        "bytes": 6566,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-1.jpg",
+        "width": 1101,
+        "bytes": 10530,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-2.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "1e5c0eacaf22a61fe240f436c6c30541cc635e99689e6ef0aebf52b798a4ca22",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-2.800.avif",
+        "width": 800,
+        "bytes": 6739,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-2.1101.avif",
+        "width": 1101,
+        "bytes": 10937,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-2.800.jpg",
+        "width": 800,
+        "bytes": 25400,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-2.jpg",
+        "width": 1101,
+        "bytes": 42795,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-3.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "e5fe1faa87d39d0924f62aeb60efb57f2cdcb6c8ecb2c80521ba672c0aa6bc5a",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-3.800.avif",
+        "width": 800,
+        "bytes": 1217,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-3.1101.avif",
+        "width": 1101,
+        "bytes": 1569,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-3.800.jpg",
+        "width": 800,
+        "bytes": 7871,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-3.jpg",
+        "width": 1101,
+        "bytes": 12457,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-4.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "b3eb1775d87adba6531990218c0834700f9347a6938b5319a86585537cc8bb23",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-4.800.avif",
+        "width": 800,
+        "bytes": 8656,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-4.1101.avif",
+        "width": 1101,
+        "bytes": 13368,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-4.800.jpg",
+        "width": 800,
+        "bytes": 25298,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-4.jpg",
+        "width": 1101,
+        "bytes": 41577,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-5.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "3d9a0b171c5a4538873e215bb829fdc99c18fd01eb684d862500ae4204c3a028",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-5.800.avif",
+        "width": 800,
+        "bytes": 12203,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-5.1101.avif",
+        "width": 1101,
+        "bytes": 18573,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-5.800.jpg",
+        "width": 800,
+        "bytes": 30885,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-5.jpg",
+        "width": 1101,
+        "bytes": 50931,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-6.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "3a5f06fde08c3259688540f413466900bf92cd79f148fd5dacb36600de4c6dd1",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-6.800.avif",
+        "width": 800,
+        "bytes": 15028,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-6.1101.avif",
+        "width": 1101,
+        "bytes": 23585,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-6.800.jpg",
+        "width": 800,
+        "bytes": 35497,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-6.jpg",
+        "width": 1101,
+        "bytes": 59241,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-7.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "c96f8031aab749f3fc0542029cee99cfb1f74fdc8cd4b1ca802572bad5d6c7a4",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-7.800.avif",
+        "width": 800,
+        "bytes": 15916,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-7.1101.avif",
+        "width": 1101,
+        "bytes": 25127,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-7.800.jpg",
+        "width": 800,
+        "bytes": 35929,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-7.jpg",
+        "width": 1101,
+        "bytes": 59952,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-8.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "b76e2eba9334266abe5da24d93eee722e058217c3e5575e695ad899286e127ed",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-8.800.avif",
+        "width": 800,
+        "bytes": 16807,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-8.1101.avif",
+        "width": 1101,
+        "bytes": 26260,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-8.800.jpg",
+        "width": 800,
+        "bytes": 38515,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-8.jpg",
+        "width": 1101,
+        "bytes": 63013,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/exam-9.jpg": {
+    "kind": "photo",
+    "width": 1101,
+    "height": 632,
+    "master": "ac7b71ed4edb4d37a9a25f7a919d71c6dd3f5ea79c1e3b428721385262bf91a6",
+    "variants": [
+      {
+        "file": "work/photoshop/exam-9.800.avif",
+        "width": 800,
+        "bytes": 18858,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-9.1101.avif",
+        "width": 1101,
+        "bytes": 29987,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/exam-9.800.jpg",
+        "width": 800,
+        "bytes": 42467,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/exam-9.jpg",
+        "width": 1101,
+        "bytes": 70237,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/firebird.jpg": {
+    "kind": "photo",
+    "width": 1394,
+    "height": 784,
+    "master": "7bbc08cd338ec7409888975db84beb2525b5cbc93ccb7a576b7e64ada46f1054",
+    "variants": [
+      {
+        "file": "work/photoshop/firebird.800.avif",
+        "width": 800,
+        "bytes": 12928,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/firebird.1394.avif",
+        "width": 1394,
+        "bytes": 25702,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/firebird.800.jpg",
+        "width": 800,
+        "bytes": 42070,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/firebird.jpg",
+        "width": 1394,
+        "bytes": 94050,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/portrait-after.jpg": {
+    "kind": "photo",
+    "width": 843,
+    "height": 1262,
+    "master": "c8478b01b01d8dec751bc10254d4bb72333c7d3d2437238d6cd5745f6e69d962",
+    "variants": [
+      {
+        "file": "work/photoshop/portrait-after.800.avif",
+        "width": 800,
+        "bytes": 44580,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/portrait-after.843.avif",
+        "width": 843,
+        "bytes": 48914,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/portrait-after.800.jpg",
+        "width": 800,
+        "bytes": 141391,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/portrait-after.jpg",
+        "width": 843,
+        "bytes": 155933,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/portrait-before.jpg": {
+    "kind": "photo",
+    "width": 843,
+    "height": 1262,
+    "master": "bc7c7d4fc5892f263470adcdafbdcc44d62730734746bf3b8455b098799a3684",
+    "variants": [
+      {
+        "file": "work/photoshop/portrait-before.800.avif",
+        "width": 800,
+        "bytes": 40428,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/portrait-before.843.avif",
+        "width": 843,
+        "bytes": 44525,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/portrait-before.800.jpg",
+        "width": 800,
+        "bytes": 132461,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/portrait-before.jpg",
+        "width": 843,
+        "bytes": 146107,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/tiger.jpg": {
+    "kind": "photo",
+    "width": 1398,
+    "height": 786,
+    "master": "163a1718241cd6333d91b97c3c0dfc9c5fdbfd0f18342469bac58e6e64992b6d",
+    "variants": [
+      {
+        "file": "work/photoshop/tiger.800.avif",
+        "width": 800,
+        "bytes": 27253,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/tiger.1398.avif",
+        "width": 1398,
+        "bytes": 64865,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/tiger.800.jpg",
+        "width": 800,
+        "bytes": 73021,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/tiger.jpg",
+        "width": 1398,
+        "bytes": 189469,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/window.jpg": {
+    "kind": "photo",
+    "width": 1744,
+    "height": 948,
+    "master": "2c3bae302be2a45ef3c6e48ecce22ac6c5e7976696660c4e6559a28bcd4b3270",
+    "variants": [
+      {
+        "file": "work/photoshop/window.800.avif",
+        "width": 800,
+        "bytes": 18383,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/window.1600.avif",
+        "width": 1600,
+        "bytes": 44505,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/window.1744.avif",
+        "width": 1744,
+        "bytes": 46826,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/window.800.jpg",
+        "width": 800,
+        "bytes": 54805,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/window.1600.jpg",
+        "width": 1600,
+        "bytes": 150995,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/window.jpg",
+        "width": 1744,
+        "bytes": 167614,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/witch-after.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1800,
+    "master": "45bea000306b1769332b303decbf71e4378a20ea00bd83d350de9cb94f2d65c8",
+    "variants": [
+      {
+        "file": "work/photoshop/witch-after.800.avif",
+        "width": 800,
+        "bytes": 56294,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/witch-after.1200.avif",
+        "width": 1200,
+        "bytes": 100730,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/witch-after.800.jpg",
+        "width": 800,
+        "bytes": 153632,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/witch-after.jpg",
+        "width": 1200,
+        "bytes": 298065,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/photoshop/witch-before.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1798,
+    "master": "2ff752787c20e187dab0be4e62b28a50e932d1d6264eb1fa35f011d87706ddba",
+    "variants": [
+      {
+        "file": "work/photoshop/witch-before.800.avif",
+        "width": 800,
+        "bytes": 19859,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/witch-before.1200.avif",
+        "width": 1200,
+        "bytes": 36828,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/photoshop/witch-before.800.jpg",
+        "width": 800,
+        "bytes": 80615,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/photoshop/witch-before.jpg",
+        "width": 1200,
+        "bytes": 147343,
+        "type": "image/jpeg"
+      }
+    ]
+  },
   "work/pieux-etablissements/construction.png": {
     "kind": "photo",
     "width": 1236,
