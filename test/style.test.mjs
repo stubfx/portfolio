@@ -85,3 +85,13 @@ test('the margin label: fixed at the middle of the left margin, reading upward, 
   assert.match(src, /@media \(max-width:1099px\)\{[^}]*\.here\{display:none\}/);
   assert.match(src, /@media print\{[^}]*\.here/);
 });
+
+test('print marks frame the margin label: registration, process chips and a black ramp, trim marks; frame pages, wide screens, never printed', () => {
+  assert.match(rule('html:not(.world) body::before'), /mask:url\("data:image\/svg\+xml/); // the registration mark, in the marker grey
+  const chips = rule('html:not(.world) body::after');
+  for (const c of ['#00aeef', '#ec008c', '#fff200', '#000']) assert.ok(chips.includes(c), c);
+  assert.match(rule('html:not(.world) main::before'), /position:fixed/); // the trim marks
+  const src = fs.readFileSync('site/style.css', 'utf8');
+  assert.match(src, /@media \(max-width:1099px\)\{[^}]*body::before[^}]*display:none/);
+  assert.match(src, /@media print\{[^}]*html:not\(\.world\) body::before/);
+});

@@ -17,6 +17,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   pencil    the mouse leaves graphite on the paper that fades to nothing; no pencil on touch, with reduced motion, on a world
   here      the margin label names the section you're in, centred in the left margin, clear of the markers; none below
             1100 px or on a world
+  marks     the print marks sit on the margin label's axis at 1440; none below 1100 px or on a world
   header    the file bar is the same on a world page (a hostile one in the fixture) as on the homepage: type, size, layout, on top
   words     no word splits across two lines (Luca: "alexand - er") in any heading, punch line, quote or text, at 360 to 1920 px;
             breaking at a hyphen, dash or slash is fine
@@ -453,6 +454,33 @@ def here(r):
         st = pg.evaluate(HERE)
         if st and st['shown']:
             r.fail('here', f'{name}: there should be no label')
+        ctx.close()
+
+
+MARKS = """(() => { const reg = getComputedStyle(document.body, '::before'), chips = getComputedStyle(document.body, '::after');
+  const label = document.querySelector('.here')?.getBoundingClientRect();
+  return { reg: reg.display !== 'none' && reg.content !== 'none', chips: chips.display !== 'none' && chips.content !== 'none',
+    regAxis: parseFloat(reg.left) + parseFloat(reg.width) / 2, chipsAxis: parseFloat(chips.left) + parseFloat(chips.width) / 2,
+    labelAxis: label ? label.left + label.width / 2 : null }; })()"""
+
+
+@check
+def marks(r):
+    ctx, pg = r.page(1440, 900)
+    pg.goto(r.dist + '/', wait_until='networkidle')
+    pg.wait_for_timeout(400)
+    m = pg.evaluate(MARKS)
+    if not (m['reg'] and m['chips']):
+        r.fail('marks', f'no print marks at 1440: {m}')
+    elif m['labelAxis'] is not None and (abs(m['regAxis'] - m['labelAxis']) > 1 or abs(m['chipsAxis'] - m['labelAxis']) > 1):
+        r.fail('marks', f'off the label axis: {m}')
+    ctx.close()
+    for name, w, path in [('1000 px', 1000, '/')] + [('a world', 1440, u.replace(r.dist, '')) for u in r.dist_pages if '/work/frammenti/' in u]:
+        ctx, pg = r.page(w, 900)
+        pg.goto(r.dist + path, wait_until='networkidle')
+        m = pg.evaluate(MARKS)
+        if m['reg'] or m['chips']:
+            r.fail('marks', f'{name}: there should be no print marks')
         ctx.close()
 
 

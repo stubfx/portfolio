@@ -29,6 +29,7 @@ Night values were set in OKLCH at hue 60 (tune there, not in hex): paper L 0.215
 
 - Black is for the main text in most cases. Not black: machine output and secondary text (`--grey`), syntax markers (`--mk`), the punch line (`--red`).
 - The punch line colour (Maroon by day, coral red by night) appears only in the punch line (one per page) and on link hover. Never on buttons, borders or decoration.
+- The print marks' process chips (section 8) are the one other colour, at 6 px, in the margin.
 - Images and video keep their own colours: they are content, not chrome.
 - No other colours in the UI.
 
@@ -145,6 +146,10 @@ On the frame pages the mouse draws (Luca: "make the mouse cursor draw like a pen
 ### The margin label
 
 On the frame pages, the name of the section you're in sits at the middle of the left margin (Luca: "on the left side, on the center of the screen just leave the name of the section we are on, change it with a simple very very sweep animation"). `site/here.js`: written as Markdown, `## Timeline` (the page's `# Title` above the first section), JetBrains Mono 12 px in `--mk`, set vertically and reading upward. A heading counts once its top passes 45% of the screen. A new name sweeps in along the line while the old one sweeps out ahead of it (0.45 s, easing out); with reduced motion it simply changes. From 1100 px wide, centred in the free margin, clear of the hanging markers; never printed; `aria-hidden` (the headings are the real navigation).
+
+### Print marks
+
+On the frame pages the margin label is framed by a printer's marks (Luca: "support the text on the left with some print markings such as the black reference for print and the basic cmyk colors"), all on the label's axis and fixed with it: a registration mark near the top (22 px, `--mk`); at the bottom the process chips, cyan `#00aeef`, magenta `#ec008c`, yellow `#fff200`, black `#000`, then a black tint ramp at 75, 50, 25 and 10% (white tints by night), each chip 6 px; and hairline trim marks closing the column at the top and bottom. The chips are the frame's only colour besides the punch line: a deliberate exception, kept tiny. CSS only (`body::before`, `body::after`, `main::before`, `main::after`); from 1100 px, never on a world, never printed.
 
 ## 9. Motion
 
