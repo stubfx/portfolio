@@ -403,7 +403,7 @@ def pencil(r):
     ink = pg.evaluate(PENCIL_INK)
     if not ink:
         r.fail('pencil', f'a mouse stroke left no graphite ({ink})')
-    pg.wait_for_timeout(3600)
+    pg.wait_for_timeout(6800)  # a mark lasts 6 s
     if pg.evaluate(PENCIL_INK):
         r.fail('pencil', 'the stroke did not fade away')
     ctx.close()

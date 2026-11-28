@@ -1,6 +1,6 @@
 // The pencil (docs/DESIGN.md section 8): the mouse draws graphite on the paper, behind the text; it scrolls with the
 // page and fades from its tail. Smooth curves through every sample; a paper-tooth texture. Mouse only; decorative.
-const LIFE = 3000;   // ms a mark lasts
+const LIFE = 6000;   // ms a mark lasts (Luca: "2x")
 const STEADY = 0.4;  // how far each sample moves the tip toward the mouse (1: no steadying)
 const root = document.documentElement;
 
