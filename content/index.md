@@ -77,6 +77,6 @@ AI is a tool, not a goal. It makes me faster. It doesn't decide what's good. [Mo
 
 ---
 
-<!-- Draft: the academy pages are being written, one by one. Direction as code is a sample. -->
+<!-- Direction as code is a sample. The academy pages are real: fifteen projects, each its own world. -->
 
 <!-- This page is a markdown file. People read it here. Agents read the same words at /index.md and /llms.txt. -->

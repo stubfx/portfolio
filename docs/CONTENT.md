@@ -267,7 +267,7 @@ From the Career project's profile doc (the source of truth): modder since 2015; 
 | 02 | Live, in the browser | A luxury object, directed and running in real time | To capture |
 | 03 | One frame | An Unreal scene, from moodboard to final light | To capture |
 | 04 | Procedural | The intent first, then the graph | To capture |
-| 05 | The academy (2022–2025 in the timeline) | Fifteen projects, one page each | Frammenti, WAYLAY and Bricks of the Future written; the rest one by one |
+| 05 | The academy (2022–2025 in the timeline) | Fifteen projects, one page each | All fifteen written, each its own world (DESIGN.md section 10), art-directed from its Readymag page |
 
 Three real cases retire the WIP banner: the first three academy pages do it.
 
