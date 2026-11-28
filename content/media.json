@@ -31,6 +31,1005 @@
     },
     "sample": true
   },
+  "work/3d/audience-close.jpg": {
+    "kind": "photo",
+    "width": 722,
+    "height": 722,
+    "master": "93be45f36d1e2df8a25da896f9469a04a2bff96c67403abe1ede080e4e763c79",
+    "variants": [
+      {
+        "file": "work/3d/audience-close.722.avif",
+        "width": 722,
+        "bytes": 18733,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/audience-close.jpg",
+        "width": 722,
+        "bytes": 63696,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/audience-floor.jpg": {
+    "kind": "photo",
+    "width": 722,
+    "height": 722,
+    "master": "444e07cbe23af06c8bae27568fb3f385b64de6e0691a293dce0087e943750cdc",
+    "variants": [
+      {
+        "file": "work/3d/audience-floor.722.avif",
+        "width": 722,
+        "bytes": 23082,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/audience-floor.jpg",
+        "width": 722,
+        "bytes": 69791,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/audience-grid.jpg": {
+    "kind": "photo",
+    "width": 722,
+    "height": 722,
+    "master": "97dcaab2af05abc5a073b4c30d948dfee20898e4a7f6befd2dc3ae9c0e7b3891",
+    "variants": [
+      {
+        "file": "work/3d/audience-grid.722.avif",
+        "width": 722,
+        "bytes": 10027,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/audience-grid.jpg",
+        "width": 722,
+        "bytes": 37676,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/audience-orange.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 2134,
+    "master": "e341b89bbed0a56d0a9ea7c348e586d2282c3b3fe1e3f98e794c4c56ada74f29",
+    "variants": [
+      {
+        "file": "work/3d/audience-orange.800.avif",
+        "width": 800,
+        "bytes": 36625,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/audience-orange.1200.avif",
+        "width": 1200,
+        "bytes": 50220,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/audience-orange.800.jpg",
+        "width": 800,
+        "bytes": 142418,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/audience-orange.jpg",
+        "width": 1200,
+        "bytes": 218041,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/box-lid.jpg": {
+    "kind": "photo",
+    "width": 1180,
+    "height": 664,
+    "master": "29317cb24fda7ee72d8979b78184de4b68565dcc553e838cb6a4ddb0de2185b8",
+    "variants": [
+      {
+        "file": "work/3d/box-lid.800.avif",
+        "width": 800,
+        "bytes": 20942,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/box-lid.1180.avif",
+        "width": 1180,
+        "bytes": 30863,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/box-lid.800.jpg",
+        "width": 800,
+        "bytes": 61063,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/box-lid.jpg",
+        "width": 1180,
+        "bytes": 102681,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/box-logo.jpg": {
+    "kind": "photo",
+    "width": 1180,
+    "height": 1180,
+    "master": "d4797de8812f3ee91877e8c2795cb567b3559e6bf018683aae9ed0f5ba03767a",
+    "variants": [
+      {
+        "file": "work/3d/box-logo.800.avif",
+        "width": 800,
+        "bytes": 10674,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/box-logo.1180.avif",
+        "width": 1180,
+        "bytes": 15348,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/box-logo.800.jpg",
+        "width": 800,
+        "bytes": 45268,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/box-logo.jpg",
+        "width": 1180,
+        "bytes": 73829,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/box-name.jpg": {
+    "kind": "photo",
+    "width": 1180,
+    "height": 1180,
+    "master": "e34a483994ee204bcdc412298930fc99dc4d4bab9e20fde2c0f3379a22059c36",
+    "variants": [
+      {
+        "file": "work/3d/box-name.800.avif",
+        "width": 800,
+        "bytes": 21701,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/box-name.1180.avif",
+        "width": 1180,
+        "bytes": 35801,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/box-name.800.jpg",
+        "width": 800,
+        "bytes": 64579,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/box-name.jpg",
+        "width": 1180,
+        "bytes": 114092,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/box-sentence.jpg": {
+    "kind": "photo",
+    "width": 1180,
+    "height": 664,
+    "master": "6e8fc9f3cb550c7542cf0e79b3934b14259d8e9f87922e63f85b2bd90109b171",
+    "variants": [
+      {
+        "file": "work/3d/box-sentence.800.avif",
+        "width": 800,
+        "bytes": 16442,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/box-sentence.1180.avif",
+        "width": 1180,
+        "bytes": 24358,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/box-sentence.800.jpg",
+        "width": 800,
+        "bytes": 48290,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/box-sentence.jpg",
+        "width": 1180,
+        "bytes": 81457,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/clay-console.jpg": {
+    "kind": "photo",
+    "width": 560,
+    "height": 560,
+    "master": "6b8e5aea2bc81d7dc8baba5bf33d76c886a6532b2b0791950237978a6a564cdc",
+    "variants": [
+      {
+        "file": "work/3d/clay-console.560.avif",
+        "width": 560,
+        "bytes": 3416,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/clay-console.jpg",
+        "width": 560,
+        "bytes": 16271,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/clay-dial.jpg": {
+    "kind": "photo",
+    "width": 440,
+    "height": 440,
+    "master": "95b36fb250d5a4df1a32dadc04003ac8f5e364b5ad04f0a2783e24638e21e71d",
+    "variants": [
+      {
+        "file": "work/3d/clay-dial.440.avif",
+        "width": 440,
+        "bytes": 2205,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/clay-dial.jpg",
+        "width": 440,
+        "bytes": 9810,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/clay-faders.jpg": {
+    "kind": "photo",
+    "width": 560,
+    "height": 560,
+    "master": "76edd002539f12fadf279cc5d728636816fddca2131b2b04d13248d58e3afefb",
+    "variants": [
+      {
+        "file": "work/3d/clay-faders.560.avif",
+        "width": 560,
+        "bytes": 2249,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/clay-faders.jpg",
+        "width": 560,
+        "bytes": 11878,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/clay-keys.jpg": {
+    "kind": "photo",
+    "width": 478,
+    "height": 478,
+    "master": "1058d68e3e214f814ba510c4eabd34a1013284c274a194d6abbe7b0ee191bf32",
+    "variants": [
+      {
+        "file": "work/3d/clay-keys.478.avif",
+        "width": 478,
+        "bytes": 4949,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/clay-keys.jpg",
+        "width": 478,
+        "bytes": 21922,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/controls.jpg": {
+    "kind": "photo",
+    "width": 885,
+    "height": 884,
+    "master": "e59523e105720431bfe47e1759bd80088831e96dcd743511f6f63bcbef17a7ec",
+    "variants": [
+      {
+        "file": "work/3d/controls.800.avif",
+        "width": 800,
+        "bytes": 10979,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/controls.885.avif",
+        "width": 885,
+        "bytes": 11710,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/controls.800.jpg",
+        "width": 800,
+        "bytes": 56210,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/controls.jpg",
+        "width": 885,
+        "bytes": 63948,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/cross-soft.mp4": {
+    "kind": "video",
+    "width": 1000,
+    "height": 1000,
+    "duration": 4.96,
+    "audio": false,
+    "master": "aa68af241f4291f5064a5ca896560fe1320e7cfc8cf80ba7b03654a7474ec180",
+    "posterAt": 1,
+    "variants": [
+      {
+        "file": "work/3d/cross-soft.av1.mp4",
+        "bytes": 314407,
+        "type": "video/mp4; codecs=\"av01.0.05M.08\""
+      },
+      {
+        "file": "work/3d/cross-soft.mp4",
+        "bytes": 851335,
+        "type": "video/mp4; codecs=\"avc1.640020\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/cross-soft.jpg",
+        "bytes": 33205
+      },
+      "avif": {
+        "file": "work/3d/cross-soft.avif",
+        "bytes": 8844
+      }
+    }
+  },
+  "work/3d/cross.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 5,
+    "audio": false,
+    "master": "29187e3cf4e65b5d5d93f42a341479e84653fcac1c7d1ffa379e8ea141eb02d3",
+    "posterAt": 1,
+    "variants": [
+      {
+        "file": "work/3d/cross.av1.mp4",
+        "bytes": 1105537,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/3d/cross.mp4",
+        "bytes": 2553143,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/cross.jpg",
+        "bytes": 93028
+      },
+      "avif": {
+        "file": "work/3d/cross.avif",
+        "bytes": 36169
+      }
+    }
+  },
+  "work/3d/cubes-render.mp4": {
+    "kind": "video",
+    "width": 1080,
+    "height": 1920,
+    "duration": 4.17,
+    "audio": false,
+    "master": "2b493821b19ae123bd9c8bf60cdf4a42295c78d4d4671f226b3aa857db585496",
+    "posterAt": 2,
+    "variants": [
+      {
+        "file": "work/3d/cubes-render.av1.mp4",
+        "bytes": 192116,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/3d/cubes-render.mp4",
+        "bytes": 585576,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/cubes-render.jpg",
+        "bytes": 111396
+      },
+      "avif": {
+        "file": "work/3d/cubes-render.avif",
+        "bytes": 19363
+      }
+    }
+  },
+  "work/3d/cubes-viewport.mp4": {
+    "kind": "video",
+    "width": 1080,
+    "height": 1920,
+    "duration": 4.17,
+    "audio": false,
+    "master": "4e7370db8f6ba6b7965ea214948417bc0b0796b8f22499b2d70ae2b405914105",
+    "posterAt": 2,
+    "variants": [
+      {
+        "file": "work/3d/cubes-viewport.av1.mp4",
+        "bytes": 203077,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/3d/cubes-viewport.mp4",
+        "bytes": 205258,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/cubes-viewport.jpg",
+        "bytes": 138243
+      },
+      "avif": {
+        "file": "work/3d/cubes-viewport.avif",
+        "bytes": 25448
+      }
+    }
+  },
+  "work/3d/dial.jpg": {
+    "kind": "photo",
+    "width": 920,
+    "height": 920,
+    "master": "11257c5485a9c04c8a7c2baa0a927d244b4b901566133c486715440fec1180a8",
+    "variants": [
+      {
+        "file": "work/3d/dial.800.avif",
+        "width": 800,
+        "bytes": 8166,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/dial.920.avif",
+        "width": 920,
+        "bytes": 9382,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/dial.800.jpg",
+        "width": 800,
+        "bytes": 44491,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/dial.jpg",
+        "width": 920,
+        "bytes": 53864,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/faders.jpg": {
+    "kind": "photo",
+    "width": 946,
+    "height": 946,
+    "master": "ae3a984421eba66f8a3b5a349e159958d11327eb778d8b42f1f062177a667f46",
+    "variants": [
+      {
+        "file": "work/3d/faders.800.avif",
+        "width": 800,
+        "bytes": 9293,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/faders.946.avif",
+        "width": 946,
+        "bytes": 10908,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/faders.800.jpg",
+        "width": 800,
+        "bytes": 49043,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/faders.jpg",
+        "width": 946,
+        "bytes": 61345,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/gallery.jpg": {
+    "kind": "photo",
+    "width": 1209,
+    "height": 680,
+    "master": "cc42610542792613b69a4264a9e2dedf858d50ba5463635e4996f80dd773f256",
+    "variants": [
+      {
+        "file": "work/3d/gallery.800.avif",
+        "width": 800,
+        "bytes": 3937,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gallery.1209.avif",
+        "width": 1209,
+        "bytes": 6106,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gallery.800.jpg",
+        "width": 800,
+        "bytes": 15086,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/gallery.jpg",
+        "width": 1209,
+        "bytes": 27151,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/gap-1.jpg": {
+    "kind": "photo",
+    "width": 1182,
+    "height": 666,
+    "master": "0370c98a70816d250370681b0259dfac50c773d7093c2ab693c036e1e1d75f58",
+    "variants": [
+      {
+        "file": "work/3d/gap-1.800.avif",
+        "width": 800,
+        "bytes": 13001,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gap-1.1182.avif",
+        "width": 1182,
+        "bytes": 19424,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gap-1.800.jpg",
+        "width": 800,
+        "bytes": 46420,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/gap-1.jpg",
+        "width": 1182,
+        "bytes": 76710,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/gap-2.jpg": {
+    "kind": "photo",
+    "width": 1182,
+    "height": 666,
+    "master": "956f1b4f27688b0de84c708c72e699e5c63739f771541ce0032ee63d15154a7e",
+    "variants": [
+      {
+        "file": "work/3d/gap-2.800.avif",
+        "width": 800,
+        "bytes": 14063,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gap-2.1182.avif",
+        "width": 1182,
+        "bytes": 20371,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gap-2.800.jpg",
+        "width": 800,
+        "bytes": 49944,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/gap-2.jpg",
+        "width": 1182,
+        "bytes": 81427,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/gap-3.jpg": {
+    "kind": "photo",
+    "width": 1209,
+    "height": 680,
+    "master": "05b98fbb9f222a554ce1e81fb8e9df8f4cbbd8c1b5a937f04dfb0bb20fc9c922",
+    "variants": [
+      {
+        "file": "work/3d/gap-3.800.avif",
+        "width": 800,
+        "bytes": 13056,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gap-3.1209.avif",
+        "width": 1209,
+        "bytes": 19585,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gap-3.800.jpg",
+        "width": 800,
+        "bytes": 44212,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/gap-3.jpg",
+        "width": 1209,
+        "bytes": 75176,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/gap-4.jpg": {
+    "kind": "photo",
+    "width": 1209,
+    "height": 680,
+    "master": "4d3de830b917b5f7a241a4e2b6db45df0f661ae06efccc0aad8e1172175c006a",
+    "variants": [
+      {
+        "file": "work/3d/gap-4.800.avif",
+        "width": 800,
+        "bytes": 29073,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gap-4.1209.avif",
+        "width": 1209,
+        "bytes": 44607,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/gap-4.800.jpg",
+        "width": 800,
+        "bytes": 80919,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/gap-4.jpg",
+        "width": 1209,
+        "bytes": 140622,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/grid-render.mp4": {
+    "kind": "video",
+    "width": 1280,
+    "height": 720,
+    "duration": 11,
+    "audio": false,
+    "master": "68d7d60ce8dbf92c3cc5b8cb522f4ed32877f00ad922dd0d0f0c7d543c380256",
+    "posterAt": 6,
+    "variants": [
+      {
+        "file": "work/3d/grid-render.av1.mp4",
+        "bytes": 1021770,
+        "type": "video/mp4; codecs=\"av01.0.05M.08\""
+      },
+      {
+        "file": "work/3d/grid-render.mp4",
+        "bytes": 2445401,
+        "type": "video/mp4; codecs=\"avc1.64001f\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/grid-render.jpg",
+        "bytes": 94842
+      },
+      "avif": {
+        "file": "work/3d/grid-render.avif",
+        "bytes": 26538
+      }
+    }
+  },
+  "work/3d/grid-viewport.mp4": {
+    "kind": "video",
+    "width": 1280,
+    "height": 720,
+    "duration": 11,
+    "audio": false,
+    "master": "15df6b70f74883360774b86fc36343a91ea80c0c27c816cbe2414a1692d50b96",
+    "posterAt": 3,
+    "variants": [
+      {
+        "file": "work/3d/grid-viewport.av1.mp4",
+        "bytes": 1036449,
+        "type": "video/mp4; codecs=\"av01.0.05M.08\""
+      },
+      {
+        "file": "work/3d/grid-viewport.mp4",
+        "bytes": 2083663,
+        "type": "video/mp4; codecs=\"avc1.64001f\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/grid-viewport.jpg",
+        "bytes": 153217
+      },
+      "avif": {
+        "file": "work/3d/grid-viewport.avif",
+        "bytes": 49269
+      }
+    }
+  },
+  "work/3d/lives.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1290,
+    "master": "a8f9bdaf786aacb7b0cdf65db39a56244fe12d02ace20c04583a042309a106d8",
+    "variants": [
+      {
+        "file": "work/3d/lives.800.avif",
+        "width": 800,
+        "bytes": 1588,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/lives.1600.avif",
+        "width": 1600,
+        "bytes": 2580,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/lives.2400.avif",
+        "width": 2400,
+        "bytes": 3495,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/lives.800.jpg",
+        "width": 800,
+        "bytes": 6706,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/lives.1600.jpg",
+        "width": 1600,
+        "bytes": 16801,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/lives.jpg",
+        "width": 2400,
+        "bytes": 30489,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/marble.jpg": {
+    "kind": "photo",
+    "width": 2190,
+    "height": 2190,
+    "master": "0b5d006ad3b56bd2c8912d33e210cb97b3fe2a34b4d47506ba2853471e1a548a",
+    "variants": [
+      {
+        "file": "work/3d/marble.800.avif",
+        "width": 800,
+        "bytes": 21936,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/marble.1600.avif",
+        "width": 1600,
+        "bytes": 86427,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/marble.2190.avif",
+        "width": 2190,
+        "bytes": 154878,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/marble.800.jpg",
+        "width": 800,
+        "bytes": 51707,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/marble.1600.jpg",
+        "width": 1600,
+        "bytes": 206217,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/marble.jpg",
+        "width": 2190,
+        "bytes": 380662,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/pit.jpg": {
+    "kind": "photo",
+    "width": 1209,
+    "height": 680,
+    "master": "0e6fccdac8573a245eb7521d254bbff1060f10ea74d400d88c738ff2c90831ad",
+    "variants": [
+      {
+        "file": "work/3d/pit.800.avif",
+        "width": 800,
+        "bytes": 15393,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/pit.1209.avif",
+        "width": 1209,
+        "bytes": 22319,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/pit.800.jpg",
+        "width": 800,
+        "bytes": 42894,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/pit.jpg",
+        "width": 1209,
+        "bytes": 71058,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/theatre.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1920,
+    "duration": 4.17,
+    "audio": false,
+    "master": "2bb9b61142406fd2884a5bf5da2a0be2568fc0dea2696f426a5c014dbae108c1",
+    "posterAt": 2.2,
+    "variants": [
+      {
+        "file": "work/3d/theatre.av1.mp4",
+        "bytes": 299177,
+        "type": "video/mp4; codecs=\"av01.0.12M.08\""
+      },
+      {
+        "file": "work/3d/theatre.mp4",
+        "bytes": 293188,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/theatre.jpg",
+        "bytes": 177376
+      },
+      "avif": {
+        "file": "work/3d/theatre.avif",
+        "bytes": 42343
+      }
+    }
+  },
+  "work/3d/torus.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 6.25,
+    "audio": false,
+    "master": "acbb921ecfde7181fc5bc32ed9e5ab4e8f16527bd0ccd160e18c1545f5e8179d",
+    "posterAt": 1.2,
+    "variants": [
+      {
+        "file": "work/3d/torus.av1.mp4",
+        "bytes": 1908499,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/3d/torus.mp4",
+        "bytes": 2012746,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/torus.jpg",
+        "bytes": 81742
+      },
+      "avif": {
+        "file": "work/3d/torus.avif",
+        "bytes": 19646
+      }
+    }
+  },
+  "work/3d/visitor.jpg": {
+    "kind": "photo",
+    "width": 1920,
+    "height": 1080,
+    "master": "7f34cff4a1dd10e2199cda3afa07436739ed044cb0b8b144f333c77206ec92a7",
+    "variants": [
+      {
+        "file": "work/3d/visitor.800.avif",
+        "width": 800,
+        "bytes": 9593,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/visitor.1600.avif",
+        "width": 1600,
+        "bytes": 21184,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/visitor.1920.avif",
+        "width": 1920,
+        "bytes": 25690,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/3d/visitor.800.jpg",
+        "width": 800,
+        "bytes": 32838,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/visitor.1600.jpg",
+        "width": 1600,
+        "bytes": 89975,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/3d/visitor.jpg",
+        "width": 1920,
+        "bytes": 114154,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/3d/walker.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1920,
+    "duration": 8.29,
+    "audio": false,
+    "master": "73584d295eb2e5e3a8be8b1251af5b9ec42834e16ee7a69cc15fe7898d62970e",
+    "posterAt": 2,
+    "variants": [
+      {
+        "file": "work/3d/walker.av1.mp4",
+        "bytes": 106833,
+        "type": "video/mp4; codecs=\"av01.0.12M.08\""
+      },
+      {
+        "file": "work/3d/walker.mp4",
+        "bytes": 1102849,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/3d/walker.jpg",
+        "bytes": 39184
+      },
+      "avif": {
+        "file": "work/3d/walker.avif",
+        "bytes": 3192
+      }
+    }
+  },
   "work/bilbo/clouds.png": {
     "kind": "photo",
     "width": 800,

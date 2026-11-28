@@ -35,7 +35,7 @@ Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" s
 - [Vessel](work/vessel.md): Twenty One Pilots' obsession, on repeat.
 - TAPE: Run the loop, break the loop.
 - Roma Game Jam: The identity of a game jam.
-- 3D: Renders and loops.
+- [3D](work/3d.md): Nothing here was photographed. Renders and loops, grey first.
 - AI gallery: One look, held across a whole project.
 - [Photoshop](work/photoshop.md): Retouching and compositing, before and after. Someone had to hold the cape.
 
