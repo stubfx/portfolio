@@ -21,6 +21,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
 """
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -88,7 +89,8 @@ def shots(r):
                 if theme == 'night':
                     pg.click('#t-night')
                 r.scroll_through(pg)
-                pg.evaluate("Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))])")
+                # wait for fonts and for the images that loaded; lazy ones off to the side (a row's far cards) never will
+                pg.evaluate("Promise.race([Promise.all([document.fonts.ready, ...[...document.images].filter(i => i.complete).map(i => i.decode().catch(() => {}))]), new Promise(r => setTimeout(r, 5000))])")
                 pg.screenshot(path=SHOTS / f'{name}-{w}-{theme}.png', full_page=True)
                 ctx.close()
 
@@ -440,6 +442,8 @@ def main(names):
     finally:
         dist.terminate()
         fix.terminate()
+        shutil.rmtree(dist_dir, ignore_errors=True)
+        shutil.rmtree(fix_dir, ignore_errors=True)
     for f in r.failures:
         print(f'  {f}')
     sys.exit(1 if r.failures else 0)
