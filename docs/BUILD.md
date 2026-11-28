@@ -81,7 +81,7 @@ Every URL is root-relative; absolute URLs use `https://lucamolluso.com`.
 2. **Validate** (any failure stops the build; every problem is reported at once as `file:line: message`): the Markdown subset; one H1 first, then the description; at most one punch line; no inline `==`; non-empty alt text; supported media only, each in the manifest; every manifest file present with its recorded size; no media file missing from the manifest; budgets; embed hosts and posters; every internal link and anchor resolves; `log` lines well formed, and their hashes real on pages that aren't sample; file names.
 3. Render each file into `site/template.html`; write `dist/<path>/index.html`; copy the raw `.md` next to it.
 4. Write `llms.txt`, `llms-full.txt`, `sitemap.xml`, `robots.txt`, `404.html`.
-5. Copy `site/` assets to `/assets/`, every file the manifest lists, each world (its `world.css` wrapped in `@layer world{…}`, its script, its fonts and their licences), and `static/`.
+5. Copy `site/` assets to `/assets/`, every file the manifest lists, each world (its `world.css` wrapped in `@layer world{…}`, without its comments, its script, its fonts and their licences), and `static/`.
 6. Write `.nojekyll`.
 
 ## 5. Renderer

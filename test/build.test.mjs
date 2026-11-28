@@ -202,7 +202,7 @@ test('the banner calls the content sample only while a page is sample', async ()
 });
 
 test('a page with a world: its stylesheet in the world layer, its fonts preloaded, its colours, its script; other pages untouched', async () => {
-  const css = ':root{--paper:#0a0a0a;--ink:#ffffff}\n@font-face{font-family:W;src:url("fonts/w.woff2") format("woff2")}\nh1{font-family:W}\n';
+  const css = ':root{--paper:#0a0a0a;--ink:#ffffff}\n/* the world\'s notes:\n   kept in the source, not shipped */\n@font-face{font-family:W;src:url("fonts/w.woff2") format("woff2")}\n\nh1{font-family:W}\n';
   const w = fixture({ 'work/a/world.css': css, 'work/a/world.js': 'export {};\n', 'work/a/fonts/w.woff2': bytes(7), 'work/a/fonts/ofl.txt': 'licence' });
   const res = await run(w);
   assert.equal(res.ok, true, JSON.stringify(res.problems));
@@ -215,7 +215,7 @@ test('a page with a world: its stylesheet in the world layer, its fonts preloade
   assert.match(html, /<script type="module" src="\/work\/a\/world\.js"><\/script>/);
   assert.match(html, /<main class="page" id="page"><header class="s" data-s="intro"><h1 id="a">/);
   assert.match(html, /<figure data-m="p">/);
-  assert.equal(read(w, 'work/a/world.css'), `@layer world{\n${css.trimEnd()}\n}\n`);
+  assert.equal(read(w, 'work/a/world.css'), '@layer world{\n:root{--paper:#0a0a0a;--ink:#ffffff}\n@font-face{font-family:W;src:url("fonts/w.woff2") format("woff2")}\nh1{font-family:W}\n}\n');
   for (const f of ['fonts/w.woff2', 'fonts/ofl.txt', 'world.js']) assert.ok(fs.existsSync(path.join(w, 'dist/work/a', f)), f);
   const now = read(w, 'now/index.html');
   assert.doesNotMatch(now, /class="world"|world\.css|world\.js|<header class="s"/);
