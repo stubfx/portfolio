@@ -1,0 +1,274 @@
+/* Philadelphia: the presentation board, rebuilt for the web. Philadelphia blue, cream piped across it in a fat script,
+   blue cards you only see by their shadow, and a ribbon of cream cheese with a hand. Spec: world.md.
+   Grid lines in the sections: 1 full-start, 2 c-start, n+1 = start of column n, 14 c-end, 15 full-end. Phone first. */
+@font-face{font-family:"Oleo Script";src:url(fonts/oleo-script-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Nunito fallback";src:local("Arial"),local("Liberation Sans"),local("Arimo");size-adjust:103.21%;ascent-override:97.95%;descent-override:34.20%;line-gap-override:0%}
+@font-face{font-family:"Oleo fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:700;size-adjust:86.8%;ascent-override:115.7%;descent-override:43.7%;line-gap-override:0%}
+
+:root{
+--paper:#104098;--ink:#ffffff;--mk:#b4c4e8;--line:#2a55a6;--bar:rgba(16,64,152,.92);
+--blue:#104098;      /* the board's blue: the page */
+--deep:#033898;      /* the print blue: the film's frame, the book's pages */
+--off:#f7f7f7;       /* the board's other half: the book's world */
+--navy:#0c2c78;      /* text on the off-white */
+--note:#3c4f86;      /* captions on the off-white */
+--soft:#dce4f6;      /* small text on the blues */
+--bevel:#8798c6;--bevel-hi:#b7c3e0;--drop:rgba(2,14,52,.55);
+--cream:linear-gradient(176deg,#fff 0 46%,#eef1f8 64%,#d3dbee 100%);
+--ink-blue:linear-gradient(176deg,#3a6ad0 0 30%,#1648b0 55%,#0c378f 100%);
+--script:"Oleo Script","Oleo fallback",Georgia,serif;
+--text:"Nunito","Nunito fallback",Arial,sans-serif;
+--mono:"JetBrains Mono","JetBrains Mono fallback",ui-monospace,monospace;
+--side:clamp(16px,5vw,96px);
+--gap:clamp(12px,1.7vw,24px);
+--card:clamp(18px,2vw,30px);   /* card corner */
+--pad:clamp(16px,3vw,56px);    /* card padding beyond the text */
+}
+html,body{background:var(--blue)}
+body{font-family:var(--text);color:#fff}
+::selection{background:#fff;color:var(--blue)}
+/* the ribbon's stipple: the grain stays, soft-light so it speckles the blue and the white alike */
+#grain{opacity:.075;mix-blend-mode:soft-light}
+
+/* ---------- the plate: sections edge to edge, 12 columns inside (1224 px at most) ---------- */
+.page{max-width:none;margin:0;padding:0}
+.s{--on:#fff;position:relative;display:grid;align-content:start;column-gap:var(--gap);row-gap:clamp(18px,2vw,30px);
+grid-template-columns:[full-start] minmax(var(--side),1fr) [c-start] repeat(12,minmax(0,80px)) [c-end] minmax(var(--side),1fr) [full-end];
+padding-block:clamp(64px,8vw,144px);background:var(--blue);color:var(--on);overflow-x:clip;view-timeline:--sec block}
+.s>*{grid-column:c;min-width:0;margin:0}
+.s .mk{display:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* ---------- type ---------- */
+/* the piped cream: Oleo Script, white with a cool shade inside, a bevel and a soft blue drop, like the deck's titles */
+.s h1,.s h2{font-family:var(--script);font-weight:700;letter-spacing:0;overflow-wrap:normal;text-wrap:balance;margin:0;color:#fff;
+background:var(--cream);background:var(--cream) 0 0/100% 1lh repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+filter:drop-shadow(0 .024em 0 var(--bevel-hi)) drop-shadow(0 .05em 0 var(--bevel)) drop-shadow(0 .11em .09em var(--drop))}
+.s h2{font-size:clamp(46px,6.6vw,108px);line-height:1}
+.s p,.s li{font:400 clamp(18px,calc(1.1vw + 6px),24px)/1.45 var(--text);letter-spacing:0;max-width:34em;text-wrap:pretty;overflow-wrap:normal}
+.s strong{font-weight:800}
+.s a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+.s a:hover{text-decoration-thickness:2px}
+p.punch{font:700 clamp(30px,3.7vw,60px)/1.06 var(--script);max-width:16em;text-wrap:balance;color:#fff;
+text-shadow:0 .03em 0 var(--bevel-hi),0 .06em 0 var(--bevel),0 .12em .12em var(--drop)}
+p.punch mark{background:none;color:inherit}
+
+/* captions: the alt as a small note under the picture; the ![](path) goes */
+.s figure{margin:0;position:relative;display:flex;flex-direction:column}
+.s figcaption{order:2;font-size:0;line-height:0;margin:12px 0 0;max-width:none}
+.s figcaption .alt{display:block;max-width:40ch;font:400 clamp(14px,.95vw,15px)/1.45 var(--text);color:var(--soft)}
+.s img{background:none}
+.s figure.narrow{max-width:none}
+
+/* ---------- 1 · the board: blue | the book on its ribbon | white ---------- */
+header.s{padding:0;row-gap:0;column-gap:0;grid-template-columns:[full-start] var(--side) [c-start] minmax(0,1fr) [c-end] var(--side) [full-end];grid-template-rows:auto auto auto}
+/* the white half: from the middle of the picture to the right edge, then the whole width under it */
+header.s::before{content:"";grid-row:2;grid-column:full;margin-left:50%;background:var(--off)}
+header.s::after{content:"";grid-row:3;grid-column:full;background:var(--off)}
+[data-s=intro]>h1{grid-area:1/c;position:relative;z-index:2;padding:clamp(44px,8vw,96px) 0 clamp(28px,4vw,48px);
+--S:clamp(46px,13.2vw,120px);font-size:calc(var(--S) * .62);line-height:1;background:none;-webkit-text-fill-color:#fff}
+[data-s=intro]>h1 strong{display:block;font-weight:700;font-size:calc(1em / .62);line-height:.98}
+[data-s=intro]>h1 strong:first-of-type{margin-left:.42em}
+[data-s=intro]>h1 strong:last-of-type{margin-left:-.06em;background:var(--cream);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* invisible: the page's own blue, there only by its outline and its shadow */
+[data-s=intro]>h1 strong:first-of-type{-webkit-text-fill-color:var(--blue);-webkit-text-stroke:.05em #fff;paint-order:stroke fill}
+figure[data-m=cover]{--sizes:"(min-width:1200px) 40vw, (min-width:700px) 640px, 122vw"}
+figure[data-m=hand]{--sizes:"(min-width:1200px) 42vw, (min-width:700px) 72vw, 125vw"}
+[data-s=intro]>figure{grid-area:2/full;position:static;z-index:1;overflow:hidden}
+[data-s=intro]>figure picture{width:122%;max-width:none;margin-left:-11%}
+[data-s=intro]>figure figcaption{position:absolute;z-index:2;left:var(--side);bottom:clamp(28px,4vw,44px);margin:0;max-width:calc(100% - 2 * var(--side))}
+[data-s=intro]>figure figcaption .alt{color:var(--note);font-size:13px;max-width:36ch}
+[data-s=intro]>blockquote{grid-area:3/c;position:relative;z-index:2;margin:0;padding:clamp(28px,5vw,48px) 0 calc(clamp(28px,4vw,44px) + 6.5rem);
+font:600 clamp(19px,2.4vw,24px)/1.34 var(--text);color:var(--navy);max-width:22em;text-wrap:pretty}
+
+/* ---------- 2 · the case film: the film's blue frame is the section's blue ---------- */
+[data-s=the-case-film]{background:var(--deep);padding-block:clamp(48px,6vw,112px)}
+[data-s=the-case-film]>h2{grid-row:1;justify-self:center;text-align:center;font-size:clamp(46px,7vw,124px)}
+[data-s=the-case-film]>figure{grid-row:2;grid-column:full}
+[data-s=the-case-film] figcaption{padding-inline:var(--side)}
+[data-s=the-case-film]:has(.embed.playing)>h2{visibility:hidden}
+.embed{background:var(--deep)}
+/* the play mark sits in the ring of the frame */
+.embed .play{left:21.875%;top:37.5%;width:12%;aspect-ratio:1;padding:0;font-size:0;background:none;border-radius:50%}
+.embed .play::after{content:"";position:absolute;left:56%;top:50%;translate:-50% -50%;border-style:solid;border-color:transparent transparent transparent #fff;
+border-width:clamp(11px,1.9vw,30px) 0 clamp(11px,1.9vw,30px) clamp(17px,3.1vw,50px);filter:drop-shadow(0 3px 0 var(--bevel)) drop-shadow(0 8px 10px var(--drop));transition:scale .18s cubic-bezier(.34,1.7,.64,1)}
+.embed:hover .play,.embed:focus-visible .play{background:none}
+.embed:hover .play::after,.embed:focus-visible .play::after{scale:1.2}
+.embed .tag{font:600 12px/1 var(--text);background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:6px 10px;right:14px;bottom:12px}
+[data-s=the-case-film] figcaption .alt{max-width:none}
+
+/* ---------- 3 · invisible: a blue card on blue, there only by its shadow; the hand reaches in ---------- */
+/* ---------- 4 · seen, it sells: the first white card ---------- */
+:is([data-s=invisible],[data-s=seen-it-sells]){grid-template-rows:repeat(5,auto)}
+:is([data-s=invisible],[data-s=seen-it-sells])::before{content:"";grid-column:c;border-radius:var(--card);background:var(--blue);
+box-shadow:0 40px 80px -24px rgba(2,14,52,.62),0 12px 26px -8px rgba(2,14,52,.32)}
+:is([data-s=invisible],[data-s=seen-it-sells])>*{position:relative;z-index:1;padding-inline:16px}
+[data-s=invisible]::before{grid-row:1/6}
+[data-s=invisible]>h2{-webkit-text-fill-color:var(--blue);-webkit-text-stroke:.045em #fff;paint-order:stroke fill;background:none;padding-top:clamp(28px,3.4vw,56px)}
+[data-s=invisible]>h2{grid-row:1}
+[data-s=invisible]>p:nth-of-type(1){grid-row:2}
+[data-s=invisible]>p:nth-of-type(2){grid-row:3}
+[data-s=invisible]>p:nth-of-type(3){grid-row:4}
+[data-s=invisible]>p.punch{grid-row:5;padding-bottom:clamp(32px,3.6vw,60px);margin-top:clamp(4px,1vw,16px)}
+[data-s=invisible]>figure{grid-row:6;grid-column:c-start/full-end;z-index:2;padding:0;margin-top:clamp(-72px,-6vw,-40px)}
+[data-s=invisible]>figure picture{width:125%;max-width:none;scale:-1 1}
+[data-s=invisible]>figure figcaption{padding-right:var(--side);align-self:flex-end;margin-top:0}
+[data-s=invisible]>figure figcaption .alt{max-width:24ch;text-align:right}
+[data-s=seen-it-sells]{padding-top:0}
+[data-s=seen-it-sells]::before{grid-row:1/5;background:#fff}
+[data-s=seen-it-sells]>*{color:var(--navy)}
+[data-s=seen-it-sells]>h2{grid-row:1;justify-self:center;text-align:center;padding-top:clamp(36px,4vw,64px);
+background-image:var(--ink-blue);filter:drop-shadow(0 .03em 0 #08286a) drop-shadow(0 .1em .08em rgba(16,64,152,.28))}
+[data-s=seen-it-sells]>p{justify-self:center;text-align:center}
+[data-s=seen-it-sells]>p:first-of-type{grid-row:2}
+[data-s=seen-it-sells]>ul{grid-row:3;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.4vw,40px);margin:clamp(8px,1.4vw,20px) 0}
+[data-s=seen-it-sells] li{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;max-width:none;font-size:clamp(16px,calc(.7vw + 7px),19px);line-height:1.38;color:var(--navy)}
+[data-s=seen-it-sells] li strong{font:700 clamp(50px,min(14vw,6vw + 22px),112px)/1 var(--script);letter-spacing:-.01em;margin-bottom:.1em;color:var(--blue);
+text-shadow:0 .025em 0 #0a2f7d,0 .1em .09em rgba(16,64,152,.25)}
+[data-s=seen-it-sells]>p:last-of-type{grid-row:4;font:800 clamp(20px,calc(1.3vw + 6px),30px)/1.25 var(--text);max-width:24em;color:var(--blue);padding-bottom:clamp(36px,4vw,64px);text-wrap:balance}
+
+/* ---------- 5, 6, 7 · the book's world: the board's white half ---------- */
+:is([data-s=philly-d-autore],[data-s=give-it-a-hand],[data-s=off-the-page]){background:var(--off);--on:var(--navy)}
+:is([data-s=philly-d-autore],[data-s=give-it-a-hand],[data-s=off-the-page])>h2{background-image:var(--ink-blue);
+filter:drop-shadow(0 .03em 0 #08286a) drop-shadow(0 .1em .08em rgba(16,64,152,.25))}
+:is([data-s=philly-d-autore],[data-s=give-it-a-hand],[data-s=off-the-page]) figcaption .alt{color:var(--note)}
+[data-s=philly-d-autore] strong{font:700 1.18em/1 var(--script);color:var(--blue)}
+[data-s=give-it-a-hand]{padding-top:clamp(24px,4vw,64px)}
+[data-s=off-the-page]{padding-top:clamp(40px,6vw,96px)}
+/* the spreads lie on a table: a little turned, their own shadow under them */
+figure:is([data-m=cheesecakes],[data-m=appetizer],[data-m=soups-salads],[data-m=craving]){width:min(100%,500px);justify-self:center}
+figure[data-m=soups-salads]{width:min(100%,700px)}
+figure:is([data-m=cheesecakes],[data-m=appetizer],[data-m=soups-salads],[data-m=craving]) picture{rotate:var(--r,0deg);filter:drop-shadow(0 18px 24px rgba(12,44,120,.16))}
+figure[data-m=cheesecakes]{--r:-3deg}
+figure[data-m=appetizer]{--r:3deg}
+figure[data-m=soups-salads]{--r:-2deg}
+figure[data-m=craving]{--r:2.5deg}
+figure:is([data-m=soups-salads],[data-m=craving]){margin-top:clamp(-40px,-3vw,-16px)}
+figure[data-m=website]{width:min(100%,960px);justify-self:center}
+figure[data-m=website] picture{filter:drop-shadow(0 24px 34px rgba(12,44,120,.2))}
+/* the references: three phones in a row */
+figure[data-m^=story-] picture{rotate:var(--r);filter:drop-shadow(0 16px 22px rgba(12,44,120,.2))}
+figure[data-m=story-chef]{--r:-3deg;grid-row:5;grid-column:c-start/6}
+figure[data-m=story-dumpling]{--r:1.5deg;grid-row:5;grid-column:6/10;margin-top:24px}
+figure[data-m=story-cookbook]{--r:-1deg;grid-row:5;grid-column:10/c-end}
+figure[data-m^=story-] figcaption{display:none}
+
+/* ---------- 8 · two names, one dish: the exchange, drawn ---------- */
+[data-s=two-names-one-dish]{background:var(--deep)}
+[data-s=two-names-one-dish]>h2{justify-self:center;text-align:center}
+[data-s=two-names-one-dish]>p{justify-self:center;text-align:center;max-width:30em}
+[data-s=two-names-one-dish]>p:nth-of-type(2){font:700 clamp(28px,3.4vw,56px)/1.08 var(--script);max-width:15em;text-wrap:balance;
+text-shadow:0 .03em 0 var(--bevel-hi),0 .06em 0 var(--bevel),0 .12em .12em var(--drop)}
+.s .code{grid-column:full;justify-self:center;width:min(calc(100% - 20px),760px);margin:clamp(8px,1.5vw,24px) 0}
+.s .code .fence{display:none}
+.graph{width:100%;margin:0;--g-me:#fff;--g-m:#b9c8ee;--g-lane:#a3b5e3;--g-w:1.6;
+--g-a0:#fdaa00;--g-a1:#ffffff;--g-a2:#7fd36b;--g-a3:#f2ebde;--g-a4:#ff7a6b;--g-a5:#8fc3ff}
+.graph text{font-family:var(--mono)}
+.graph text.lane{font-weight:700}
+/* --- becomes a short dash of piped cream */
+.s .hr{font-size:0;color:transparent;justify-self:center;width:72px;height:12px;border-radius:99px;margin-top:clamp(32px,5vw,72px);
+background:linear-gradient(180deg,#fff 30%,#d3dbee);box-shadow:0 3px 0 var(--bevel),0 8px 12px var(--drop)}
+[data-s=two-names-one-dish]>p:last-of-type{font:400 15px/1.5 var(--text);color:var(--soft);text-shadow:none}
+
+/* the file's history, on the film's blue */
+.status{max-width:none;margin:0;padding:22px var(--side) 40px;background:var(--deep);border-top:1px solid #1d4aa6;font:400 13px/1.5 var(--text);color:var(--soft)}
+.status b{font-weight:700;color:#fff}
+.status a{color:#fff}
+
+/* ---------- MID (700 px and up) ---------- */
+@media (min-width:700px){
+[data-s=intro]>h1{--S:clamp(46px,11vw,120px)}
+[data-s=intro]>figure{justify-self:center;width:min(100%,640px);overflow:visible}
+[data-s=intro]>figure picture{width:100%;margin:0}
+[data-s=the-case-film]>figure{grid-column:c}
+[data-s=the-case-film] figcaption{padding-inline:0}
+:is([data-s=invisible],[data-s=seen-it-sells])::before{margin-inline:calc(-1 * var(--pad))}
+:is([data-s=invisible],[data-s=seen-it-sells])>*{padding-inline:0}
+[data-s=invisible]>figure{grid-column:5/full-end}
+[data-s=invisible]>figure picture{width:110%}
+[data-s=seen-it-sells]>ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure[data-m^=story-] figcaption{display:block}
+figure[data-m^=story-] figcaption .alt{font-size:13px}
+}
+
+/* ---------- WIDE (1200 px and up): the board side by side, the cards beside the hand, the spreads in a pile ---------- */
+@media (min-width:1200px){
+header.s{--h:clamp(560px,46vw,1180px);--fw:calc(var(--h) * .8356);
+grid-template-columns:[full-start] var(--side) [h-start] minmax(0,1fr) [f-start] var(--fw) [f-end q-start] minmax(0,.5fr) [q-end] var(--side) [full-end];
+grid-template-rows:var(--h)}
+header.s::before{grid-row:1;grid-column:f-start/full-end;margin-left:calc(var(--fw) * .5)}
+header.s::after{display:none}
+[data-s=intro]>h1{grid-area:1/h;align-self:center;padding:0 0 .2em;--S:clamp(64px,calc((100vw - 2 * var(--side) - var(--fw)) / 8.4),150px)}
+[data-s=intro]>blockquote{grid-area:1/q;align-self:center;margin:0 0 0 clamp(20px,2.2vw,44px);padding:0;font-size:clamp(18px,1.32vw,25px);max-width:15em}
+[data-s=intro]>figure{grid-area:1/f;width:auto;height:var(--h)}
+[data-s=intro]>figure picture,[data-s=intro]>figure img{height:100%;width:100%;object-fit:cover}
+[data-s=intro]>figure figcaption{left:auto;right:var(--side);bottom:clamp(20px,2.4vw,40px);width:calc((100% - 2 * var(--side) - var(--fw)) / 3 - clamp(20px,2.2vw,44px))}
+[data-s=intro]>figure figcaption .alt{font-size:clamp(13px,.85vw,14px)}
+
+[data-s=the-case-film]>h2{grid-row:1;grid-column:7/c-end;align-self:center;z-index:2;pointer-events:none}
+[data-s=the-case-film]>figure{grid-row:1}
+
+[data-s=invisible]::before{grid-column:c-start/10}
+[data-s=invisible]>:is(h2,p){grid-column:c-start/10}
+[data-s=invisible]>figure{grid-column:10/full-end;grid-row:1/6;align-self:center;margin:0 0 0 -3vw}
+[data-s=invisible]>figure picture{width:calc(100% + 6vw)}
+[data-s=invisible]>figure figcaption{align-self:flex-start;padding:0 0 0 18%}
+[data-s=invisible]>figure figcaption .alt{text-align:left}
+[data-s=seen-it-sells]>ul{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:clamp(0px,1vw,16px)}
+
+[data-s=philly-d-autore]{grid-template-rows:auto auto auto auto 1fr}
+[data-s=philly-d-autore]>h2{grid-column:c-start/9}
+[data-s=philly-d-autore]>p{grid-column:c-start/8}
+[data-s=philly-d-autore]>figure{grid-column:9/c-end;grid-row:1/-1;align-self:center;justify-self:end}
+
+[data-s=give-it-a-hand]{grid-template-rows:auto auto 1fr auto}
+[data-s=give-it-a-hand]>h2{grid-row:1;grid-column:c-start/8}
+[data-s=give-it-a-hand]>p{grid-row:2;grid-column:c-start/7}
+figure[data-m=appetizer]{grid-row:1/4;grid-column:8/c-end;align-self:start;justify-self:end;margin-top:clamp(0px,1vw,16px)}
+figure[data-m=soups-salads]{grid-row:3/5;grid-column:c-start/8;align-self:end;justify-self:start;margin-top:clamp(16px,3vw,48px);z-index:2}
+figure[data-m=craving]{grid-row:4/6;grid-column:9/c-end;justify-self:end;margin-top:-7vw;z-index:3}
+
+[data-s=off-the-page]{grid-template-rows:auto auto 1fr auto}
+[data-s=off-the-page]>h2{grid-row:1;grid-column:c-start/7}
+[data-s=off-the-page]>p:first-of-type{grid-row:2;grid-column:c-start/6}
+figure[data-m=website]{grid-row:1/4;grid-column:7/c-end;align-self:center}
+[data-s=off-the-page]>p:nth-of-type(2){grid-row:4;grid-column:c-start/8;align-self:center}
+figure[data-m=story-chef]{grid-row:4;grid-column:8/10;margin-top:clamp(32px,4vw,72px)}
+figure[data-m=story-dumpling]{grid-row:4;grid-column:10/12;margin-top:clamp(56px,6vw,112px)}
+figure[data-m=story-cookbook]{grid-row:4;grid-column:12/c-end;margin-top:clamp(32px,4vw,72px)}
+}
+
+/* Windows high contrast drops background images: the piped type falls back to plain text */
+@media (forced-colors:active){
+.s h1,.s h2,[data-s=intro]>h1 strong{background:none;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;filter:none}
+}
+
+/* ---------- motion: scrubbed by the scroll, short and punchy; nothing moves with reduced motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+[data-s=intro]>h1 strong:last-of-type{animation:pipe .9s cubic-bezier(.3,.8,.3,1) .25s both}
+@supports (animation-timeline:view()){
+  [data-s=invisible]::before{animation:lift linear both;animation-timeline:--sec;animation-range:entry 10% cover 40%}
+  [data-s=invisible]>figure picture{animation:reach linear both;animation-timeline:--sec;animation-range:entry 0% cover 45%}
+  .s:not(header)>h2{animation:pipe linear both;animation-timeline:view();animation-range:entry 25% cover 30%}
+  figure:is([data-m=cheesecakes],[data-m=appetizer],[data-m=soups-salads],[data-m=craving]) picture{animation:drop linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  [data-s=seen-it-sells] li strong{animation:pop linear both;animation-timeline:view();animation-range:entry 15% cover 30%}
+}
+}
+@keyframes pipe{from{clip-path:inset(-30% 100% -45% -12%)}to{clip-path:inset(-30% -12% -45% -12%)}}
+@keyframes lift{from{box-shadow:0 0 0 -4px rgba(2,14,52,0),0 0 0 0 rgba(2,14,52,0)}}
+@keyframes reach{from{translate:24% 8%;rotate:-6deg}}
+@keyframes drop{from{translate:0 -48px;rotate:calc(var(--r,0deg) + 7deg);scale:1.07}}
+@keyframes pop{from{scale:.55;opacity:.2}}
+
+/* review fixes, 2026-11-28 */
+/* 1. Off the page, without the three stories: the second paragraph joins the first, beside the website */
+@media (min-width:1200px){
+[data-s=off-the-page]{grid-template-rows:auto auto auto 1fr}
+[data-s=off-the-page]>p:nth-of-type(2){grid-row:3;grid-column:c-start/6;align-self:start}
+figure[data-m=website]{grid-row:1/5}
+}
+/* 2. Phone and mid: the spreads stack without covering the caption above them */
+@media (max-width:1199px){
+figure:is([data-m=soups-salads],[data-m=craving]){margin-top:8px}
+}

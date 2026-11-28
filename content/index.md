@@ -28,7 +28,7 @@ Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" s
 - [Bricks of the Future](work/bricks-of-the-future.md): A LEGO and OpenAI museum where your sentence goes home as a box of bricks.
 - [Bilbo](work/bilbo.md): An audiobook app for a break from reality. The more you listen, the more you earn.
 - [Interstellar credits](work/interstellar-credits.md): What if Kubrick had shot Interstellar in 1968? The opening titles, in 44 seconds.
-- Philadelphia: From invisible to indispensable, on street-food menus.
+- [Philadelphia](work/philadelphia.md): From invisible to indispensable: a recipe book the street-food cooks would sign.
 - [Yahoo, all you can eat](work/yahoo.md): A brand everyone uses and nobody sees, served as fast food.
 - Sguardi: A magazine about Rome's smallest gestures.
 - [Pieux Établissements](work/pieux-etablissements.md): One arch for five churches and thirteen palaces in Rome.

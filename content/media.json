@@ -2751,6 +2751,176 @@
       }
     ]
   },
+  "work/philadelphia/appetizer.png": {
+    "kind": "photo",
+    "width": 462,
+    "height": 328,
+    "master": "98ff86033680a68fdec5df3ec679bc0efbf6809e7be43af718b040f7d799970d",
+    "variants": [
+      {
+        "file": "work/philadelphia/appetizer.462.webp",
+        "width": 462,
+        "bytes": 20686,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/appetizer.png",
+        "width": 462,
+        "bytes": 180213,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/philadelphia/cheesecakes.png": {
+    "kind": "photo",
+    "width": 462,
+    "height": 328,
+    "master": "fea47ac27def1465d2d384cdd3ff7a9aa2a9c7abb10331c807c9eaec57aa6e59",
+    "variants": [
+      {
+        "file": "work/philadelphia/cheesecakes.462.webp",
+        "width": 462,
+        "bytes": 32946,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/cheesecakes.png",
+        "width": 462,
+        "bytes": 277726,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/philadelphia/cover.jpg": {
+    "kind": "photo",
+    "width": 940,
+    "height": 1126,
+    "master": "caa9ea8f6789daf2c331bf4c8a60a11cce478e925535c9433ee88f3b2f28d66e",
+    "variants": [
+      {
+        "file": "work/philadelphia/cover.800.avif",
+        "width": 800,
+        "bytes": 21623,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/philadelphia/cover.940.avif",
+        "width": 940,
+        "bytes": 25879,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/philadelphia/cover.800.jpg",
+        "width": 800,
+        "bytes": 81749,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/philadelphia/cover.jpg",
+        "width": 940,
+        "bytes": 102480,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/philadelphia/craving.png": {
+    "kind": "photo",
+    "width": 462,
+    "height": 328,
+    "master": "ed7799514a2047442a3c313136d3c70ba5b6e1ea56cea32f5212ebea3ade283c",
+    "variants": [
+      {
+        "file": "work/philadelphia/craving.462.webp",
+        "width": 462,
+        "bytes": 32180,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/craving.png",
+        "width": 462,
+        "bytes": 246786,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/philadelphia/hand.png": {
+    "kind": "photo",
+    "width": 800,
+    "height": 560,
+    "master": "2d91e2e4f6b2b7eb200364a8565c0faea6846ca454339b264297ba1138babb79",
+    "variants": [
+      {
+        "file": "work/philadelphia/hand.800.webp",
+        "width": 800,
+        "bytes": 49500,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/hand.1600.webp",
+        "width": 1600,
+        "bytes": 157756,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/hand.1650.webp",
+        "width": 1650,
+        "bytes": 137312,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/hand.png",
+        "width": 800,
+        "bytes": 291040,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/philadelphia/soups-salads.png": {
+    "kind": "photo",
+    "width": 756,
+    "height": 538,
+    "master": "68df91d2eeac6e54d391987f9a5ba6731217759af7c389ca65ea5a4a5e2a0f93",
+    "variants": [
+      {
+        "file": "work/philadelphia/soups-salads.757.webp",
+        "width": 757,
+        "bytes": 44996,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/soups-salads.png",
+        "width": 757,
+        "bytes": 470083,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/philadelphia/website.png": {
+    "kind": "photo",
+    "width": 958,
+    "height": 620,
+    "master": "891a7410a8241a1ea83005b1aa09ff65a49e126aaef87974ea02b4f1c9397709",
+    "variants": [
+      {
+        "file": "work/philadelphia/website.800.webp",
+        "width": 800,
+        "bytes": 36338,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/website.959.webp",
+        "width": 959,
+        "bytes": 47980,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/philadelphia/website.png",
+        "width": 959,
+        "bytes": 509451,
+        "type": "image/png"
+      }
+    ]
+  },
   "work/photoshop/bay-1.jpg": {
     "kind": "photo",
     "width": 750,
@@ -4547,6 +4717,38 @@
         "file": "work/vimeo-1101196112.jpg",
         "width": 1872,
         "bytes": 102814,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vimeo-1101651354.jpg": {
+    "kind": "photo",
+    "width": 1280,
+    "height": 720,
+    "master": "114e86cbd63c24f6765b7a3e9791bab7ee4012f91060ad47408b32ee36f9ecca",
+    "variants": [
+      {
+        "file": "work/vimeo-1101651354.800.avif",
+        "width": 800,
+        "bytes": 2650,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vimeo-1101651354.1280.avif",
+        "width": 1280,
+        "bytes": 3674,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vimeo-1101651354.800.jpg",
+        "width": 800,
+        "bytes": 13054,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vimeo-1101651354.jpg",
+        "width": 1280,
+        "bytes": 19644,
         "type": "image/jpeg"
       }
     ]
