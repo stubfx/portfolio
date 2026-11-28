@@ -169,9 +169,9 @@ one line of brief ────────▶ the builder: a territory
 | Record | Value |
 | --- | --- |
 | Human input | Luca's brief, one line, quoted above |
-| Wall clock, from brief to live | {wall} |
-| Agents' time | {agent_time} |
-| Agents' tokens | {tokens} |
+| Wall clock, from brief to live | 2 h 03 min |
+| Agents' time | 1 h 39 min (one creative director: 96 min to make it, 3 min to check the build) |
+| Agents' tokens | 592,726 |
 
 The builder's own tokens aren't metered, so they aren't in the count.
 

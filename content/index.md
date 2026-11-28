@@ -68,8 +68,9 @@ Fully generated campaigns, for agencies of the future that never sleep. One line
 
 | Campaign | Brief to live | Agents' tokens |
 | --- | --- | --- |
-| [2bis](work/2bis.md) | {wall} | {tokens} |
-| [Say something](work/say-something.md) | {wall} | {tokens} |
+| [2bis](work/2bis.md) | 2 h 03 min | 500,279 |
+| [Say something](work/say-something.md) | 2 h 03 min | 592,726 |
+| Average | 2 h 03 min | 546,502 |
 
 ## Now
 

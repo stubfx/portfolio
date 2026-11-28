@@ -147,9 +147,9 @@ Four weeks, from a clock that looks wrong to a bell that rings twice.
 | What | How much |
 | --- | --- |
 | Human input | Luca's brief, one line: "overkill creative. whenever a video animation is needed, go flat animation" |
-| Wall clock, from brief to live | {wall} |
-| Agents' time | {agent_time} |
-| Agents' tokens | {tokens} |
+| Wall clock, from brief to live | 2 h 03 min |
+| Agents' time | 1 h 11 min (one creative director: 64 min to make it, 8 min to check the build) |
+| Agents' tokens | 500,279 |
 | Not counted | The builder's own tokens: the main session isn't metered |
 
 ```logic
