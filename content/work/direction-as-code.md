@@ -191,7 +191,7 @@ Each of [the campaigns](../index.md#generated) started the same way, from its ow
 | What | How much |
 | --- | --- |
 | Human input | Luca's brief, two lines: "direction as code should change and i expect you to go creative. overkill creative." |
-| Wall clock, from brief to live | 2 h 35 min |
+| Wall clock, from brief to live | 2 h 36 min |
 | Agents' time | 1 h 58 min (one creative director: 111 min to make it, 7 min to check the build) |
 | Agents' tokens | 536,347 |
 | Not counted | The builder's own tokens: the main session isn't metered |

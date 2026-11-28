@@ -69,11 +69,11 @@ Fully generated campaigns, for agencies of the future that never sleep. One line
 
 | Campaign | Brief to live | Agents' tokens |
 | --- | --- | --- |
-| [Direction as code](work/direction-as-code.md) | 2 h 35 min | 536,347 |
+| [Direction as code](work/direction-as-code.md) | 2 h 36 min | 536,347 |
 | [2bis](work/2bis.md) | 2 h 03 min | 500,279 |
 | [Say something](work/say-something.md) | 2 h 03 min | 592,726 |
-| [Ink for one letter](work/ink-for-one-letter.md) | 2 h 35 min | 589,217 |
-| Average | 2 h 19 min | 554,642 |
+| [Ink for one letter](work/ink-for-one-letter.md) | 2 h 36 min | 589,217 |
+| Average | 2 h 20 min | 554,642 |
 
 ## Now
 

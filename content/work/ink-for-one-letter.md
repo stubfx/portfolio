@@ -168,7 +168,7 @@ Every picture here is a canvas drawn by a script, rendered frame by frame in a b
 | Measure | Amount |
 | --- | --- |
 | Human input | Luca's brief, one paragraph, quoted above |
-| Wall clock, brief to live page | 2 h 35 min |
+| Wall clock, brief to live page | 2 h 36 min |
 | Agents' time | 1 h 59 min (one creative director: 116 min to make it, 3 min to check the build) |
 | Agents' tokens | 589,217 |
 
