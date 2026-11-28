@@ -130,3 +130,13 @@ test('world: an image its stylesheet uses needs no media.json entry, but stays u
   assert.ok(has(ps, 'content/work/a/dust.png', 0, /200 KB/), formatProblems(ps));
   assert.ok(!ps.some((p) => /media\.json/.test(p.message)), formatProblems(ps));
 });
+
+test('world: --sizes on a figure by name or name prefix reaches its picture', async () => {
+  const { loadWorld, worldSizes } = await import('../lib/world.mjs');
+  const root = tmpSite({ 'work/a.md': '# A\n\n> d\n', 'work/a/world.css': `${OK}figure[data-m^=screens-]{--sizes:"(min-width:900px) 172vw, 330vw";margin:0}\nfigure[data-m="hero"]{--sizes:'50vw'}\n` });
+  const w = loadWorld(path.join(root, 'content'), 'work/a.md');
+  assert.equal(worldSizes(w, 'screens-2'), '(min-width:900px) 172vw, 330vw');
+  assert.equal(worldSizes(w, 'hero'), '50vw');
+  assert.equal(worldSizes(w, 'heroic'), null);
+  assert.equal(worldSizes(w, 'other'), null);
+});

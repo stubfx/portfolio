@@ -284,4 +284,6 @@ A project page can bring its own look ([DESIGN.md](DESIGN.md) section 10). Its f
 
 The Markdown stays the same grammar. On a world page the HTML gives the stylesheet hooks: the intro (everything before the first `##`) is `<header class="s" data-s="intro">`; each `##` opens `<section class="s" data-s="<heading id>">`; each figure carries its file name, `<figure data-m="countdown">` for `waylay/countdown.jpg`.
 
+A figure the world draws wider than the screen (a row of screens at 300vw) says so in its stylesheet, `figure[data-m="name"]{--sizes:"…"}` (or `[data-m^=prefix]` for several), and its picture asks for that `sizes`, so the browser loads a file that stays sharp. Every other world picture asks for `100vw`.
+
 The build refuses: `@import`; a `url()` outside the world's folder or to a missing file; any rule for the header (`.bar`, `.wip`, its buttons); a world without `--paper`; a font without its licence; a `world.css` or `world.js` without its page, and a `world.js` without its `world.css`.

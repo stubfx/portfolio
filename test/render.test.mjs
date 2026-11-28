@@ -197,3 +197,9 @@ test('world pages: pictures may run full bleed, so they ask for the screen width
   assert.match(html, /<figure data-m="vimeo-1">.*?<img [^>]*sizes="100vw"/);
   assert.doesNotMatch(html, /1280px|440px/);
 });
+
+test('world pages: a figure the world draws wider than the screen asks for its own sizes', () => {
+  const html = renderBlocks(parse('# T\n\n> d\n\n![C](p.jpg)\n\n![C](q.jpg)\n').blocks, ctx, { world: true, sizes: (name) => (name === 'q' ? '(min-width:900px) 172vw, 330vw' : null) });
+  assert.match(html, /<figure data-m="p">.*?<img [^>]*sizes="100vw"/);
+  assert.match(html, /<figure data-m="q">.*?<img [^>]*sizes="\(min-width:900px\) 172vw, 330vw"/);
+});
