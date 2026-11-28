@@ -217,7 +217,7 @@ pre .m,pre .k{color:var(--grey)}
   .row-btn{top:calc(4px + 27vw)}
 }
 @media print{
-  #grain,.row-btn,.pencil,.here,html:not(.world) body::before,html:not(.world) body::after,html:not(.world) main::before,html:not(.world) main::after{display:none}
+  #grain,.row-btn,.pencil,.pencil-switch,.here,html:not(.world) body::before,html:not(.world) body::after,html:not(.world) main::before,html:not(.world) main::after{display:none}
   .cards{flex-wrap:wrap;overflow:visible}
 }
 }
@@ -246,7 +246,11 @@ pre .m,pre .k{color:var(--grey)}
 /* without JavaScript: no copy, no theme switch, a plain raw link instead of the view switch */
 html:not(.js) #copy,html:not(.js) #themeseg,html:not(.js) #viewseg{display:none}
 .js .rawlink{display:none}
-html.world #themeseg{display:none} /* a world sets its own colours: day and night are the frame's */
+html.world #themeseg{display:none}
+/* the pencil's switch (site/pencil.js): bottom right, in the header's buttons' style; it turns the pencil off, and remembers */
+.btn.pencil-switch{position:fixed;right:16px;bottom:16px;z-index:41;min-width:0;font:12px/1.2 var(--fmono);background:var(--paper);--fmono:"JetBrains Mono","JetBrains Mono fallback",ui-monospace,monospace}
+.btn.pencil-switch[aria-pressed="false"]{color:var(--grey)}
+.btn.pencil-switch:hover{background:var(--ink);color:var(--paper)} /* a world sets its own colours: day and night are the frame's */
 @media (max-width:720px){
   .btn{min-width:0}
   #viewseg{display:none}

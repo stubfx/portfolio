@@ -14,7 +14,8 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   overflow  no horizontal scrolling at 360 px
   focus     every Tab stop shows an outline of at least 2 px
   graph     logic graphs: hidden until in view, then drawn in full; finished at once with reduced motion or without JavaScript
-  pencil    the mouse leaves graphite on the paper that fades to nothing; no pencil on touch, with reduced motion, on a world
+  pencil    the mouse, and scrolling under it, leave graphite that fades; the switch turns it off and is remembered;
+            no pencil on touch, with reduced motion, on a world
   here      the margin label names the section you're in, centred in the left margin, clear of the markers; none below
             1100 px or on a world
   marks     the print marks sit on the margin label's axis at 1440; none below 1100 px or on a world
@@ -406,6 +407,30 @@ def pencil(r):
     pg.wait_for_timeout(6800)  # a mark lasts 6 s
     if pg.evaluate(PENCIL_INK):
         r.fail('pencil', 'the stroke did not fade away')
+    pg.mouse.move(720, 420)  # the pencil rests; the page scrolls under it (Luca: "the pencil should draw even when i scroll")
+    for _ in range(6):
+        pg.mouse.wheel(0, 120)
+        pg.wait_for_timeout(60)
+    pg.wait_for_timeout(100)
+    if not pg.evaluate(PENCIL_INK):
+        r.fail('pencil', 'scrolling with the mouse still left no graphite')
+    # the switch: bottom right; off means no graphite, and it is remembered (Luca: "i should be able to disable the pencil")
+    box = pg.evaluate("(() => { const b = document.querySelector('.pencil-switch'); if (!b) return null; const r = b.getBoundingClientRect(); return [innerWidth - r.right, innerHeight - r.bottom, b.getAttribute('aria-pressed')]; })()")
+    if not box or box[0] > 24 or box[1] > 24 or box[2] != 'true':
+        r.fail('pencil', f'no switch in the bottom right corner, on: {box}')
+    else:
+        pg.click('.pencil-switch')
+        pg.wait_for_timeout(100)
+        for k in range(30):
+            pg.mouse.move(600 + k * 10, 300 + (k % 8) * 9)
+        if pg.evaluate("document.querySelector('canvas.pencil').hidden ? 0 : 1") and pg.evaluate(PENCIL_INK):
+            r.fail('pencil', 'switched off, the mouse still draws')
+        pg.reload(wait_until='networkidle')
+        if pg.evaluate("document.querySelector('.pencil-switch').getAttribute('aria-pressed')") != 'false':
+            r.fail('pencil', 'the off switch was not remembered after a reload')
+        pg.click('.pencil-switch')
+        if pg.evaluate("document.querySelector('.pencil-switch').getAttribute('aria-pressed')") != 'true':
+            r.fail('pencil', 'the switch did not turn the pencil back on')
     ctx.close()
     cases = [('touch', {'has_touch': True, 'is_mobile': True}, '/'), ('reduced motion', {'reduced_motion': 'reduce'}, '/')]
     cases += [('a world', {}, u.replace(r.dist, '')) for u in r.dist_pages if '/work/frammenti/' in u]

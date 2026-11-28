@@ -80,9 +80,9 @@ test('here.js under 1 KB gzipped', () => {
   assert.ok(gz < KB, `${gz} bytes`);
 });
 
-test('pencil.js under 2 KB gzipped', () => {
+test('pencil.js, with its switch and scroll drawing, under 3 KB gzipped', () => {
   const gz = zlib.gzipSync(fs.readFileSync(path.join(out, 'assets/pencil.js'))).length;
-  assert.ok(gz < 2 * KB, `${gz} bytes`);
+  assert.ok(gz < 3 * KB, `${gz} bytes`);
 });
 
 test('graph.js under 1 KB gzipped', () => {

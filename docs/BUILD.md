@@ -169,7 +169,7 @@ Port, don't rewrite. From this repo's history at commit `5ed1192`: `src/client/g
 | JS on pages without video or embeds | under 3 KB gzipped |
 | `rows.js` (pages with a row of cards) | under 1 KB gzipped |
 | `graph.js` (pages with a logic graph) | under 1 KB gzipped |
-| `pencil.js` (frame pages, loaded deferred, decorative) | under 2 KB gzipped |
+| `pencil.js` (frame pages, loaded deferred, decorative; with its switch and scroll drawing) | under 3 KB gzipped |
 | `here.js` (frame pages, the margin label) | under 1 KB gzipped |
 | Media (MB = 1024 × 1024 bytes) | a loop file 10 MB (warning above 6 MB), a player file 60 MB, a photo file 600 KB, all media 700 MB |
 | Layout shift | under 0.05 while fonts load, at 1440 and 390 px |

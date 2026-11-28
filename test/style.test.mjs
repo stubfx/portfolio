@@ -96,3 +96,10 @@ test('print marks frame the margin label: registration, process chips and a blac
   assert.match(src, /@media \(max-width:1099px\)\{[^}]*body::before[^}]*display:none/);
   assert.match(src, /@media print\{[^}]*html:not\(\.world\) body::before/);
 });
+
+test('the pencil has its switch, bottom right, in the header buttons\' layer so nothing restyles it, never printed', () => {
+  const src = fs.readFileSync('site/style.css', 'utf8');
+  const frame = src.slice(src.indexOf('@layer frame{'));
+  assert.match(frame, /\.btn\.pencil-switch\{position:fixed;right:16px;bottom:16px/);
+  assert.match(src, /@media print\{[^}]*\.pencil-switch/);
+});

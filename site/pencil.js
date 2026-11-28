@@ -70,27 +70,56 @@ if (!root.classList.contains('world') && matchMedia('(hover: hover) and (pointer
     if (strokes.some((s) => s.length)) frame = requestAnimationFrame(draw);
   }
 
+  let mouse = null; // where the mouse rests in the window (client coordinates), or null when it's outside
+  let on = true;
+  // a point under the pencil: from the mouse moving, or from the page scrolling under a resting mouse
+  const add = (cx, cy, scrolled) => {
+    const raw = { x: cx + scrollX, y: cy + scrollY, t: performance.now() };
+    const s = strokes.at(-1);
+    const prev = s?.at(-1);
+    // a jump or a pause starts a new line instead of a straight connector (a wheel jumps further than a hand)
+    if (!prev || raw.t - prev.t > (scrolled ? 400 : 90) || Math.hypot(raw.x - prev.x, raw.y - prev.y) > (scrolled ? 900 : 160)) {
+      pen = { ...raw };
+      strokes.push([{ ...pen, w: 4 }]);
+      return;
+    }
+    const k = scrolled ? 1 : STEADY; // a scrolled line is straight already: it lands right under the resting mouse
+    pen.x += (raw.x - pen.x) * k;
+    pen.y += (raw.y - pen.y) * k;
+    const speed = Math.hypot(pen.x - prev.x, pen.y - prev.y) / Math.max(1, raw.t - prev.t);
+    s.push({ x: pen.x, y: pen.y, t: raw.t, w: prev.w + (Math.min(5.2, Math.max(2.2, 5.2 - speed)) - prev.w) * 0.35 }); // quick is thinner; the width eases
+  };
+  const kick = () => { if (!frame) frame = requestAnimationFrame(draw); };
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     for (const ev of e.getCoalescedEvents?.() ?? [e]) {
-      const raw = { x: ev.clientX + scrollX, y: ev.clientY + scrollY, t: performance.now() };
-      const s = strokes.at(-1);
-      const prev = s?.at(-1);
-      // a jump or a pause starts a new line instead of a straight connector
-      if (!prev || raw.t - prev.t > 90 || Math.hypot(raw.x - prev.x, raw.y - prev.y) > 160) {
-        pen = { ...raw };
-        strokes.push([{ ...pen, w: 4 }]);
-        continue;
-      }
-      pen.x += (raw.x - pen.x) * STEADY;
-      pen.y += (raw.y - pen.y) * STEADY;
-      const speed = Math.hypot(pen.x - prev.x, pen.y - prev.y) / Math.max(1, raw.t - prev.t);
-      // a quick stroke lays down less graphite: thinner
-      s.push({ x: pen.x, y: pen.y, t: raw.t, w: prev.w + (Math.min(5.2, Math.max(2.2, 5.2 - speed)) - prev.w) * 0.35 }); // the width eases
+      mouse = { x: ev.clientX, y: ev.clientY };
+      if (on) add(ev.clientX, ev.clientY, false);
     }
-    if (!frame) frame = requestAnimationFrame(draw);
+    kick();
   }, { passive: true });
-  addEventListener('scroll', () => { if (!frame && strokes.some((s) => s.length)) frame = requestAnimationFrame(draw); }, { passive: true });
+  root.addEventListener('pointerleave', () => { mouse = null; });
+  // the paper slides under a resting pencil: scrolling draws too (Luca: "the pencil should draw even when i scroll")
+  addEventListener('scroll', () => { if (on && mouse) add(mouse.x, mouse.y, true); if (strokes.some((s) => s.length)) kick(); }, { passive: true });
+
+  // the opt-out (Luca: "an accessibility button on the bottom right corner [...] disable the pencil"), remembered
+  const btn = document.createElement('button');
+  btn.className = 'btn pencil-switch';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Pencil drawing');
+  const set = (v) => {
+    on = v;
+    btn.setAttribute('aria-pressed', String(v));
+    btn.textContent = v ? 'pencil on' : 'pencil off';
+    c.hidden = !v;
+    if (!v) strokes.length = 0;
+    try { localStorage.setItem('pencil', v ? 'on' : 'off'); } catch { /* storage blocked: this visit only */ }
+  };
+  btn.addEventListener('click', () => set(!on));
+  let saved = null;
+  try { saved = localStorage.getItem('pencil'); } catch { /* storage blocked */ }
+  set(saved !== 'off');
+  document.body.append(btn);
   addEventListener('resize', size);
   new MutationObserver(texture).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   size();
