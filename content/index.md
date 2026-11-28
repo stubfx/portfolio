@@ -8,52 +8,27 @@ Before AI, a person who covered both the art and the engineering of a project wa
 
 ![The machine makes outcomes on a beat. I keep one, and it becomes the idea. Sample animation, written as code.](outcomes.mp4)
 
+## Work
+
+[All projects](projects.md), with a tag for each kind of work.
+
 ## Timeline
 
-### 2026: Beyond the brief.
+### 2021–: 3D web developer, Accenture, in Accenture Song.
 
-At Accenture, in Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" sessions. I founded the gaming and streaming corner.
+Accenture Song is the Accenture branch focused on delivering innovation. Real-time 3D for global luxury fashion and automotive brands. I run weekly "AI Way of Work" sessions, and I founded the gaming and streaming corner.
 
-- Direction as code: What if the art direction were the input, not the review?
-- Live, in the browser: A luxury object, directed and running in real time.
-- One frame: An Unreal scene, from moodboard to final light.
-- Procedural: The intent first, then the graph.
+### 2022–2025: BA in Art Direction, AANT.
 
-### 2022–2025: AANT, BA in Art Direction.
+110/110 cum laude, earned alongside the day job. Days at work, nights at school. [The projects](projects.md).
 
-110/110 cum laude, earned alongside the day job. Days at work, nights at school.
+### 2019–2024: Streamer, Twitch.
 
-- [Frammenti](work/frammenti.md): Alexander the Great's face, anchored in marble, for a Rai Cultura documentary.
-- [WAYLAY](work/waylay.md): A live Black Mirror episode. Three lives, and nobody tells you.
-- [Bricks of the Future](work/bricks-of-the-future.md): A LEGO and OpenAI museum where your sentence goes home as a box of bricks.
-- [Bilbo](work/bilbo.md): An audiobook app for a break from reality. The more you listen, the more you earn.
-- [Interstellar credits](work/interstellar-credits.md): What if Kubrick had shot Interstellar in 1968? The opening titles, in 44 seconds.
-- [Philadelphia](work/philadelphia.md): From invisible to indispensable: a recipe book the street-food cooks would sign.
-- [Yahoo, all you can eat](work/yahoo.md): A brand everyone uses and nobody sees, served as fast food.
-- [Sguardi](work/sguardi.md): A magazine about Rome's smallest gestures. Only a fraction of the column fits on its cover.
-- [Pieux Établissements](work/pieux-etablissements.md): One arch for five churches and thirteen palaces in Rome.
-- [Vessel](work/vessel.md): Twenty One Pilots' obsession, on repeat.
-- [TAPE](work/tape.md): Every letter cut by the same gap, except the L.
-- [Roma Game Jam](work/roma-game-jam.md): The identity of a game jam in Rome. Three m's and an arch of pixels.
-- [3D](work/3d.md): Renders and loops from Blender, built grey first.
-- [AI gallery](work/ai-gallery.md): One look, held across a whole project.
-- [Photoshop](work/photoshop.md): Retouching and compositing, before and after. Someone had to hold the cape.
+Five years live, including Minecraft games my chat played.
 
-### 2021: Accenture, in Accenture Song.
+### 2017–2021: Android developer, IBM.
 
-From IBM to Accenture, in Accenture Song: its branch focused on delivering innovation. Same lane, new colour. Real-time 3D for global luxury fashion and automotive brands.
-
-### 2019–2024: Going live.
-
-Five years streaming on Twitch, including Minecraft games my chat played live.
-
-### 2017–2021: Two Android apps.
-
-Native apps for a major Italian transport company, from first commit to production.
-
-### 2017: Hired at IBM.
-
-Mods got me in. No joke.
+Native apps for a major Italian transport company, from first commit to production. Mods got me in. No joke.
 
 ### 2015: First Arma 3 mod.
 
@@ -77,6 +52,6 @@ AI is a tool, not a goal. It makes me faster. It doesn't decide what's good. [Mo
 
 ---
 
-<!-- Direction as code is a sample. The academy pages are real: fifteen projects, each its own world. -->
+<!-- The work above is my pick; every project, tagged, is in projects.md. The academy pages are real: fifteen projects, each its own world. -->
 
 <!-- This page is a markdown file. People read it here. Agents read the same words at /index.md and /llms.txt. -->

@@ -285,7 +285,7 @@ def focus(r):
 
 @check
 def rows(r):
-    for base in (r.dist, r.fix):
+    for base in (r.fix,):  # the real homepage's timeline is a CV now, without rows; the fixture keeps one
         for w, h in ((1440, 900), (390, 844), (360, 740)):
             ctx, pg = r.page(w, h)
             pg.goto(base + '/', wait_until='networkidle')

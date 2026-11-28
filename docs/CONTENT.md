@@ -8,6 +8,7 @@ How to write the site. Everything visible on the site is written here, in Markdo
 | --- | --- | --- |
 | `content/index.md` | `/` | Also served as `/index.md` and `/llms.txt` |
 | `content/now.md` | `/now/` | What I'm doing this month |
+| `content/projects.md` | `/projects/` | Every project, tagged, as a gallery; its `#pick` items open the homepage's `## Work` |
 | `content/about.md` | `/about/` | About me, in the homepage's look: the order of the old Readymag About page (bio, tools, languages, work, contact). No portrait for now (Luca, 2026-11-28); the terminal-style closing line and Suzanne were for Readymag only |
 | `content/cv.md` | `/cv/` | The master CV from the profile doc |
 | `content/404.md` | `/404.html` | The not-found page |
@@ -35,7 +36,7 @@ Anything not on this list fails the build, so content can't drift. The build rep
 | A paragraph | Body text | Short. Lines join with a space: no hard line breaks |
 | `==One line.==` alone in a paragraph | The punch line, large, in Maroon | **At most one per page.** Not allowed inside a sentence |
 | `- item` / `1. item` | Lists | One level, no nesting. `*` and `+` bullets fail. No "**Label:** text" bullets: they read like a chat answer |
-| A file list (below) | The index, or a row of cards | Inside `## Timeline`: a row of cards; anywhere else: the index table |
+| A file list (below) | The index, a row of cards, or a gallery | Inside `## Timeline`: a row of cards; with tags: a gallery; anywhere else: the index table |
 | A table | A table in the index's look | Every row has the header's number of columns |
 | `![alt](photo.jpg)` alone on a line | A full-width photo with its line as caption | Alt text required, written as a caption |
 | `![alt](image.png)` alone on a line | An image with transparency, kept | Only for masters with transparency (section 4) |
@@ -81,11 +82,23 @@ It renders as the index: the row number comes from the position, then the title,
 
 **Inside `## Timeline`** the same list renders as a **row of cards** that runs edge to edge, wider than the text. A linked card's cover is the linked page's first media (a photo, a clip's poster, an embed's poster); a page with no media gets a card without a cover. Planned items are grey cards with no cover and no link. The year in brackets isn't shown on cards.
 
+### Tags and the gallery
+
+An item may end with tags, after its note and its year: `#` and lowercase letters, digits and dashes, with at least one letter (`#3d` is a tag; a `#` inside the note, or a bare `#1`, stays text):
+
+```markdown
+- [Frammenti](work/frammenti.md): Alexander the Great's face, anchored in marble. #3d #ai #pick
+```
+
+**A file list with tags is a gallery** (outside the Timeline): a grid of the same cards, each with its tags in small mono under the note, and above it a bar of tag buttons (`#all`, `#pick`, then the others in order of first appearance) that shows only the cards with one tag. Items tagged **`#pick`** come first, each group in file order; planned items are dashed cards. Without JavaScript every card shows and the bar is hidden.
+
+**`content/projects.md` holds every project** (Luca, 2026-11-28: "fuse them all and hand pick the best ones"). Moving `#pick` is how a project goes on or off the homepage: **the homepage's `## Work` opens with the `#pick` items of projects.md**, as the same grid without chips or bar, followed by whatever the section says (a link to all projects). No projects.md, no picks.
+
 ## 3. Honest by construction: planned and sample
 
 - **Planned:** an index item without a link (`- Title: note (YYYY)`) is a case that isn't written yet. It renders in grey, as a row that isn't a link, and needs no file.
 - **Sample:** a page is sample when it has a comment starting with `sample` (for example `<!-- Sample case. The numbers are placeholders. -->`), or when it uses media made with `--sample`. Its status line says `sample data`, and its `log` hashes aren't checked. Real pages must cite real commits.
-- **The WIP banner** shows on every page while fewer than three cases are real (linked from the index and not sample). It goes by itself.
+- **The WIP banner** shows on every page while fewer than three cases are real (linked from the index or projects.md, and not sample). It goes by itself.
 
 ## 4. Media
 
@@ -132,18 +145,19 @@ I work in the middle: between the **idea** and the machines that make it real. �
 
 ![The machine makes outcomes on a beat. I keep one, and it becomes the idea.](outcomes.mp4)
 
+## Work
+
+[All projects](projects.md), with a tag for each kind of work.
+
 ## Timeline
 
-### 2022–2025: AANT, BA in Art Direction.
+### 2022–2025: BA in Art Direction, AANT.
 
 110/110 cum laude, earned alongside the day job.
 
-- [Frammenti](work/frammenti.md): The true face of Alexander the Great, rebuilt with AI for RAI Cultura.
-- Bilbo: An audiobook app for a break from reality.
+### 2017–2021: Android developer, IBM.
 
-### 2017: Hired at IBM.
-
-Mods got me in.
+Native apps for a major Italian transport company. Mods got me in.
 
 ## Now
 
@@ -164,7 +178,11 @@ Short bio. AI is a tool, not a goal. It makes me faster. It doesn't decide what'
 
 **`now.md`:** H1 "Now", a blockquote with the updated date, three to five list items, a link back to the index. Update it monthly; git shows when.
 
-**`cv.md`:** the master CV from the Career project's profile doc, in Markdown, same voice.
+**The timeline is the CV** (Luca, 2026-11-28: "it should just be like a digital cv"): each entry is the role and the place in its heading and one paragraph of substance; no card rows (the work is in `## Work` and projects.md). About points to it rather than keeping a second one.
+
+**`projects.md`:** H1, the blockquote, one tagged file list (the gallery), planned case slots at the end.
+
+**`cv.md`:** the master CV from the Career project's profile doc, in Markdown, same voice (not written yet; the homepage timeline serves for now).
 
 **Case: Idea · Logic · Proof**
 

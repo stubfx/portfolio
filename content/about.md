@@ -19,17 +19,7 @@ I work in Italian and English.
 
 ## Timeline
 
-### 2021–: Accenture, in Accenture Song.
-
-Accenture Song is the Accenture branch focused on delivering innovation. I'm a 3D web developer there: real-time 3D for global luxury fashion and automotive brands. Now also a GenAI trainer.
-
-### 2022–2025: AANT, BA in Art Direction.
-
-110/110 cum laude, earned alongside the day job. [The projects](index.md#timeline).
-
-### 2017–2021: IBM.
-
-Android developer. Native apps for a major Italian transport company.
+The whole CV, year by year, is [on the homepage](index.md#timeline), and every project is [on one page](projects.md).
 
 ## Contact
 
