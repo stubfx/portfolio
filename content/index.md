@@ -35,7 +35,7 @@ At Accenture, in Accenture Song. GenAI trainer for classes of about 50. Weekly "
 - [Vessel](work/vessel.md): Twenty One Pilots' obsession, on repeat.
 - [TAPE](work/tape.md): Every letter cut by the same gap, except the L.
 - [Roma Game Jam](work/roma-game-jam.md): The identity of a game jam in Rome. Three m's and an arch of pixels.
-- [3D](work/3d.md): Nothing here was photographed. Renders and loops, grey first.
+- [3D](work/3d.md): Renders and loops from Blender, built grey first.
 - [AI gallery](work/ai-gallery.md): One look, held across a whole project.
 - [Photoshop](work/photoshop.md): Retouching and compositing, before and after. Someone had to hold the cape.
 

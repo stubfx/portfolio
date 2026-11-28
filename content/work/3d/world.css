@@ -1,4 +1,4 @@
-/* 3D: nothing here was photographed.
+/* 3D: grey first, then light.
    The Readymag page's black wall of renders, kept: tiles packed edge to edge with thin black gutters, then objects alone in the dark.
    The new part is the story, told by the page itself: four stages, and each heading and its pictures do what the word says.
    Grey. stays grey. Colour. turns its tiles from grey to colour as they arrive. Light. brings its tiles up out of the black.
@@ -27,7 +27,7 @@
 }
 
 html,body{background:#000}
-#grain{display:none} /* nothing here was photographed: no film grain */
+#grain{display:none} /* all renders: no film grain */
 ::selection{background:var(--lime);color:#000}
 
 /* ---------- the page: one grid per section, syntax hidden ---------- */
@@ -68,12 +68,12 @@ html,body{background:#000}
 .s[data-s=intro]{padding-top:0;row-gap:0}
 .s[data-s=intro] figure{grid-row:1;margin:0 calc(-1 * var(--side));aspect-ratio:4/5;background:#000;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
 .s[data-s=intro] figure:has(video[controls]){-webkit-mask-image:none;mask-image:none} /* reduced motion or no JavaScript: the native controls stay fully visible */
-.s[data-s=intro] h1{grid-row:2;font-stretch:75%;font-size:calc((100vw - 2 * var(--pad)) / 6.4);line-height:.92;margin-top:clamp(14px,2vw,28px)}
+.s[data-s=intro] h1{grid-row:2;font-stretch:75%;font-size:calc((100vw - 2 * var(--pad)) / 4.4);line-height:.92;margin-top:clamp(14px,2vw,28px);text-wrap:balance} /* GREY FIRST, / THEN LIGHT.: two even lines */
 .s[data-s=intro] blockquote{grid-row:3;font-size:clamp(18px,calc(.75vw + 12px),28px);line-height:1.4;color:var(--clay);max-width:24em;margin-top:clamp(14px,1.8vw,30px)}
 @media (min-width:600px){.s[data-s=intro] figure{aspect-ratio:1/1}}
 @media (min-width:900px){
-  .s[data-s=intro] figure{aspect-ratio:auto;height:clamp(320px,calc(100svh - 49px - 1.84 * var(--w) / 10.3 - clamp(14px,2vw,28px) - 16px),56.25vw)}
-  .s[data-s=intro] h1{font-stretch:125%;font-size:calc(var(--w) / 10.3)} /* NOTHING HERE WAS (10.08em) on one line, PHOTOGRAPHED. under it */
+  .s[data-s=intro] figure{aspect-ratio:auto;height:clamp(320px,calc(100svh - 49px - 1.84 * var(--w) / 8 - clamp(14px,2vw,28px) - 16px),56.25vw)}
+  .s[data-s=intro] h1{font-stretch:125%;font-size:calc(var(--w) / 8)} /* each line about 5.7em: 70% of the width; the figure above leaves room for both */
   .s[data-s=intro] blockquote{grid-column:1/8}
 }
 
