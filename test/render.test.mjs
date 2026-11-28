@@ -170,6 +170,26 @@ test('timeline: a file list is a row of cards; the cover comes from the linked p
   assert.doesNotMatch(html, /tbl index/);
 });
 
+test('a file list with tags is a gallery: a filter bar, #pick first, chips on each card, planned cards dashed', () => {
+  const html = rt('- [Y](work/y.md): Second. #3d\n- [X](work/x.md): First pick. #ai #pick\n- Z: Soon.\n');
+  assert.match(html, /^<div class="gallery"><div class="tags" role="group" aria-label="Filter by tag">/);
+  const bar = [...html.matchAll(/<button type="button" data-tag="([^"]*)" aria-pressed="(true|false)">#([a-z0-9-]+)<\/button>/g)].map((m) => [m[1], m[2], m[3]]);
+  assert.deepEqual(bar, [['', 'true', 'all'], ['pick', 'false', 'pick'], ['3d', 'false', '3d'], ['ai', 'false', 'ai']]);
+  assert.match(html, /<ul class="grid"><li class="card" data-tags="ai pick"><a href="work\/x\/"><span class="cover"><picture>.*? sizes="[^"]*30vw[^"]*">.*?<\/span><span class="file">x\.md<\/span><span class="title">X<\/span><span class="note">First pick\.<\/span><span class="chips"><span>#ai<\/span><span>#pick<\/span><\/span><\/a><\/li><li class="card" data-tags="3d"><a href="work\/y\/">/);
+  assert.match(html, /<li class="card planned" data-tags=""><span class="cover"><\/span><span class="title">Z<\/span><span class="note">Soon\.<\/span><\/li><\/ul><\/div>$/);
+  assert.doesNotMatch(html, /tbl index|class="row"/);
+});
+
+test('the homepage ## Work opens with the picks, as a gallery without bar or chips; with none, nothing', () => {
+  const picks = parse('- [X](work/x.md): A pick. #ai #pick\n').blocks[0].items;
+  const md = '## Work\n\n[All projects](projects.md)\n\n## Now\n\nNow.\n';
+  const html = renderBlocks(parse(md).blocks, { ...cardCtx, picks: () => picks });
+  assert.match(html, /<h2 id="work">.*?<\/h2><div class="gallery picks"><ul class="grid"><li class="card" data-tags="ai pick"><a href="work\/x\/">.*?<span class="note">A pick\.<\/span><\/a><\/li><\/ul><\/div><p><a href="projects\/">All projects<\/a><\/p>/);
+  assert.doesNotMatch(html, /class="tags"|class="chips"/);
+  assert.doesNotMatch(renderBlocks(parse(md).blocks, cardCtx), /gallery/);
+  assert.doesNotMatch(renderBlocks(parse(md).blocks, { ...cardCtx, picks: () => [] }), /gallery/);
+});
+
 test('cards: a sample page says so; a wide cover, cropped to 4:3, asks for a larger file', () => {
   const html = rt('## Timeline\n\n### 2026: Now.\n\n- [S](work/s.md): A sample.\n- [W](work/w.md): Wide.\n- [X](work/x.md): Four by three.\n');
   assert.match(html, /<span class="file">s\.md · sample<\/span>/);

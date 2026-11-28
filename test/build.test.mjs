@@ -247,3 +247,16 @@ test('the margin label: on frame pages, never on a world', async () => {
   for (const p of ['index.html', 'now/index.html']) assert.match(read(w, p), /<script type="module" src="\/assets\/here\.js"><\/script>/, p);
   assert.doesNotMatch(read(w, 'work/a/index.html'), /here\.js/);
 });
+
+test('projects.md: a tagged gallery at /projects/, and its #pick items open the homepage ## Work; without it, the homepage is as before', async () => {
+  const p = fixture({ 'projects.md': PAGE('Projects', '- [A](work/a.md): Idea. #3d #pick\n- C: Soon. #soon') });
+  const res = await run(p);
+  assert.equal(res.ok, true, JSON.stringify(res.problems));
+  assert.match(read(p, 'index.html'), /<h2 id="work">.*?<\/h2><div class="gallery picks"><ul class="grid"><li class="card" data-tags="3d pick"><a href="\/work\/a\/">/);
+  assert.doesNotMatch(read(p, 'index.html'), /Soon\./);
+  assert.match(read(p, 'projects/index.html'), /<div class="gallery"><div class="tags" role="group" aria-label="Filter by tag">/);
+  assert.match(read(p, 'projects/index.html'), /<li class="card planned" data-tags="soon">/);
+  const plain = fixture();
+  assert.equal((await run(plain)).ok, true);
+  assert.doesNotMatch(read(plain, 'index.html'), /gallery/);
+});
