@@ -1,0 +1,160 @@
+/* Sguardi: the magazine, picked up off a grey Roman street. Haze, a maroon breath, the red cover, white pages, the grey table.
+   Spec: world.md. Goes to content/work/sguardi/world.css, fonts in fonts/. No script. */
+
+@font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inria Serif";src:url(fonts/inria-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inria Serif";src:url(fonts/inria-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost fallback";src:local("Arial"),local("Liberation Sans"),local("Arimo");size-adjust:102.59%;ascent-override:104.3%;descent-override:36.55%;line-gap-override:0%}
+@font-face{font-family:"Inria Serif fallback";src:local("Times New Roman"),local("Liberation Serif"),local("Tinos");size-adjust:115.57%;ascent-override:84.45%;descent-override:19.3%;line-gap-override:0%}
+/* the grid's eight pages, dealt one by one: 9 = all dealt, so without the animation every page is there */
+@property --deal{syntax:"<number>";inherits:true;initial-value:9}
+
+:root{
+  /* the header: haze paper, maroon-black ink */
+  --paper:#d4d4de;--ink:#1f1517;--mk:#5c5860;--line:#b4b4be;--bar:rgba(212,212,222,.88);
+  /* sampled: the hero's sky, the Readymag maroon and its text, the cover red, the vertical masthead grey, the table */
+  --haze:#d4d4de;--maroon:#371c1c;--blush:#eeddde;--red:#a8493f;--white:#ffffff;--text:#141210;--sub:#5a5552;--ghost:#cccccc;--table:#b9b6b1;
+  --jost:"Jost","Jost fallback",Futura,"Century Gothic",sans-serif;
+  --inria:"Inria Serif","Inria Serif fallback",Georgia,serif;
+  --g:clamp(20px,5vw,96px);
+  --barh:49.4px; /* the shared file bar's height */
+  color-scheme:light;
+}
+html,body{background:var(--haze)}
+body{font-family:var(--inria);color:var(--text)}
+#grain{opacity:.07;mix-blend-mode:multiply}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* every field runs edge to edge; the text sits in one centred column */
+.page{max-width:none;padding:0}
+.mk{display:none}
+.s{--main:min(1280px,100% - 2 * var(--g));display:grid;grid-template-columns:[full-start] minmax(0,1fr) [main-start] var(--main) [main-end] minmax(0,1fr) [full-end];position:relative;isolation:isolate}
+.s > *{grid-column:main;min-width:0}
+h2{font:700 clamp(40px,5.4vw,96px)/1 var(--jost);letter-spacing:-.012em;margin:0 0 .5em;text-wrap:balance}
+.s p{font:400 clamp(18px,1.45vw,23px)/1.5 var(--inria);letter-spacing:0;max-width:30em;margin:0 0 1em;text-wrap:pretty}
+.s a{color:inherit;text-decoration-thickness:.06em;text-underline-offset:.18em}
+.s a:hover{color:var(--maroon)}
+
+/* captions: the magazine's own, small serif italic under the picture; the ![]( ) syntax and the file name go */
+figure{display:flex;flex-direction:column;margin:0}
+figcaption{order:2;font-size:0;line-height:0;margin:0;max-width:none}
+figcaption .alt{display:block;font:italic 400 clamp(14px,1vw,16px)/1.45 var(--inria);letter-spacing:0;color:var(--sub);max-width:40em;margin-top:14px}
+img{background:none}
+
+/* ---------- INTRO: the cover shot, the masthead running up the haze, then the maroon breath ---------- */
+[data-s="intro"]{--h1:min(calc((100svh - var(--barh)) * .19),24vw,270px);--hx:clamp(14px,3.4vw,64px);--band:calc(var(--hx) + var(--h1) * .74);
+  grid-template-rows:auto auto;padding:0;background:linear-gradient(#3d2020,#331a1a)} /* the maroon sits on the header, so the line can fade in on its own */
+figure[data-m="cover"]{grid-column:full;grid-row:1;height:calc(100svh - var(--barh));min-height:520px;background:var(--haze)}
+figure[data-m="cover"] picture{height:100%;overflow:hidden}
+figure[data-m="cover"] img{width:100%;max-width:none;height:100%;object-fit:cover;object-position:62% 42%;
+  mask-image:linear-gradient(90deg,transparent calc(var(--band) * .5),#000 calc(var(--band) + 9vw))} /* the city dissolves into the haze where the name stands */
+figure[data-m="cover"] figcaption{display:none}
+[data-s="intro"] h1{grid-column:full;grid-row:1;z-index:2;align-self:end;justify-self:start;margin:0 0 clamp(20px,5svh,56px) var(--hx);
+  font:700 var(--h1)/.74 var(--jost);letter-spacing:.01em;text-transform:uppercase;color:var(--maroon);white-space:nowrap;
+  writing-mode:vertical-rl;transform:rotate(180deg)} /* reads upward, S at the foot, like the issue's own spine */
+[data-s="intro"] blockquote{grid-column:full;grid-row:2;margin:0;max-width:none;min-height:max(100svh,600px);display:grid;place-items:center;
+  padding:clamp(80px,12vw,160px) max(var(--g),calc((100% - 34em) / 2));
+  font:400 clamp(20px,1.6vw,27px)/1.42 var(--inria);letter-spacing:0;color:var(--blush);text-align:center;text-wrap:balance}
+
+/* ---------- THE COVER: a red field, the cover's own type at the size of the screen ---------- */
+[data-s="the-cover"]{grid-template-columns:[full-start] minmax(0,1fr) [main-start a-start] calc(var(--main) * .5) [a-end b-start] calc(var(--main) * .5) [b-end main-end] minmax(0,1fr) [full-end];
+  padding:clamp(96px,12vw,200px) 0;color:#fff;background:radial-gradient(120% 90% at 85% 8%,#b5574b,var(--red) 45%,#97392f)}
+[data-s="the-cover"] h2,[data-s="the-cover"] p{color:#fff}
+[data-s="the-cover"] p.punch{font:700 clamp(46px,10.4vw,166px)/.94 var(--jost);letter-spacing:-.018em;max-width:8.2em;margin:.5em 0 .55em;text-wrap:balance}
+p.punch mark{color:inherit;background:none}
+[data-s="the-cover"] > p:last-child{grid-column:b;justify-self:end;max-width:24em;margin:0}
+[data-s="the-cover"] a:hover{color:#fff}
+
+/* ---------- SOMMARIO: the contents page, the name running up its edge ---------- */
+[data-s="sommario"]{--vm:clamp(150px,21vw,380px);grid-template-columns:[full-start] calc(var(--vm) * .74 + var(--g) * .8) [main-start] minmax(0,1fr) [main-end] var(--g) [full-end];
+  padding:clamp(96px,11vw,190px) 0 clamp(80px,9vw,150px);background:var(--white);overflow:clip}
+/* the issue's own device: the name runs up the page's edge in pale grey, cut off by the red cover above */
+[data-s="sommario"]::before{content:"Sguardi" / "";position:absolute;z-index:-1;left:calc(var(--g) * .3);bottom:clamp(48px,6vw,110px);
+  font:700 var(--vm)/.74 var(--jost);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;color:var(--ghost);
+  writing-mode:vertical-rl;transform:rotate(180deg);pointer-events:none}
+[data-s="sommario"] h2{text-transform:uppercase;letter-spacing:.02em}
+[data-s="sommario"] .tbl{margin:clamp(28px,4vw,64px) 0 0;max-width:none}
+[data-s="sommario"] table,[data-s="sommario"] tbody{display:block}
+[data-s="sommario"] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-s="sommario"] tr{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.32em;padding:0 0 clamp(20px,2.2vw,34px)}
+[data-s="sommario"] td{border:0;padding:0;overflow-wrap:normal}
+[data-s="sommario"] td.c0,[data-s="sommario"] td.c2{font:600 clamp(26px,3.8vw,64px)/1.1 var(--jost);letter-spacing:-.008em;color:var(--text)}
+[data-s="sommario"] td.c2{order:2}
+[data-s="sommario"] tr::after{content:"";order:2;flex-basis:100%} /* the English always on its own line */
+[data-s="sommario"] td.c2::before{content:"…" / "";margin-right:.3em}
+[data-s="sommario"] td.c1{order:3;flex-basis:100%;max-width:34em;margin-top:.3em;font:italic 400 clamp(16px,1.3vw,21px)/1.4 var(--inria);color:var(--sub)}
+
+/* ---------- EIGHT LAYOUTS: white paper, the grid dealt page by page ---------- */
+[data-s="eight-layouts"]{padding:clamp(40px,6vw,100px) 0 clamp(80px,9vw,150px);background:var(--white)}
+figure[data-m="grid"]{justify-self:center;width:min(100%,1160px);margin:clamp(32px,4vw,64px) 0}
+figure[data-m="grid"] figcaption .alt{margin-left:3.1%} /* under the first page, not the image's white margin */
+[data-s="eight-layouts"] > p:last-child{justify-self:end;max-width:26em;margin:0}
+
+/* ---------- ISSUE #01: every page, sliding past ---------- */
+[data-s="issue-01"]{--H:clamp(280px,min(70svh - 60px,48vw),820px);--W:calc(var(--H) * 4.339);
+  padding:clamp(40px,6vw,100px) 0 clamp(80px,9vw,150px);background:var(--white);overflow-x:clip;container-type:inline-size}
+figure[data-m^="issue"]{--sizes:"(min-width:900px) 100vw, 135vw";margin:0 0 12px}
+figure[data-m^="issue"] figcaption{display:none}
+[data-s="issue-01"] > p{max-width:34em;margin-bottom:clamp(32px,4vw,64px)}
+
+/* ---------- ON THE TABLE: the spreads lie open on the same grey ---------- */
+[data-s="on-the-table"]{padding:clamp(96px,11vw,180px) 0 0;background:var(--table)}
+figure[data-m="spreads"]{grid-column:full;justify-self:center;width:min(100%,2100px);margin:clamp(40px,5vw,80px) 0 0}
+figure[data-m="spreads"] figcaption .alt{color:#3b3734;margin:14px var(--g) 0 max(var(--g),calc((100% - 1280px) / 2))}
+.hr{justify-self:center;width:56px;height:1px;background:#6f6b66;font-size:0;margin:clamp(64px,7vw,110px) 0 24px}
+[data-s="on-the-table"] > p:last-child{justify-self:center;text-align:center;font-size:15px;margin:0 0 clamp(72px,8vw,120px);max-width:none}
+.status{max-width:none;margin:0;padding:20px var(--g) 56px;justify-content:center;background:var(--table);
+  font:500 12px/1.6 var(--jost);letter-spacing:.14em;text-transform:uppercase;color:#3b3734}
+.status b,.status a{color:var(--text);font-weight:600}
+
+/* ---------- motion: the name rises, the line appears, the punch sweeps in, the grid is dealt, the issue slides past ---------- */
+@media (prefers-reduced-motion:no-preference){
+  [data-s="intro"] h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+  @supports (animation-timeline:view()){
+    [data-s="intro"] blockquote{animation:breathe linear both;animation-timeline:view();animation-range:entry 35% entry 90%}
+    [data-s="the-cover"] p.punch{animation:sweep linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+    [data-s="sommario"] tr{animation:breathe linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    figure[data-m="grid"] img{animation:deal linear both;animation-timeline:view();animation-range:entry 25% cover 50%;mask-repeat:no-repeat;mask-size:25.16% 48.39%;
+      mask-image:linear-gradient(rgb(0 0 0/clamp(0,calc(var(--deal) * 3),1)) 0 0),linear-gradient(rgb(0 0 0/clamp(0,calc((var(--deal) - 1) * 3),1)) 0 0),
+        linear-gradient(rgb(0 0 0/clamp(0,calc((var(--deal) - 2) * 3),1)) 0 0),linear-gradient(rgb(0 0 0/clamp(0,calc((var(--deal) - 3) * 3),1)) 0 0),
+        linear-gradient(rgb(0 0 0/clamp(0,calc((var(--deal) - 4) * 3),1)) 0 0),linear-gradient(rgb(0 0 0/clamp(0,calc((var(--deal) - 5) * 3),1)) 0 0),
+        linear-gradient(rgb(0 0 0/clamp(0,calc((var(--deal) - 6) * 3),1)) 0 0),linear-gradient(rgb(0 0 0/clamp(0,calc((var(--deal) - 7) * 3),1)) 0 0);
+      mask-position:1.345% 2.95%,33.78% 2.95%,66.22% 2.95%,98.66% 2.95%,1.345% 96.71%,33.78% 96.71%,66.22% 96.71%,98.66% 96.71%}
+    /* the strip pins in the middle of the screen and slides right to left while the section scrolls; it lets go as the slide ends */
+    [data-s="issue-01"]{view-timeline:--issue block;padding-bottom:calc((100svh - var(--barh) - var(--H)) / 2);
+      grid-template-rows:auto auto calc(var(--H) + (var(--W) * .865 - 70vw + var(--g)) * .85)}
+    figure[data-m^="issue"]{grid-column:full;grid-row:3;align-self:start;justify-self:start;position:sticky;top:calc(var(--barh) + (100svh - var(--barh) - var(--H)) / 2);
+      width:calc(var(--W) / 2);height:var(--H);margin:0;
+      animation:pan linear both;animation-timeline:--issue;animation-range:contain 0% contain 100%;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+    figure[data-m="issue-b"]{margin-left:calc(var(--W) / 2 - 1px)}
+    figure[data-m^="issue"] picture,figure[data-m^="issue"] img{width:100%;height:100%}
+  }
+}
+@keyframes rise{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes breathe{from{opacity:0;translate:0 .6em}to{opacity:1;translate:0 0}}
+@keyframes sweep{from{clip-path:inset(-.2em 100% -.2em 0)}to{clip-path:inset(-.2em -.1em -.2em 0)}}
+@keyframes deal{from{--deal:0}to{--deal:8}}
+/* the strip's own white margins: its first page starts 5.6% in, its last ends 7.9% short of the edge */
+@keyframes pan{from{transform:translateX(calc(30cqw - var(--W) * .056))}to{transform:translateX(calc(100cqw - var(--g) - var(--W) * .921))}}
+
+/* ---------- phones and narrow windows ---------- */
+@media (max-width:899px){
+  [data-s="the-cover"]{grid-template-columns:[full-start] minmax(0,1fr) [main-start a-start b-start] var(--main) [a-end b-end main-end] minmax(0,1fr) [full-end]}
+  [data-s="the-cover"] > p:last-child{justify-self:start}
+  [data-s="eight-layouts"] > p:last-child{justify-self:start}
+}
+@media (max-width:699px){
+  figure[data-m="cover"]{height:max(480px,min(70svh,154vw));min-height:0}
+  figure[data-m="cover"] img{object-position:52% 50%;mask-image:linear-gradient(90deg,transparent calc(var(--band) * .8),#000 calc(var(--band) + 12vw))}
+  [data-s="intro"] blockquote{min-height:84svh}
+  [data-s="sommario"]{--vm:22vw}
+  [data-s="sommario"]::before{top:-1.5em;bottom:auto} /* phones: cut off at the top, DI under the red */
+  [data-s="sommario"] td.c0,[data-s="sommario"] td.c2{font-size:6.2vw}
+}
+@media print{[data-s="intro"] blockquote{min-height:0}}
+
+/* 1. the grid fits the screen under the bar, and every page is dealt while the whole grid is in view */
+figure[data-m="grid"]{width:min(100%,1160px,(100svh - var(--barh) - 72px) * 1.4247)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  figure[data-m="grid"] img{animation-range:entry 40% cover 47%}
+}}

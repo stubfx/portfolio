@@ -4117,6 +4117,214 @@
       }
     ]
   },
+  "work/sguardi/cover.jpg": {
+    "kind": "photo",
+    "width": 2111,
+    "height": 1408,
+    "master": "0048e8ee8c681020d3ee9c36970c53a311fc02143e85209df344c99d7d51378a",
+    "variants": [
+      {
+        "file": "work/sguardi/cover.800.avif",
+        "width": 800,
+        "bytes": 10560,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/cover.1600.avif",
+        "width": 1600,
+        "bytes": 23684,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/cover.2111.avif",
+        "width": 2111,
+        "bytes": 31605,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/cover.800.jpg",
+        "width": 800,
+        "bytes": 40593,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/cover.1600.jpg",
+        "width": 1600,
+        "bytes": 104345,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/cover.jpg",
+        "width": 2111,
+        "bytes": 149138,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/sguardi/grid.jpg": {
+    "kind": "photo",
+    "width": 1590,
+    "height": 1116,
+    "master": "420566bac3bd8147d592d6aa710a3850707ab384b719704e2d0f15ca212c3b89",
+    "variants": [
+      {
+        "file": "work/sguardi/grid.800.avif",
+        "width": 800,
+        "bytes": 5112,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/grid.1590.avif",
+        "width": 1590,
+        "bytes": 8716,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/grid.800.jpg",
+        "width": 800,
+        "bytes": 29097,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/grid.jpg",
+        "width": 1590,
+        "bytes": 70282,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/sguardi/issue-a.jpg": {
+    "kind": "photo",
+    "width": 2048,
+    "height": 944,
+    "master": "415e3b21a7317302ee334088ff81e752fe9e2bff65f202d6ac27e0b4dfc6a357",
+    "variants": [
+      {
+        "file": "work/sguardi/issue-a.800.avif",
+        "width": 800,
+        "bytes": 35601,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/issue-a.1600.avif",
+        "width": 1600,
+        "bytes": 125042,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/issue-a.2048.avif",
+        "width": 2048,
+        "bytes": 204702,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/issue-a.800.jpg",
+        "width": 800,
+        "bytes": 69985,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/issue-a.1600.jpg",
+        "width": 1600,
+        "bytes": 241878,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/issue-a.jpg",
+        "width": 2048,
+        "bytes": 390925,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/sguardi/issue-b.jpg": {
+    "kind": "photo",
+    "width": 2048,
+    "height": 944,
+    "master": "e1e60d952c30f577a90697fb476cac0e276afdfcf5b3c85ff34b6264b6273f08",
+    "variants": [
+      {
+        "file": "work/sguardi/issue-b.800.avif",
+        "width": 800,
+        "bytes": 30444,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/issue-b.1600.avif",
+        "width": 1600,
+        "bytes": 108372,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/issue-b.2048.avif",
+        "width": 2048,
+        "bytes": 179423,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/issue-b.800.jpg",
+        "width": 800,
+        "bytes": 60920,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/issue-b.1600.jpg",
+        "width": 1600,
+        "bytes": 212151,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/issue-b.jpg",
+        "width": 2048,
+        "bytes": 345945,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/sguardi/spreads.jpg": {
+    "kind": "photo",
+    "width": 1758,
+    "height": 1172,
+    "master": "4f8a16858960d837fd8f6033d616f76480ab8a7cd1f14a4d6c93af25b88bd37c",
+    "variants": [
+      {
+        "file": "work/sguardi/spreads.800.avif",
+        "width": 800,
+        "bytes": 46019,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/spreads.1600.avif",
+        "width": 1600,
+        "bytes": 130878,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/spreads.1758.avif",
+        "width": 1758,
+        "bytes": 155297,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/sguardi/spreads.800.jpg",
+        "width": 800,
+        "bytes": 108702,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/spreads.1600.jpg",
+        "width": 1600,
+        "bytes": 320549,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/sguardi/spreads.jpg",
+        "width": 1758,
+        "bytes": 381915,
+        "type": "image/jpeg"
+      }
+    ]
+  },
   "work/tape/a-to-p.png": {
     "kind": "photo",
     "width": 2400,
