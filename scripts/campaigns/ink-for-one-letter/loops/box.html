@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>box: one pen, one sheet, one envelope</title>
+<style>html,body{margin:0;background:#151b2c}canvas{display:block;max-width:100%;height:auto}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// The box, from above, 8 s on a loop. A rigid envelope in vellum card, sealed. The lid lifts away: the pen, one sheet,
+// one envelope, and the card that sends the pen home when its letter is written. Then the lid comes back and the seal
+// closes it again: the same box is the pen's way back to the house.
+import { C, TAU, clamp, lerp, ramp, easeInOutCubic, easeOutCubic, easeOutBack, spring, drawPen, drawSeal, caps, SERIF, fonts, written, drawWritten } from '../lib/ink.js';
+const W = 1920, H = 1080, LOOP = 8;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const BW = 1120, BH = 600, BX = (W - BW) / 2, BY = (H - BH) / 2 + 10;
+const rect = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+const sig = written('une');
+
+function tray(t) {
+  rect(BX + 18, BY + 26, BW, BH, 'rgba(0,0,0,0.28)');                   // the box's own shadow
+  rect(BX, BY, BW, BH, C.vellum3);
+  rect(BX + 26, BY + 26, BW - 52, BH - 52, C.night);                      // lined in night blue
+  // the sheet, folded once, slides out a little when the lid is off
+  const out = easeInOutCubic(ramp(t, 2.5, 3.1)) * (1 - easeInOutCubic(ramp(t, 5.5, 6.0)));
+  const sx = BX + 70, sy = BY + 300 - 60 * out;
+  rect(sx + 8, sy + 10, 330, 230, 'rgba(0,0,0,0.25)');
+  rect(sx, sy, 330, 230, C.vellum); rect(sx, sy + 114, 330, 2, C.vellum3);
+  // one envelope
+  const ex = BX + 440, ey = BY + 330;
+  rect(ex + 8, ey + 10, 300, 190, 'rgba(0,0,0,0.25)');
+  rect(ex, ey, 300, 190, C.vellum);
+  ctx.strokeStyle = C.vellum3; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + 150, ey + 100); ctx.lineTo(ex + 300, ey); ctx.stroke();
+  // the card that sends the pen home
+  const cx = BX + 790, cy = BY + 320;
+  rect(cx + 8, cy + 10, 250, 210, 'rgba(0,0,0,0.25)');
+  rect(cx, cy, 250, 210, C.vellum2);
+  caps(ctx, 'RETURN TO', cx + 125, cy + 62, 15, { track: 0.4, weight: 500 });
+  caps(ctx, 'MAISON VÉLIN', cx + 125, cy + 92, 15, { track: 0.4, weight: 500 });
+  ctx.fillStyle = C.ink; ctx.fillRect(cx + 95, cy + 112, 60, 1.5);
+  ctx.save(); ctx.font = `italic 400 22px ${SERIF}`; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.fillText('One more line, and ink', cx + 125, cy + 150); ctx.fillText('for one more letter.', cx + 125, cy + 178); ctx.restore();
+  // the pen, capped, in its cradle
+  rect(BX + 70, BY + 96, 960, 120, C.vellum2);                           // a cradle of vellum felt
+  drawPen(ctx, BX + 120, BY + 156, 0, 56, { cap: true, length: 15, shadow: false });
+}
+
+function lid(dy, s, sealPress) {
+  ctx.save();
+  ctx.translate(W / 2, BY + BH / 2 + dy); ctx.scale(s, s); ctx.translate(-W / 2, -(BY + BH / 2));
+  rect(BX, BY, BW, BH, C.vellum);
+  // the envelope's flap, printed: a darker triangle and its folds
+  ctx.fillStyle = C.vellum2; ctx.beginPath(); ctx.moveTo(BX, BY); ctx.lineTo(BX + BW, BY); ctx.lineTo(W / 2, BY + BH * 0.58); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = C.vellum3; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(BX, BY + BH); ctx.lineTo(W / 2, BY + BH * 0.5); ctx.lineTo(BX + BW, BY + BH); ctx.stroke();
+  caps(ctx, 'MAISON VÉLIN', W / 2, BY + BH - 46, 20, { track: 0.6, weight: 500 });
+  drawWritten(ctx, sig, W / 2 - 40, BY + BH - 96, 26, { color: () => C.ink, hair: 0.8 });
+  drawSeal(ctx, W / 2, BY + BH * 0.58, 52, { press: sealPress, rot: -0.2 });
+  ctx.restore();
+}
+
+function drawFrame(t) {
+  t = ((t % LOOP) + LOOP) % LOOP;
+  ctx.fillStyle = C.lacquer; ctx.fillRect(0, 0, W, H);
+  tray(t);
+  // the lid: up and away at 1.0 s, back at 6.0 s, the seal pressed again as it lands
+  const up = easeInOutCubic(ramp(t, 1.0, 2.0)), down = easeInOutCubic(ramp(t, 6.0, 7.0));
+  const k = up * (1 - down);
+  const dy = -lerp(0, 860, k), s = 1 + 0.08 * Math.sin(Math.PI * k);
+  const land = t >= 7.0 ? spring(t - 7.0, 32, 10) : 0;
+  if (k < 0.999) {
+    if (k > 0.001) { ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(BX + 18 + 60 * k, BY + 26 + 90 * k + dy * 0.85, BW, BH); }
+    lid(dy, s * (1 - 0.01 * land), t >= 7.0 ? 0.55 + 0.45 * easeOutCubic(ramp(t, 7.0, 7.4)) : 1);
+  }
+}
+window.LOOP = LOOP;
+window.renderFrame = (t) => { drawFrame(t); return cv.toDataURL('image/png'); };
+await fonts();
+window.ready = true;
+if (!navigator.webdriver) { const s0 = performance.now(); const tick = () => { drawFrame((performance.now() - s0) / 1000); requestAnimationFrame(tick); }; tick(); }
+else drawFrame(0);
+</script>

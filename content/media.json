@@ -4377,6 +4377,521 @@
       }
     }
   },
+  "work/ink-for-one-letter/box.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "audio": false,
+    "master": "0f4c985e3d7de67c30bff290ff415cfe69162ccf823983412036c6beb47f7238",
+    "posterAt": 4,
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/box.av1.mp4",
+        "bytes": 93649,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/ink-for-one-letter/box.mp4",
+        "bytes": 148465,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/ink-for-one-letter/box.jpg",
+        "bytes": 45627
+      },
+      "avif": {
+        "file": "work/ink-for-one-letter/box.avif",
+        "bytes": 3715
+      }
+    }
+  },
+  "work/ink-for-one-letter/hero.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 12,
+    "audio": false,
+    "master": "cbfc22062681ac6066ca17b97c8ea902ba41583f26efdd0f42a2595ed4362908",
+    "posterAt": 5,
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/hero.av1.mp4",
+        "bytes": 338352,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/ink-for-one-letter/hero.mp4",
+        "bytes": 355411,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/ink-for-one-letter/hero.jpg",
+        "bytes": 59079
+      },
+      "avif": {
+        "file": "work/ink-for-one-letter/hero.avif",
+        "bytes": 14380
+      }
+    }
+  },
+  "work/ink-for-one-letter/kv-cap.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1500,
+    "master": "c4453cf631a52c5fd84e3d777f6eeaae7e7ad4e7f5dcc03c7f48171918feb3ba",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/kv-cap.800.avif",
+        "width": 800,
+        "bytes": 8247,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-cap.1200.avif",
+        "width": 1200,
+        "bytes": 12570,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-cap.800.jpg",
+        "width": 800,
+        "bytes": 34153,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-cap.jpg",
+        "width": 1200,
+        "bytes": 59359,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/kv-letter.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1500,
+    "master": "e1917171ea2124464596a4823a8a2d79e65b92c1dbc0f8b1f9353fff13a31dfa",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/kv-letter.800.avif",
+        "width": 800,
+        "bytes": 13213,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-letter.1200.avif",
+        "width": 1200,
+        "bytes": 20114,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-letter.800.jpg",
+        "width": 800,
+        "bytes": 44085,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-letter.jpg",
+        "width": 1200,
+        "bytes": 76578,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/kv-world.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1500,
+    "master": "6577893de305366a41a69a542d8407eca16eb400f342bff9768d8ee334695c40",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/kv-world.800.avif",
+        "width": 800,
+        "bytes": 15274,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-world.1200.avif",
+        "width": 1200,
+        "bytes": 23432,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-world.800.jpg",
+        "width": 800,
+        "bytes": 45960,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/kv-world.jpg",
+        "width": 1200,
+        "bytes": 82763,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/marks.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1500,
+    "master": "8cbfee22cb148fef1baf41513d8d0914945d7f7ef7090f3f264d8fd84c72de55",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/marks.800.avif",
+        "width": 800,
+        "bytes": 4255,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/marks.1600.avif",
+        "width": 1600,
+        "bytes": 8177,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/marks.2400.avif",
+        "width": 2400,
+        "bytes": 11459,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/marks.800.jpg",
+        "width": 800,
+        "bytes": 14911,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/marks.1600.jpg",
+        "width": 1600,
+        "bytes": 37757,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/marks.jpg",
+        "width": 2400,
+        "bytes": 65422,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/pen.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1500,
+    "master": "8442357d89e8046652142994239197bbe3ca4edede9bc77b554a7f0462de055a",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/pen.800.avif",
+        "width": 800,
+        "bytes": 5864,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/pen.1600.avif",
+        "width": 1600,
+        "bytes": 12422,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/pen.2400.avif",
+        "width": 2400,
+        "bytes": 17945,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/pen.800.jpg",
+        "width": 800,
+        "bytes": 23661,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/pen.1600.jpg",
+        "width": 1600,
+        "bytes": 61837,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/pen.jpg",
+        "width": 2400,
+        "bytes": 104243,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/poster-london.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 800,
+    "master": "7a0809de32386cd48b515f1dac6739e7327970ff0e04d4391fb7482804275feb",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/poster-london.800.avif",
+        "width": 800,
+        "bytes": 4162,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/poster-london.1600.avif",
+        "width": 1600,
+        "bytes": 8373,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/poster-london.2400.avif",
+        "width": 2400,
+        "bytes": 12640,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/poster-london.800.jpg",
+        "width": 800,
+        "bytes": 14226,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/poster-london.1600.jpg",
+        "width": 1600,
+        "bytes": 35329,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/poster-london.jpg",
+        "width": 2400,
+        "bytes": 58182,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/posters.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1290,
+    "master": "c94e6d970357b7727e4edaf8366d54fc13dabedd2adf657b99065bee30e91efd",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/posters.800.avif",
+        "width": 800,
+        "bytes": 9283,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/posters.1600.avif",
+        "width": 1600,
+        "bytes": 20101,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/posters.2400.avif",
+        "width": 2400,
+        "bytes": 33161,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/posters.800.jpg",
+        "width": 800,
+        "bytes": 37620,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/posters.1600.jpg",
+        "width": 1600,
+        "bytes": 91453,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/posters.jpg",
+        "width": 2400,
+        "bytes": 154188,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/relay.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 14,
+    "audio": false,
+    "master": "0a825f1abf127ecdd0879479540760ea21e9d5ed633f964431a188df7c73461b",
+    "posterAt": 12.6,
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/relay.av1.mp4",
+        "bytes": 372004,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/ink-for-one-letter/relay.mp4",
+        "bytes": 284404,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/ink-for-one-letter/relay.jpg",
+        "bytes": 110786
+      },
+      "avif": {
+        "file": "work/ink-for-one-letter/relay.avif",
+        "bytes": 33227
+      }
+    }
+  },
+  "work/ink-for-one-letter/social.mp4": {
+    "kind": "video",
+    "width": 1080,
+    "height": 1920,
+    "duration": 12,
+    "audio": false,
+    "master": "66bebd066c4bdbf1f5a1f2ce29456a2f7af4af1d415807e6c49ca727b6078189",
+    "posterAt": 3,
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/social.av1.mp4",
+        "bytes": 400524,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/ink-for-one-letter/social.mp4",
+        "bytes": 535199,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/ink-for-one-letter/social.jpg",
+        "bytes": 51406
+      },
+      "avif": {
+        "file": "work/ink-for-one-letter/social.avif",
+        "bytes": 11100
+      }
+    }
+  },
+  "work/ink-for-one-letter/street.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1500,
+    "master": "03a1023d48ddd517a7331d278cfc7dd34885bc09cae361c5368681beae0b0d49",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/street.800.avif",
+        "width": 800,
+        "bytes": 3826,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/street.1600.avif",
+        "width": 1600,
+        "bytes": 6880,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/street.2400.avif",
+        "width": 2400,
+        "bytes": 8277,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/street.800.jpg",
+        "width": 800,
+        "bytes": 23933,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/street.1600.jpg",
+        "width": 1600,
+        "bytes": 55872,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/street.jpg",
+        "width": 2400,
+        "bytes": 89711,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/system.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1500,
+    "master": "edcc80fa4e3b05a342f452323d92867e05581e4782177d8bddf379850be997e6",
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/system.800.avif",
+        "width": 800,
+        "bytes": 9611,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/system.1600.avif",
+        "width": 1600,
+        "bytes": 21151,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/system.2400.avif",
+        "width": 2400,
+        "bytes": 32348,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ink-for-one-letter/system.800.jpg",
+        "width": 800,
+        "bytes": 33091,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/system.1600.jpg",
+        "width": 1600,
+        "bytes": 84529,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ink-for-one-letter/system.jpg",
+        "width": 2400,
+        "bytes": 147547,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ink-for-one-letter/une-lettre.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 60,
+    "audio": true,
+    "master": "dfcf64992743f730b58bd97b266725a17c9eea4e6cfb0306fc1004fed7599ffa",
+    "posterAt": 39.9,
+    "variants": [
+      {
+        "file": "work/ink-for-one-letter/une-lettre.av1.mp4",
+        "bytes": 6732777,
+        "type": "video/mp4; codecs=\"av01.0.09M.08\""
+      },
+      {
+        "file": "work/ink-for-one-letter/une-lettre.mp4",
+        "bytes": 8388586,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/ink-for-one-letter/une-lettre.jpg",
+        "bytes": 49175
+      },
+      "avif": {
+        "file": "work/ink-for-one-letter/une-lettre.avif",
+        "bytes": 9391
+      }
+    }
+  },
   "work/interstellar-credits/orbits.jpg": {
     "kind": "photo",
     "width": 1408,

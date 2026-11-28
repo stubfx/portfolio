@@ -65,13 +65,14 @@ Fully generated campaigns, for agencies of the future that never sleep. One line
 - [Direction as code](work/direction-as-code.md): One file plays a whole campaign while the agency sleeps.
 - [2bis](work/2bis.md): The hour the clocks go back happens twice. A festival for the second one.
 - [Say something](work/say-something.md): The launch of Tall Talk, an invented game your chat builds word by word.
-- Ink for one letter: An invented maison launches a pen with ink for one letter, and draws one line around the world in a day.
+- [Ink for one letter](work/ink-for-one-letter.md): An invented maison launches a pen with ink for one letter, and draws one line around the world in a day.
 
 | Campaign | Brief to live | Agents' tokens |
 | --- | --- | --- |
 | [Direction as code](work/direction-as-code.md) | {wall} | {tokens} |
 | [2bis](work/2bis.md) | 2 h 03 min | 500,279 |
 | [Say something](work/say-something.md) | 2 h 03 min | 592,726 |
+| [Ink for one letter](work/ink-for-one-letter.md) | {wall} | {tokens} |
 | Average | 2 h 03 min | 546,502 |
 
 ## Now

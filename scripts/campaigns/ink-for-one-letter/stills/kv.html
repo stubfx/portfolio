@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>key visuals: Ink for one letter</title>
+<style>html,body{margin:0;background:#f2ece1}canvas{display:block;max-width:100%;height:auto}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// The three key visuals, 4:5. ?n=1 the letter (the pen still on the last full stop); ?n=2 the world (one line around
+// it, sealed where it closes); ?n=3 the cap (one line engraved for every letter the pen has written).
+import { C, TAU, written, drawWritten, drawPen, drawSeal, caps, fonts, SERIF, inkAge } from '../lib/ink.js';
+import { buildLine, prepare, drawWorld, wrap } from '../lib/planet.js';
+const W = 1600, H = 2000, n = +(new URLSearchParams(location.search).get('n') || 1);
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const ital = (text, x, y, size, align = 'center', color = C.ink) => { ctx.save(); ctx.font = `italic 400 ${size}px ${SERIF}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(text, x, y); ctx.restore(); };
+const roman = (text, x, y, size, align = 'center', color = C.ink) => { ctx.save(); ctx.font = `400 ${size}px ${SERIF}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(text, x, y); ctx.restore(); };
+
+function kvLetter() {
+  ctx.fillStyle = C.vellum; ctx.fillRect(0, 0, W, H);
+  caps(ctx, 'UNE', W / 2, 250, 34, { track: 0.7, weight: 500 });
+  ital('Ink for one letter.', W / 2, 400, 104);
+  const a = written('I only had ink for one letter,'), b = written('so this one is yours.');
+  const xh = 58;
+  drawWritten(ctx, a, 190, 980, xh, { color: () => C.ink });
+  const last = drawWritten(ctx, b, 190, 1150, xh, { color: (k, p) => inkAge((b.dur - p.t) * 1.2) });
+  const tip = last[last.length - 1];
+  drawPen(ctx, tip.x, tip.y, (52 * Math.PI) / 180, 74, { ink: 0.06 });
+  caps(ctx, 'MAISON VÉLIN', W / 2, 1880, 24, { track: 0.6, weight: 500 });
+}
+
+function kvWorld() {
+  const R = 30, line = prepare(buildLine({ R }));
+  const z = 0.36 * W / (R + 8);
+  drawWorld(ctx, line, { cx: 0, cy: 0, z, ax: W / 2, ay: 900, theta: 0 }, (p) => {
+    const d = inkAge(9), m = C.moon; return p.night > 0.5 ? m : d;
+  }, { twinkle: 0.3, atmosphere: [6, 16], hair: 1.2 });
+  const w = wrap(R, -2.6, 2.0);
+  drawSeal(ctx, W / 2 + w.x * z, 900 - w.y * z, 2.9 * z, { press: 1, rot: -0.25 + w.phi });
+  ital('One line around the world.', W / 2, 1640, 76);
+  caps(ctx, 'UNE · INK FOR ONE LETTER', W / 2, 1740, 22, { track: 0.5, weight: 500 });
+  caps(ctx, 'MAISON VÉLIN', W / 2, 1880, 24, { track: 0.6, weight: 500 });
+}
+
+function kvCap() {
+  ctx.fillStyle = C.vellum; ctx.fillRect(0, 0, W, H);
+  drawPen(ctx, 470, 230, Math.PI / 2, 120, { cap: true, rings: 40, length: 12 });
+  ital('Every letter', 720, 900, 96, 'left');
+  ital('leaves a line.', 720, 1010, 96, 'left');
+  roman('When the ink runs out, UNE goes home', 724, 1130, 34, 'left', '#4d5366');
+  roman('to the house in its box. It comes back', 724, 1180, 34, 'left', '#4d5366');
+  roman('full, with one more line on the cap.', 724, 1230, 34, 'left', '#4d5366');
+  caps(ctx, 'UNE', 724, 1400, 26, { track: 0.6, align: 'left', weight: 500 });
+  caps(ctx, 'MAISON VÉLIN', 724, 1880, 24, { track: 0.6, align: 'left', weight: 500 });
+}
+
+window.renderFrame = () => { [kvLetter, kvWorld, kvCap][n - 1](); return cv.toDataURL('image/png'); };
+await fonts();
+window.renderFrame();
+window.ready = true;
+</script>

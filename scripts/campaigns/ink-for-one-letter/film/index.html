@@ -1,0 +1,215 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Une lettre: the launch film (60 s)</title>
+<style>html,body{margin:0;background:#1b2236}canvas{display:block;max-width:100%;height:auto;margin:auto}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// UNE LETTRE, Maison Vélin's launch film. 60 s, 1920x1080, a pure function of t.
+// One line, never lifted: it writes the letter on the top of a small world, runs off as the horizon (a city, cypress
+// hills, the sea at dusk, mountains, a city at night, a house with one window lit), writes the reply by night, comes
+// back at dawn and closes on itself. The camera pulls back: one line around the world. The seal closes it. End card.
+// render.py renders it; score.py writes its sound from filmData() (the nib's speed, the cues).
+import { C, TAU, clamp, lerp, ramp, smooth, easeInOutCubic, easeOutCubic, easeOutBack, easeInCubic, spring, rnd, mix, at, nibStroke, decimate, inkAge, drawPen, drawSeal, caps, fonts, SERIF } from '../lib/ink.js';
+import { buildLine, wrap, nightAt } from '../lib/planet.js';
+
+const W = 1920, H = 1080, DURATION = 60, R = 30;
+const line = buildLine({ R });
+const { pts, decor, T } = line;
+const NIB = (40 * Math.PI) / 180, NIBW = 0.2;
+const T_LIFT = T.back + 0.25, T_PULL = [T.back, 51.6], T_SEAL = 52.3, T_END = 54.2;
+
+// static world geometry: positions and the nib's edge, per sample
+for (const p of pts) {
+  const w = wrap(R, p.s, p.h); p.wx = w.x; p.wy = w.y; p.phi = w.phi;
+  const tx = Math.cos(p.phi), ty = -Math.sin(p.phi), nx = Math.sin(p.phi), ny = Math.cos(p.phi);
+  p.ex = (Math.cos(NIB) * tx + Math.sin(NIB) * nx) * NIBW / 2;
+  p.ey = (Math.cos(NIB) * ty + Math.sin(NIB) * ny) * NIBW / 2;
+  p.nb = Math.round(smooth((nightAt(p.phi) - 0.3) / 0.4) * 6); // the line turns to moonlight a little after the sky does
+}
+// colours: 7 ages x 7 nights, built once
+const PAL = [];
+for (let a = 0; a <= 6; a++) for (let n = 0; n <= 6; n++) PAL.push(mix(inkAge(a / 6 * 1.5), inkAge(a / 6 * 1.5, 1.5, '#c3cdf0', C.moon), n / 6));
+
+// --- the camera: follows the nib along the ground (s smoothed, height by scene), then pulls back ---------------------
+const RATE = 120, N = DURATION * RATE + 1;
+const rawS = new Float32Array(N);
+for (let k = 0; k < N; k++) rawS[k] = nibAt(k / RATE).s;
+const camS = gauss(rawS, 0.45 * RATE);
+function gauss(a, sig) {
+  const r = Math.ceil(sig * 3), w = Array.from({ length: 2 * r + 1 }, (_, i) => Math.exp(-((i - r) ** 2) / (2 * sig * sig)));
+  const out = new Float32Array(a.length);
+  for (let k = 0; k < a.length; k++) { let s = 0, ws = 0; for (let i = -r; i <= r; i++) { const j = clamp(k + i, 0, a.length - 1); s += a[j] * w[i + r]; ws += w[i + r]; } out[k] = s / ws; }
+  return out;
+}
+const tab = (arr, t) => { const x = clamp(t * RATE, 0, N - 1), i = Math.floor(x), f = x - i; return lerp(arr[i], arr[Math.min(N - 1, i + 1)], f); };
+
+/** The nib: where it is at time t (unrolled and world), and whether it touches. */
+function nibAt(t) {
+  const { i, f } = at(pts, t), a = pts[i], b = pts[Math.min(pts.length - 1, i + 1)];
+  return { s: lerp(a.s, b.s, f), h: lerp(a.h, b.h, f), i, part: a.part };
+}
+
+// zoom (px per x-height) and the camera's height above the ground, by scene
+const KEYS = [[0, 118, 0.75], [T.letterEnd - 0.4, 118, 0.75], [T.flourishEnd + 0.6, 40, 3.2], [T.there - 1.2, 37, 3.4], [T.there + 1.0, 82, 1.2], [T.replyEnd - 0.4, 82, 1.0],
+  [T.replyEnd + 1.6, 36, 3.0], [T.back, 25, 4.0]];
+function scene(t) {
+  let k = 0;
+  while (k < KEYS.length - 1 && t > KEYS[k + 1][0]) k++;
+  const a = KEYS[k], b = KEYS[Math.min(k + 1, KEYS.length - 1)];
+  const x = b[0] > a[0] ? easeInOutCubic(ramp(t, a[0], b[0])) : 0;
+  // zoom eases in log space, so a big change feels even
+  return { z: Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), x)), hc: lerp(a[2], b[2], x) };
+}
+
+function camera(t) {
+  const { z: zf, hc } = scene(t);
+  const s = tab(camS, t), theta = s / R;
+  const tgt = wrap(R, s, hc);
+  const pb = easeInOutCubic(ramp(t, T_PULL[0], T_PULL[1]));
+  const zPull = 0.4 * H / (R + 8.5);
+  let z = Math.exp(lerp(Math.log(zf), Math.log(zPull), pb));
+  let cx = lerp(tgt.x, 0, pb), cy = lerp(tgt.y, 0, pb), ax = lerp(0.6 * W, 0.5 * W, pb), ay = lerp(0.56 * H, 0.5 * H, pb);
+  // the end card: the world shrinks and rises to make room for the name
+  const ec = easeInOutCubic(ramp(t, T_END, T_END + 1.6));
+  z *= lerp(1, 0.62, ec); ay = lerp(ay, 0.37 * H, ec);
+  return { z, cx, cy, ax, ay, theta: lerp(theta, TAU, pb), c: Math.cos(theta), sn: Math.sin(theta) };
+}
+
+// --- drawing ----------------------------------------------------------------------------------------------------------
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const sk = document.createElement('canvas'); sk.width = W; sk.height = H; const sctx = sk.getContext('2d');
+const S = pts.map(() => ({ x: 0, y: 0 }));
+
+function drawFrame(t) {
+  const cam = camera(t);
+  const th = cam.theta, co = Math.cos(th), si = Math.sin(th), z = cam.z;
+  const toScreen = (x, y) => { const dx = x - cam.cx, dy = y - cam.cy; return { x: cam.ax + (dx * co - dy * si) * z, y: cam.ay - (dx * si + dy * co) * z }; };
+  const vec = (x, y) => ({ x: (x * co - y * si) * z, y: -(x * si + y * co) * z });
+  const centre = toScreen(0, 0), top = vec(0, 1), aTop = Math.atan2(top.y, top.x);
+
+  // the sky: day on one side of the world, night on the other. Pulled back, the night is an atmosphere around the world
+  const sky = ctx.createConicGradient(aTop, centre.x, centre.y), gnd = ctx.createConicGradient(aTop, centre.x, centre.y);
+  for (let k = 0; k <= 48; k++) {
+    const n = nightAt((k / 48) * TAU);
+    sky.addColorStop(k / 48, mix(C.vellum, C.night, n));
+    gnd.addColorStop(k / 48, mix(C.vellum2, C.night2, n));
+  }
+  const pb = ramp(t, T_PULL[0], T_PULL[1] + 1);
+  if (pb <= 0) { ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H); }
+  else {
+    ctx.fillStyle = C.vellum; ctx.fillRect(0, 0, W, H);
+    sctx.globalCompositeOperation = 'source-over'; sctx.clearRect(0, 0, W, H); sctx.fillStyle = sky; sctx.fillRect(0, 0, W, H);
+    const r0 = lerp(R + 60, R + 6, smooth(pb)) * z, r1 = lerp(R + 120, R + 15, smooth(pb)) * z;
+    const fall = sctx.createRadialGradient(centre.x, centre.y, r0, centre.x, centre.y, r1);
+    fall.addColorStop(0, '#000'); fall.addColorStop(1, 'rgba(0,0,0,0)');
+    sctx.globalCompositeOperation = 'destination-in'; sctx.fillStyle = fall; sctx.fillRect(0, 0, W, H);
+    ctx.drawImage(sk, 0, 0);
+  }
+
+  // stars, the moon and the sun
+  for (const d of decor) {
+    if (d.type === 'window') continue;
+    const w = wrap(R, d.s, d.h), q = toScreen(w.x, w.y), n = nightAt(w.phi);
+    if (q.x < -200 || q.x > W + 200 || q.y < -200 || q.y > H + 200) continue;
+    if (d.type === 'star' && n > 0.3) {
+      const r = Math.max(0.9, d.r * z * (0.75 + 0.35 * Math.sin(t * (1.5 + d.tw * 2) + d.tw * 9)));
+      ctx.fillStyle = mix(C.night, C.moon, n); ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, TAU); ctx.fill();
+    } else if (d.type === 'moon') {
+      const r = d.r * z; ctx.fillStyle = C.moon; ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, TAU); ctx.fill();
+      const off = vec(0.45, 0.25); ctx.fillStyle = C.night; ctx.beginPath(); ctx.arc(q.x + off.x * d.r, q.y + off.y * d.r, r * 0.92, 0, TAU); ctx.fill();
+    } else if (d.type === 'sun') {
+      const r = d.r * z; ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, TAU); ctx.fill();
+    }
+  }
+  // the ground
+  ctx.fillStyle = gnd; ctx.beginPath(); ctx.arc(centre.x, centre.y, (R - 0.02) * z, 0, TAU); ctx.fill();
+
+  // windows, lit as the line passes
+  for (const d of decor) {
+    if (d.type !== 'window' || t < d.t) continue;
+    const a = wrap(R, d.s, d.h), n = nightAt(a.phi);
+    if (n < 0.5) continue;
+    const q = toScreen(a.x, a.y), u = vec(Math.cos(a.phi), -Math.sin(a.phi)), v = vec(Math.sin(a.phi), Math.cos(a.phi));
+    const k = easeOutBack(ramp(t, d.t, d.t + 0.25));
+    ctx.fillStyle = C.gold3;
+    ctx.beginPath();
+    const ww = d.w * k, hh = d.hh * k, ox = (d.w - ww) / 2, oy = (d.hh - hh) / 2;
+    const P0 = { x: q.x + u.x * ox + v.x * oy, y: q.y + u.y * ox + v.y * oy };
+    ctx.moveTo(P0.x, P0.y); ctx.lineTo(P0.x + u.x * ww, P0.y + u.y * ww); ctx.lineTo(P0.x + u.x * ww + v.x * hh, P0.y + u.y * ww + v.y * hh); ctx.lineTo(P0.x + v.x * hh, P0.y + v.y * hh);
+    ctx.fill();
+  }
+
+  // the line, written so far
+  const nib = nibAt(t);
+  const upto = t >= pts[pts.length - 1].t ? pts.length : nib.i + 1;
+  for (let k = 0; k < upto; k++) { const p = pts[k], q = S[k]; const dx = p.wx - cam.cx, dy = p.wy - cam.cy; q.x = cam.ax + (dx * co - dy * si) * z; q.y = cam.ay - (dx * si + dy * co) * z; }
+  if (upto < pts.length) { const a = pts[nib.i], b = pts[nib.i + 1], f = at(pts, t).f, q = S[nib.i + 1]; const tip = toScreen(lerp(a.wx, b.wx, f), lerp(a.wy, b.wy, f)); q.x = tip.x; q.y = tip.y; }
+  const ex = (k) => { const p = pts[k]; return [(p.ex * co - p.ey * si) * z, -(p.ex * si + p.ey * co) * z]; };
+  const col = (k) => { const p = pts[k], a = Math.round(clamp((t - p.t) / 1.5) * 6); return PAL[a * 7 + p.nb]; };
+  const keep = decimate(S, 0, upto), SK = keep.map((k) => S[k]);
+  nibStroke(ctx, SK, 0, SK.length, (i) => ex(keep[i]), (i) => col(keep[i]), Math.max(1.1, z * 0.012));
+
+  // the seal, where the line closes
+  if (t >= T_SEAL - 0.18) {
+    const w = wrap(R, -2.6, 2.0), q = toScreen(w.x, w.y);
+    const drop = ramp(t, T_SEAL - 0.18, T_SEAL), sq = spring(t - T_SEAL, 30, 9);
+    const sc = (1 + 0.9 * (1 - easeInCubic(drop))) * (1 + 0.12 * sq);
+    ctx.globalAlpha = clamp(drop * 1.6);
+    drawSeal(ctx, q.x, q.y, 2.9 * z * sc, { press: easeOutCubic(ramp(t, T_SEAL + 0.05, T_SEAL + 0.45)), rot: -0.25 + w.phi });
+    ctx.globalAlpha = 1;
+  }
+
+  // the pen: in, writing, out
+  if (t > 0.4 && t < T_LIFT + 1.2) {
+    const tipT = clamp(t, T.touch, T_LIFT), n2 = nibAt(tipT);
+    const w = wrap(R, n2.s, n2.h), q = toScreen(w.x, w.y);
+    const ang = (52 * Math.PI) / 180 + (n2.s / R - cam.theta);
+    const inK = 1 - easeOutCubic(ramp(t, 0.4, T.touch)), outK = easeInCubic(ramp(t, T_LIFT, T_LIFT + 1.1));
+    const away = (inK + outK) * 1600, lift = 14 * (1 - easeOutBack(ramp(t, T.touch - 0.5, T.touch)));
+    const size = clamp(18 + z * 0.62, 30, 96);
+    const ink = 1 - ramp(tipT, T.touch, T.back) * 0.94;   // the window drains: the whole line is one letter's worth
+    drawPen(ctx, q.x + Math.cos(ang) * (away + lift), q.y + Math.sin(ang) * (away + lift), ang, size, { rings: 0, ink });
+  }
+
+  // the opening: the house's name, before the pen arrives
+  if (t < T.touch + 0.6) {
+    ctx.globalAlpha = easeOutCubic(ramp(t, 0.15, 0.9)) * (1 - ramp(t, T.touch - 0.6, T.touch + 0.5));
+    caps(ctx, 'MAISON VÉLIN', W / 2, 0.2 * H, 26, { track: 0.6, weight: 500 });
+    ctx.globalAlpha = 1;
+  }
+
+  // the end card
+  if (t >= T_END + 0.6) {
+    const a1 = easeOutCubic(ramp(t, T_END + 0.7, T_END + 1.6)), a2 = easeOutCubic(ramp(t, T_END + 1.3, T_END + 2.2)), a3 = easeOutCubic(ramp(t, T_END + 1.9, T_END + 2.8));
+    ctx.globalAlpha = a1; caps(ctx, 'UNE', W / 2, 0.79 * H + 16 * (1 - a1), 104, { track: 0.62, weight: 500 });
+    ctx.globalAlpha = a2;
+    ctx.save(); ctx.font = `italic 400 44px ${SERIF}`; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.fillText('Ink for one letter.', W / 2, 0.87 * H + 10 * (1 - a2)); ctx.restore();
+    ctx.globalAlpha = a3; caps(ctx, 'MAISON VÉLIN', W / 2, 0.94 * H, 20, { track: 0.6, weight: 500 });
+    ctx.globalAlpha = 1;
+  }
+}
+
+/** What the score needs: the nib's speed (x-heights/s) and how close the camera is, 240 times a second, and the cues. */
+window.filmData = () => {
+  const rate = 240, out = { rate, speed: [], width: [], zoom: [], night: [], cues: { touch: T.touch, lift: T_LIFT, seal: T_SEAL, end: T_END, ...T } };
+  let prev = nibAt(0);
+  for (let k = 0; k <= DURATION * rate; k++) {
+    const t = k / rate, n = nibAt(t);
+    const touching = t >= T.touch && t <= T_LIFT;
+    const ds = n.s - prev.s, dh = n.h - prev.h, L = Math.hypot(ds, dh);
+    out.speed.push(touching ? L * rate : 0);
+    out.width.push(L > 1e-6 ? Math.abs(Math.sin(Math.atan2(dh, ds) - NIB)) : 0);   // how much of the nib's edge drags
+    out.zoom.push(camera(t).z);
+    out.night.push(nightAt(n.s / R));
+    prev = n;
+  }
+  return out;
+};
+window.DURATION = DURATION;
+window.renderFrame = (t) => { drawFrame(t); return cv.toDataURL('image/png'); };
+await fonts();
+window.ready = true;
+if (!navigator.webdriver) { const t0 = performance.now(); const tick = () => { drawFrame(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(tick); }; tick(); }
+else drawFrame(0);
+</script>

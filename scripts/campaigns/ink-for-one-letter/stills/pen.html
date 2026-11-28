@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>pen: UNE, plate I</title>
+<style>html,body{margin:0;background:#f2ece1}canvas{display:block;max-width:100%;height:auto}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Plate I: UNE drawn like a patent. New, with its cap off; after forty letters, capped, forty lines on the cap.
+// Numbers only: the page's text says what each one is (1 nib, 2 window, 3 barrel, 4 cap, 5 clip, 6 the lines).
+// A magnified nib shows the broad edge at work.
+import { C, TAU, drawPen, caps, fonts, SERIF, written, drawWritten, inkAge } from '../lib/ink.js';
+const W = 2400, H = 1500;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const d = 88;
+function callout(n, x, y, lx, ly) {
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(lx, ly); ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, TAU); ctx.fill();
+  ctx.fillStyle = C.vellum; ctx.beginPath(); ctx.arc(lx, ly, 25, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(lx, ly, 25, 0, TAU); ctx.stroke();
+  ctx.save(); ctx.font = `500 28px ${SERIF}`; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.fillText(String(n), lx, ly + 10); ctx.restore();
+}
+function draw() {
+  ctx.fillStyle = C.vellum; ctx.fillRect(0, 0, W, H);
+  caps(ctx, 'UNE', 200, 150, 26, { track: 0.5, align: 'left', weight: 500 });
+  caps(ctx, 'MAISON VÉLIN', 200, 190, 16, { track: 0.5, align: 'left', color: '#5b6070' });
+  caps(ctx, 'PLATE I', W - 200, 150, 26, { track: 0.5, align: 'right', weight: 500 });
+  // the new pen, cap off, and its cap
+  const y1 = 560, x1 = 300;
+  drawPen(ctx, x1, y1, 0, d, { posted: false, shadow: false });
+  drawPen(ctx, 1830, y1, 0, d, { cap: true, length: 0, shadow: false });
+  // the pen after forty letters, capped
+  const y2 = 1010, x2 = 300;
+  drawPen(ctx, x2, y2, 0, d, { cap: true, rings: 40, shadow: false });
+  // callouts: 1 nib, 2 window, 3 barrel, 4 cap, 5 clip, 6 the lines
+  const nibL = d * 1.55, secL = d * 0.85, x0 = x1 + nibL + secL;
+  callout(1, x1 + nibL * 0.45, y1 - 6, x1 + 40, y1 - 190);
+  callout(2, x0 + d * 1.3, y1, x0 + d * 1.3, y1 - 190);
+  callout(3, x0 + d * 6, y1 + d * 0.3, x0 + d * 6, y1 + 190);
+  callout(4, 1830 + d * 4.2, y1 + d * 0.4, 2300, y1 + 165);
+  callout(5, 1830 + d * 2.6, y1 - d * 0.62, 1830 + d * 2.6, y1 - 190);
+  callout(6, x2 + d * 1.6, y2 - d * 0.3, x2 + d * 1.6, y2 - 190);
+  // what the ink window holds: one tick, one letter
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+  caps(ctx, 'NEW', x1, y1 + 150, 18, { track: 0.5, align: 'left' });
+  caps(ctx, 'AFTER FORTY LETTERS', x2, y2 + 150, 18, { track: 0.5, align: 'left' });
+  // the nib, magnified, writing a thick and a thin
+  const cx = 1980, cy = 1010, r = 270;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.vellum2; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  const w = written('une', { lead: true });
+  drawWritten(ctx, w, cx - 215, cy + 40, 150, { color: (k, p) => inkAge((w.dur - p.t) * 2.5) });
+  const tip = { x: cx - 215 + (w.pts[w.pts.length - 1].x) * 150, y: cy + 40 - w.pts[w.pts.length - 1].y * 150 };
+  drawPen(ctx, tip.x, tip.y, (52 * Math.PI) / 180, 150, { shadow: false, posted: false, length: 4 });
+  ctx.restore();
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x1 + 20, y1, 70, 0, TAU); ctx.setLineDash([4, 6]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x1 + 20 + 70 * Math.cos(0.9), y1 + 70 * Math.sin(0.9)); ctx.lineTo(cx - r * Math.cos(0.75), cy - r * Math.sin(0.75)); ctx.setLineDash([4, 6]); ctx.stroke(); ctx.setLineDash([]);
+}
+window.renderFrame = () => { draw(); return cv.toDataURL('image/png'); };
+await fonts();
+draw();
+window.ready = true;
+</script>
