@@ -273,7 +273,7 @@ Three real cases retire the WIP banner: the first three academy pages do it.
 
 ## 11. Worlds
 
-A project page can bring its own look ([DESIGN.md](DESIGN.md) section 10). Its files sit in the page's media folder:
+A project page can bring its own look ([DESIGN.md](DESIGN.md) section 10). How one is made, step by step: [WORLDS.md](WORLDS.md). Its files sit in the page's media folder:
 
 | File | What it is |
 | --- | --- |

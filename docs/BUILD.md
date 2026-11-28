@@ -28,6 +28,7 @@ How the site is built, served and deployed.
 | `media.mjs` | Photos, transparent images (WebP and PNG, transparency kept), loops, players, embed posters, the manifest. Names Luca as author in every JPEG, PNG and MP4 it writes. Masters stay outside the repo (`~/porcofolio/masters/`, `~/porcofolio/readymag-archive/`) | ffmpeg and ffprobe |
 | `scripts/fonts.py` | Subsetting the fonts, fallback metrics, glyph coverage | `uv run --with fonttools --with brotli` |
 | `scripts/outcomes/` | The homepage loop: a 2D canvas animation, rendered frame by frame, then through `media.mjs` | `uv run --with playwright==1.64.1`, the Playwright server on the host, ffmpeg |
+| `scripts/worlds/` | Making a world (docs/WORLDS.md): `screens.py` (viewport captures while scrolling), `sheet.py` (contact sheets), `hold.py` (commit one page while others are in review) | `uv run --with playwright==1.64.1` or `--with pillow`; `hold.py` needs plain Python |
 | `test/e2e/check.py` | Browser checks | `uv run --with playwright==1.64.1` and the Playwright server on the host |
 
 ## 2. Repository
@@ -55,9 +56,10 @@ build.mjs
 media.mjs
 scripts/fonts.py
 scripts/outcomes/         the homepage loop: index.html (the animation), render.py
+scripts/worlds/           screens.py, sheet.py, hold.py: making a world (docs/WORLDS.md)
 test/                     node --test files, fixtures, test/e2e/ (browser checks)
 .github/workflows/pages.yml
-docs/
+docs/                     the contract; docs/worlds/: the art-director brief and each world's art direction
 ```
 
 ## 3. Commands
