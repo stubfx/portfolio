@@ -26,7 +26,7 @@ Top to bottom, the mark loosens.
 
 ## Ro**m**a
 
-The a of Roma is an arch, built from pixels.
+The m of Roma is a block. The a beside it is an arch, built from pixels.
 
 ![The arch on blue.](roma-game-jam/arch-blue.jpg)
 

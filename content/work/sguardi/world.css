@@ -158,3 +158,13 @@ figure[data-m="grid"]{width:min(100%,1160px,(100svh - var(--barh) - 72px) * 1.42
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
   figure[data-m="grid"] img{animation-range:entry 40% cover 47%}
 }}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix: the grid is dealt by the time it is fully on screen, and each chapter of the sommario has breathed in by
+   the time its name is. On a phone or a tablet the grid is small, so it sat whole on screen for 200-260 px of scroll
+   with only some of the eight layouts dealt (and the text above it says eight); at 1920x1080 for 80 px. A chapter's
+   name is the top line of a taller row, so it was whole on screen at 60-95% opacity for a moment */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  figure[data-m="grid"] img{animation-range:entry 40% entry 100%}
+  [data-s="sommario"] tr{animation-range:entry 0% entry 25%}
+}}

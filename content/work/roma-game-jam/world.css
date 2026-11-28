@@ -278,3 +278,27 @@ figure[data-m^=post-]{--sizes:"(min-width:900px) 30vw, 46vw"}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
   .page h2 strong{animation-range:entry 40% cover 48%}
 }}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix 1: the m of each chapter bounces in time, once the heading is fully on screen. Review fix 1 had moved the
+   scrub to "entry 40% to cover 48%", so for 900-1200 px of scroll per page the heading sat whole on screen with its m
+   shrunk to a fifth ("ga m e", "ja m" on a phone) or blown up, wherever the scroll stopped. Now a scroll-driven
+   switch (--rgj-in on the heading, 0 until its m is fully in, then 1) fires a timed bounce through a style query: still
+   seen, never left half-way, and it plays again each time the heading comes back up from below */
+@property --rgj-in{syntax:"<integer>";inherits:true;initial-value:1}
+@keyframes rgj-arm{from,to{--rgj-in:0}}
+@keyframes rgj-pop{0%{scale:.2;translate:0 .25em}60%{scale:1.2;translate:0 -.04em}80%{scale:.94}100%{scale:1;translate:0}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .page h2:has(> strong){timeline-scope:--rgj-m;animation:rgj-arm linear backwards;animation-timeline:--rgj-m;animation-range:cover 0% entry 100%}
+  .page h2 strong{view-timeline:--rgj-m block;animation:none;scale:.2;translate:0 .25em}
+  @container style(--rgj-in:1){.page h2 strong{scale:1;translate:0;animation:rgj-pop .5s cubic-bezier(.25,.6,.4,1) both}}
+}}
+
+/* sweep fix 2: the two bands of the punch line slide in while the punch line comes in, and are home when it is fully on
+   screen. Each band ran on its own timeline to cover 35-42%, so a stop left "jam all night" off the right edge of a
+   phone (and "play all day." 180 px short on desktop) with the whole line on screen */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .page .punch{view-timeline:--rgj-punch block}
+  .page .punch strong:first-child{animation-timeline:--rgj-punch;animation-range:entry 0% entry 60%} /* the line is tilted: the first band's low corner is in view before the line is */
+  .page .punch strong:last-child{animation-timeline:--rgj-punch;animation-range:entry 20% entry 100%}
+}}

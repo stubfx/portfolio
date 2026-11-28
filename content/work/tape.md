@@ -10,7 +10,7 @@ In the drawing, each outline runs around its shape and closes where it began. A 
 
 ## Break the loop
 
-TAPE cuts each loop open. Across a stem or through a counter, the cut keeps one width: the x marked on the title.
+TAPE cuts each loop open, like the tape at a finish line. Across a stem or through a counter, the cut keeps one width: x, the orange boxes on the title.
 
 ```logic
 LETTER                      CUT
@@ -28,8 +28,6 @@ the pieces ◀────────────────┘
 ▼
 A to Z, L left whole
 ```
-
-Uniform cut modulation ensures rhythmic spatial integrity.
 
 ## Typescale
 

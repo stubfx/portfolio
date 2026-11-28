@@ -49,7 +49,7 @@ In the book, the cream cheese gets a body: a white ribbon with a hand at the end
 
 ![Soups and salads. The hand points down at the bowl.](philadelphia/soups-salads.png)
 
-![Craving something on your break today? Here the hand turns blue, on a swirl of cream cheese.](philadelphia/craving.png)
+![“Craving something on your break today?” Here the hand turns blue, on a swirl of cream cheese.](philadelphia/craving.png)
 
 ## Off the page
 
@@ -79,9 +79,9 @@ a dish people can see ◀─────┘
 a reason to pay more
 ```
 
-The restaurant gets a name people know and want. Philadelphia gets to show what it can do, one dish at a time.
+The restaurant would get a name people know and want. Philadelphia would get to show what it can do, one dish at a time.
 
-And the trade gets one message: choosing Philadelphia means choosing better.
+And the trade would get one message: choosing Philadelphia means choosing better.
 
 ---
 

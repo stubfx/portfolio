@@ -272,3 +272,22 @@ figure[data-m=website]{grid-row:1/5}
 @media (max-width:1199px){
 figure:is([data-m=soups-salads],[data-m=craving]){margin-top:8px}
 }
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix, 2026-11-28: a heading or a number is never left half-piped when the scroll stops.
+   The wipe and the pop ran to cover 30%, about 200 px of scroll after the element was already fully on screen
+   ("Seen, it sells" and "Philly d'autore" stopped at 26 to 41%, the numbers at 53%). Now each one finishes
+   as it comes fully into view: while any of it is still being revealed, part of it is below the fold anyway. */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.s:not(header)>h2{animation-range:entry 0% entry 100%}
+[data-s=seen-it-sells] li strong{animation-range:entry 0% entry 100%}
+}}
+
+/* sweep fix 2: phones and mid widths stack the spreads, and each one dropped in from 48 px above its place, turned and
+   enlarged, over the last line of text or the caption just above it ("…the story", "the food.", "…tortilla chip.",
+   "Soups and salads…") whenever the scroll stopped with the next spread at the bottom of the screen. Here the spread
+   rises into place from below instead, and has settled by the time it is fully on screen. */
+@media (max-width:1199px){@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+figure:is([data-m=cheesecakes],[data-m=appetizer],[data-m=soups-salads],[data-m=craving]) picture{animation-name:settle;animation-range:entry 0% entry 100%}
+}}}
+@keyframes settle{from{translate:0 48px;rotate:calc(var(--r,0deg) + 7deg);scale:1.07}}

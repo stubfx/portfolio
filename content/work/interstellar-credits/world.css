@@ -209,3 +209,12 @@ html,body{background:#000}
   .s[data-s=storyboard] figure[data-m^=shot-] picture{animation:land linear both;animation-timeline:view();
     animation-range:entry 0% entry calc(100% + (100svh - var(--fw) * 9 / 16 + 63px) / 2 - 12px)}
 }}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix: a storyboard frame lights the moment it is fully on screen. Review fix 1 kept it dark until it landed,
+   (H - h + 63px) / 2 after that: about 140 px of scroll at 1440x900, 350 px on a 390 phone and 360 px at 2560x1440, eight times over, in which a
+   scroll that stopped left a whole frame (and three of the names) at 22% brightness with its caption lit under it.
+   The frame line above each frame still separates the two frames while the new one slides over the old */
+@media (prefers-reduced-motion:no-preference) and (min-width:900px),(prefers-reduced-motion:no-preference) and (orientation:portrait){@supports (animation-timeline:view()){
+  .s[data-s=storyboard] figure[data-m^=shot-] picture{animation-range:entry 0% entry 100%}
+}}

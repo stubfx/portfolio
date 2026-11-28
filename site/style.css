@@ -255,5 +255,7 @@ html.world #themeseg{display:none}
   .btn{min-width:0}
   #viewseg{display:none}
 }
+/* on a phone the path keeps its end, the file name, and lets the domain go (sweep review: "lucamolluso.com/n…" lost the page) */
+@media (max-width:720px){.bar .path{direction:rtl;text-align:left}}
 @media print{.bar,.wip{display:none}}
 }

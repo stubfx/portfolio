@@ -273,3 +273,19 @@ body{background:transparent}
   [data-s=after-dark] figure[data-m=neon] img{height:100%;object-fit:cover;object-position:50% 50%}
   [data-s=after-dark] figure[data-m=neon] + p{margin-top:0}
 }
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix: every scroll reveal is finished by the time its element is fully on screen. Before, the punch line,
+   the two numbers' dots, the dot of the mark, the After dark sign and the neon photo all ran on past that point
+   (to cover 30-45%), so a scroll that stopped there left them half-faded, half-filled or half-lit:
+   "9 in 10" over six white dots, the punch line at 60%, the sign still dark */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .page .punch{animation-range:entry 0% entry 100%}
+  /* the dots fill while the whole number comes in (figure, dots, sentence), not while the 30 px row of dots does */
+  [data-s=used-not-seen] .punch + p ~ p{view-timeline:--stat block}
+  [data-s=used-not-seen] .punch + p ~ p::before{animation-timeline:--stat;animation-range:entry 0% entry 100%}
+  /* the mark's dot: view() on a pseudo-element follows the dot's own box, so it lands as the dot itself comes in */
+  [data-s=used-not-seen] h2::after{animation-range:entry 0% entry 100%}
+  [data-s=after-dark] h2{animation-range:entry 0% entry 100%}
+  [data-s=after-dark] figure[data-m=neon] img{animation-range:entry 10% entry 100%}
+}}

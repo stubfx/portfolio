@@ -197,3 +197,12 @@ figure[data-m="turntable"]{margin-bottom:clamp(40px,5vw,72px)}
 
 /* the logic graph (site/graph.js) draws in the world's own dust and gold */
 .graph{--g-m:var(--stone);--g-lane:var(--mk);--g-a0:var(--dust);--g-a1:var(--flesh);--g-a2:#ffffff;--g-a3:var(--dust);--g-a4:var(--flesh);--g-a5:#ffffff}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix, 2026-11-28: the work lights up out of the black, and is fully lit by the time it is fully on screen.
+   `lightup` ran from entry 5% to cover 35%, so a picture that stopped fully on screen could still be dim: on a phone the
+   guided grid sat at 49%, the face at 62%, the two films (play button and "Vimeo · loads on play" included) at 58%,
+   the model at 75%; at 1440 and 1920 the face, the archive film and the poster at 66 to 86%. */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+figure:not([data-m="hero"]) :is(picture,video,.embed){animation-range:entry 0% entry 100%}
+}}

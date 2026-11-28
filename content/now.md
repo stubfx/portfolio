@@ -11,4 +11,4 @@
 
 [index](index.md)
 
-<!-- A now page, after Derek Sivers' idea (nownownow.com). Draft lines: confirm before publishing. -->
+<!-- A now page, after Derek Sivers' idea (nownownow.com). -->

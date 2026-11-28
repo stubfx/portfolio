@@ -70,7 +70,7 @@ It stands for the bond between father and daughter across time: the promise, the
 
 The tesseract.
 
-Murph is the heart of the film, emotional and scientific. She receives the message from the future and reads it. The tesseract surrounds her because it is the place of memory and of the gravitational link.
+Murph is the heart of the film, emotional and scientific. She receives the message from the future and reads it. The tesseract surrounds her name because it is the place of memory and of the gravitational link.
 
 ## **Anne Hathaway** (Brand)
 

@@ -240,3 +240,34 @@ figure:is([data-m=keys],[data-m=portal])::before{left:8px}
 }
 .s video[controls]{mask-image:none} /* a loop showing its own controls (reduced motion, no JS) is a plain, usable video */
 .s .graph{--g-me:#fff;--g-m:var(--yellow);--g-lane:#ffffffa0;--g-a0:var(--red);--g-a1:var(--yellow);--g-a2:var(--blue);--g-a3:var(--white);--g-a4:var(--red);--g-a5:var(--yellow)}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fixes, 2026-11-28 */
+
+/* 1. Luca: "some images of the console feel like they have been faded with a gradient in the wrong way".
+      The console (loop): the radial mask was solid only to 62% of an ellipse centred above the middle, so the lower
+      third of the console itself (key panel, faders, blue lip, light strip) washed out into the red. The console fills
+      the 2:1 crop from 13% to 93% of its height and 19% to 81% of its width: fade only the frame's edges, outside it.
+      The stand (still): the console's top-right corner and the stand's foot sat in the old mask's falloff (about 56 to
+      62% opaque). The picture's own ground is darker than the room at the top and brightest at the bottom (its floor
+      light), so it still needs a fade: a short linear one at the top, and a lower, taller ellipse that keeps the whole
+      object solid while the light pool still ends in an oval.
+      The box (loop): the old ellipse kept the turning box at about 67% at its top-left and bottom-right corners for most
+      of the loop. Its ground is the room's blue at the bottom and sides, darker in the top corners for a second or two
+      (0,45,95 against 0,58,110), and the box swings out through the top of the frame at the end of each turn, so it
+      still needs a fade at the top and at the sides; the box itself (28 to 75% across, down to 87%, measured over the
+      loop at 4 fps) stays solid except as it leaves through the top. */
+figure[data-m=console] video{mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 93%,transparent),linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+figure[data-m=console-stand] img{mask-image:linear-gradient(to bottom,transparent,#000 11%),radial-gradient(ellipse 50% 58% at 50% 42%,#000 78%,transparent 100%);mask-composite:intersect}
+figure[data-m=box] video{mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 90%,transparent),linear-gradient(to right,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
+
+/* 2. Luca: "the big lego pieces on top of the whole page feel a bit cheap". The 1x1 bricks floating in the margins and on
+      the pictures' corners go. What stays is what the page is made of: the bricks that stand for the Markdown marks on
+      the headings (# a 1x1, ## a 1x2) and the identity's flat pixel scatters. */
+header.s::before,header.s::after,.s::before,[data-s=out-of-the-screen]::after,[data-s=the-box]::after,.s figure::before{content:none}
+
+/* 3. The right-hand pixel scatters ran off the screen edge: their box-shadows reach 4.7 pixels right of the anchor, so
+      at 960 to 1440 the last pixel was cut by the edge (by up to 7 px at 1280). Keep the whole scatter on screen. */
+@media (min-width:960px){
+[data-s=the-way-in]::after,[data-s=no-keyboard]::after,[data-s=the-portal]::after{right:max(calc(var(--p) * 4.7 + 8px),calc(var(--m) + 20px - var(--p) * 7))}
+}
