@@ -1,7 +1,7 @@
 // The pencil (docs/DESIGN.md section 8): the mouse draws graphite on the paper, behind the text; it scrolls with the
 // page and fades from its tail. Smooth curves through every sample; a paper-tooth texture. Mouse only; decorative.
 const LIFE = 3000;   // ms a mark lasts
-const STEADY = 0.5;  // how much each new sample moves the pencil toward the mouse (1: no steadying)
+const STEADY = 0.4;  // how far each sample moves the tip toward the mouse (1: no steadying)
 const root = document.documentElement;
 
 if (!root.classList.contains('world') && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -86,7 +86,7 @@ if (!root.classList.contains('world') && matchMedia('(hover: hover) and (pointer
       pen.y += (raw.y - pen.y) * STEADY;
       const speed = Math.hypot(pen.x - prev.x, pen.y - prev.y) / Math.max(1, raw.t - prev.t);
       // a quick stroke lays down less graphite: thinner
-      s.push({ x: pen.x, y: pen.y, t: raw.t, w: Math.min(5.2, Math.max(2.2, 5.2 - speed * 1)) }); // Luca: "2x thicker"
+      s.push({ x: pen.x, y: pen.y, t: raw.t, w: prev.w + (Math.min(5.2, Math.max(2.2, 5.2 - speed)) - prev.w) * 0.35 }); // the width eases
     }
     if (!frame) frame = requestAnimationFrame(draw);
   }, { passive: true });
