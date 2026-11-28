@@ -1,0 +1,44 @@
+# words.yaml: the words pass. It read direction.yaml
+# and wrote this. The pictures and the film read it.
+
+name: Volume
+descriptor: Instruments, lent like books.
+line: Please make noise.
+sign: Please be quiet.
+small: Free with a library card. Three weeks, renewable.
+stamp: Due back
+stamps: [12 Mar, 02 Apr, 23 Apr]
+
+volumes:
+  - n: 1
+    instrument: tuba
+    head: A tuba, please.
+    sub: Return it louder.
+  - n: 2
+    instrument: drum
+    head: A drum, please.
+    sub: The neighbours were not consulted.
+  - n: 3
+    instrument: flute
+    head: A flute, please.
+    sub: The quietest thing we lend.
+
+social:
+  - Shh is out of print.
+  - Overdue? Play it for us.
+  - Vol. 4 is a trombone.
+  - Turn it up.
+
+labels:
+  card: Library card · instruments
+  building: Public library
+  overdue: Overdue
+  play: Play it
+
+film:
+  - Please be quiet.
+  - Please make noise.
+  - Borrow an instrument.
+  - Three weeks.
+  - Free with a library card.
+  - Instruments, lent like books.

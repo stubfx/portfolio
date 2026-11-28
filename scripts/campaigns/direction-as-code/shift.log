@@ -1,0 +1,17 @@
+# The night, as logged: clock times (the VM's local time), taken from the files as they were written.
+2026-11-28 20:01  brief in: two lines from Luca, and the method to show
+2026-11-28 20:34  type chosen from the open shelf: Anybody, Instrument Serif, DM Mono
+2026-11-28 20:36  the story: a player piano; the worked example: Volume, a library that lends instruments
+2026-11-28 20:39  direction.yaml written; words.yaml, the words pass, written from it
+2026-11-28 20:44  the piano (index.html, engine.js) reads the file and draws
+2026-11-28 20:45  three posters, first pass (rolls/v1.yaml still plays it)
+2026-11-28 20:45  the read: the posters sell instruments, but the idea, the sign turned around, is a footnote
+2026-11-28 20:47  redirect: one line added to direction.yaml (example.rule: every piece leads with the sign); posters played again
+2026-11-28 21:03  identity, card, street, social, the two films, and three other rolls through the same piano
+2026-11-28 21:05  the checks pass found coloured fringes in small text (sub-pixel anti-aliasing): fixed in the piano, every piece played again
+2026-11-28 21:18  the headline check measured a poster laid out again at 64 px, not the real one scaled down: fixed in the check
+2026-11-28 21:19  the checks failed two headlines (5.52 and 5.97 px on a poster 64 px wide): redirect, one line in the file, the display type from extra-expanded to expanded; every piece played again
+2026-11-28 21:30  every master played from the file; the checks pass: all three rules ok
+2026-11-28 21:46  this page: the roll in the room, holes punched from the file, a tracker bar that lights them; proofed at 360 to 2560 px
+2026-11-28 21:49  handed to the builder: the page, its world, the masters and their sources
+2026-11-28 22:03  the alignment check: the roll film's table set inside a 4:3 crop, so the homepage card holds the whole campaign; the film played again, the checks pass

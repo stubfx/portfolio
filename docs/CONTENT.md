@@ -265,7 +265,7 @@ Accenture is always named with its branch: Accenture, in Accenture Song, the Acc
 
 | # | Case | Idea | Status |
 | --- | --- | --- | --- |
-| 01 | Direction as code | What if the art direction were the input, not the review? | Sample written; needs the real project |
+| 01 | Direction as code | One file plays a whole campaign while the agency sleeps | Since 2026-11-28 a fully generated campaign, the first card of `## Generated` (not a case); the real agentic project, when it exists, gets its own slot |
 | 02 | Live, in the browser | A luxury object, directed and running in real time | To capture |
 | 03 | One frame | An Unreal scene, from moodboard to final light | To capture |
 | 04 | Procedural | The intent first, then the graph | To capture |

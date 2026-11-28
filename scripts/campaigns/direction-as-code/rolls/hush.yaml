@@ -1,0 +1,44 @@
+# rolls/hush.yaml: direction.yaml with two keys
+# changed: the palette and the display type.
+
+story: >-
+  A player piano. Someone punches the roll
+  once and goes home. The piano plays it all
+  night, the same way every time.
+
+example:
+  brand: Volume, a library that lends instruments
+  problem: a library is where you learn to be quiet
+  idea: turn the library's oldest sign around
+  rule: every piece leads with the sign
+
+audience: >-
+  people who never learned an instrument,
+  because it cost too much or the walls
+  were thin
+
+tone: loud, warm, a little cheeky, never a lecture
+
+palette:
+  paper: "#ECEAF3"
+  ink: "#1D1B2E"
+  violet: "#6B4EF0"
+  indigo: "#2A2770"
+  lilac: "#C7B8FF"
+  peach: "#FFA27F"
+
+type:
+  display: Instrument Serif, italic
+  voice: Instrument Serif, italic
+  code: DM Mono
+
+motion: flat 2D, 120 bpm, every move on a beat
+
+never: gradients, shadows, photos, 3D
+
+checks:
+  - every pixel is one of the six colours,
+    or the edge between two
+  - nothing flashes more than three times a second
+  - every headline stands 6 px tall on a poster
+    64 px wide
