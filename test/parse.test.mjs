@@ -65,6 +65,16 @@ test('file list: linked, planned, year', () => {
     [['A', 'a.md', 'Idea one.', '2026'], ['B, still', null, 'Idea two.', '2025'], ['C', 'c.md', 'No year', null]]);
 });
 
+test('file list: trailing #tags become tags; a # inside the note stays text', () => {
+  const { blocks } = parse('- [A](a.md): Idea one. #3d #pick\n- [B](b.md): Idea two. (2024) #ai\n- C, soon: Planned. #soon\n- [D](d.md): C# and #1 hits stay words.\n');
+  assert.deepEqual(blocks[0].items.map(({ title, note, year, tags }) => [title, note, year, tags]), [
+    ['A', 'Idea one.', null, ['3d', 'pick']],
+    ['B', 'Idea two.', '2024', ['ai']],
+    ['C, soon', 'Planned.', null, ['soon']],
+    ['D', 'C# and #1 hits stay words.', null, []],
+  ]);
+});
+
 test('a list with no linked .md item stays a list', () => {
   assert.equal(parse('- Machine: tools\n- Me: decisions\n').blocks[0].type, 'list');
   assert.equal(parse('- [mail](mailto:a@b.c)\n- Rome.\n').blocks[0].type, 'list');
