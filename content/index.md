@@ -33,7 +33,7 @@ Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" s
 - Sguardi: A magazine about Rome's smallest gestures.
 - [Pieux Établissements](work/pieux-etablissements.md): One arch for five churches and thirteen palaces in Rome.
 - [Vessel](work/vessel.md): Twenty One Pilots' obsession, on repeat.
-- TAPE: Run the loop, break the loop.
+- [TAPE](work/tape.md): Every letter cut by the same gap, except the L.
 - Roma Game Jam: The identity of a game jam.
 - [3D](work/3d.md): Nothing here was photographed. Renders and loops, grey first.
 - AI gallery: One look, held across a whole project.

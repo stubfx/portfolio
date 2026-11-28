@@ -3575,6 +3575,102 @@
       }
     ]
   },
+  "work/tape/a-to-p.png": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 2400,
+    "master": "50800232ca02f7a00ad66fe37581cb6b1870b3d578d87d9ed4850b4cf8b0e995",
+    "variants": [
+      {
+        "file": "work/tape/a-to-p.800.webp",
+        "width": 800,
+        "bytes": 77078,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/a-to-p.1600.webp",
+        "width": 1600,
+        "bytes": 197468,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/a-to-p.2400.webp",
+        "width": 2400,
+        "bytes": 328730,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/a-to-p.png",
+        "width": 2400,
+        "bytes": 548680,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/tape/drawing.png": {
+    "kind": "photo",
+    "width": 2342,
+    "height": 740,
+    "master": "4f11b28e4610b90ed20c6ba0c1b7fefec9ca2f79e079741b1ee4e420c76a8768",
+    "variants": [
+      {
+        "file": "work/tape/drawing.800.webp",
+        "width": 800,
+        "bytes": 21600,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/drawing.1600.webp",
+        "width": 1600,
+        "bytes": 51304,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/drawing.2343.webp",
+        "width": 2343,
+        "bytes": 59136,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/drawing.png",
+        "width": 2343,
+        "bytes": 121394,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/tape/q-to-z.png": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1800,
+    "master": "6230f23b724fc25e3565d1970f5c71607cdc7ae058d45903e30c1bd4c7925173",
+    "variants": [
+      {
+        "file": "work/tape/q-to-z.800.webp",
+        "width": 800,
+        "bytes": 59388,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/q-to-z.1600.webp",
+        "width": 1600,
+        "bytes": 151630,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/q-to-z.2400.webp",
+        "width": 2400,
+        "bytes": 253180,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/tape/q-to-z.png",
+        "width": 2400,
+        "bytes": 464748,
+        "type": "image/png"
+      }
+    ]
+  },
   "work/vessel/awards.jpg": {
     "kind": "photo",
     "width": 1720,

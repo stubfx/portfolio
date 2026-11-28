@@ -1,0 +1,5 @@
+tape.woff2: TAPE, Luca Molluso's own display typeface, the project this page shows (AANT, BA in Art Direction).
+Rebuilt for the web from the project's vector outlines, to set this page in it.
+
+Copyright (c) Luca Molluso. All rights reserved.
+It is shown here, on his own site. No licence to reuse, copy or redistribute it is granted.
