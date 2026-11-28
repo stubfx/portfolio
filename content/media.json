@@ -5382,6 +5382,763 @@
       }
     ]
   },
+  "work/roma-game-jam/arch-blue.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "0296bc33566d15f4601f2b24a47787cdf5b83cbe6e9d29e67732a5e0d1102ffa",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/arch-blue.800.avif",
+        "width": 800,
+        "bytes": 1380,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-blue.1200.avif",
+        "width": 1200,
+        "bytes": 1704,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-blue.800.jpg",
+        "width": 800,
+        "bytes": 9925,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/arch-blue.jpg",
+        "width": 1200,
+        "bytes": 17281,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/arch-charcoal.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "c48b2016a41bd0b8be798664995fad691292052051bd4cea5acd5ba33aa7c9cc",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/arch-charcoal.800.avif",
+        "width": 800,
+        "bytes": 1421,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-charcoal.1200.avif",
+        "width": 1200,
+        "bytes": 1681,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-charcoal.800.jpg",
+        "width": 800,
+        "bytes": 8685,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/arch-charcoal.jpg",
+        "width": 1200,
+        "bytes": 15289,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/arch-cream.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "499ea2cc5c78d5f82ada5dd5085d9e1741b99958e192d698c6a912c8395c5158",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/arch-cream.800.avif",
+        "width": 800,
+        "bytes": 1411,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-cream.1200.avif",
+        "width": 1200,
+        "bytes": 1771,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-cream.800.jpg",
+        "width": 800,
+        "bytes": 8735,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/arch-cream.jpg",
+        "width": 1200,
+        "bytes": 15375,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/arch-orange.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "8ad4901d6cb22b269d6e3b7d5b339b36fc6da85dbe5489cc1f68b077f81e9e68",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/arch-orange.800.avif",
+        "width": 800,
+        "bytes": 1337,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-orange.1200.avif",
+        "width": 1200,
+        "bytes": 1569,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-orange.800.jpg",
+        "width": 800,
+        "bytes": 9705,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/arch-orange.jpg",
+        "width": 1200,
+        "bytes": 16972,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/arch-teal.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "a594b8a00d098dcc60e3b2392dce296315fd30a8a98c2456ebee0dd013eae479",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/arch-teal.800.avif",
+        "width": 800,
+        "bytes": 1249,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-teal.1200.avif",
+        "width": 1200,
+        "bytes": 1535,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/arch-teal.800.jpg",
+        "width": 800,
+        "bytes": 8441,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/arch-teal.jpg",
+        "width": 1200,
+        "bytes": 15256,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/badges.jpg": {
+    "kind": "photo",
+    "width": 2080,
+    "height": 1058,
+    "master": "3ecd633b85e7c981ac521964065382e6e057800ad1b636f2c0a6e9ad6a48f091",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/badges.800.avif",
+        "width": 800,
+        "bytes": 14099,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/badges.1600.avif",
+        "width": 1600,
+        "bytes": 29259,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/badges.2080.avif",
+        "width": 2080,
+        "bytes": 43657,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/badges.800.jpg",
+        "width": 800,
+        "bytes": 49425,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/badges.1600.jpg",
+        "width": 1600,
+        "bytes": 129244,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/badges.jpg",
+        "width": 2080,
+        "bytes": 193944,
+        "type": "image/jpeg"
+      }
+    ],
+    "bg": "#1e1e1e"
+  },
+  "work/roma-game-jam/clear-space.png": {
+    "kind": "photo",
+    "width": 720,
+    "height": 506,
+    "master": "0ca45644653974aa6c2ef64c581e64ba8ae80a4ffd6ae7b47c9c7fb06fd60c1a",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/clear-space.720.webp",
+        "width": 720,
+        "bytes": 37040,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/roma-game-jam/clear-space.png",
+        "width": 720,
+        "bytes": 78276,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/roma-game-jam/grain-arch.png": {
+    "kind": "photo",
+    "width": 480,
+    "height": 532,
+    "master": "1cb4fd564e78a12ad36530984ebcbf0de445c091ccc289fcc9e3763a2df40b91",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/grain-arch.800.webp",
+        "width": 800,
+        "bytes": 184724,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/roma-game-jam/grain-arch.874.webp",
+        "width": 874,
+        "bytes": 232168,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/roma-game-jam/grain-arch.png",
+        "width": 480,
+        "bytes": 356360,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/roma-game-jam/grain-scribble.png": {
+    "kind": "photo",
+    "width": 844,
+    "height": 460,
+    "master": "204cf576e0c19c56aad3447b54f6d7faf5432988dfda825757206492db62acf6",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/grain-scribble.800.webp",
+        "width": 800,
+        "bytes": 54086,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/roma-game-jam/grain-scribble.844.webp",
+        "width": 844,
+        "bytes": 48510,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/roma-game-jam/grain-scribble.png",
+        "width": 844,
+        "bytes": 373184,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/roma-game-jam/grid.png": {
+    "kind": "photo",
+    "width": 766,
+    "height": 480,
+    "master": "752ee84af76364b78b8591bc2e4cf659e9d10b5349620dc29482c75fd15c2561",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/grid.767.webp",
+        "width": 767,
+        "bytes": 74844,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/roma-game-jam/grid.png",
+        "width": 767,
+        "bytes": 146878,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/roma-game-jam/ground-blue.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "773016b1e8aa6ff3e240d6ee944e2d8b95664276468a44b3ab5539ef6dc1caa0",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/ground-blue.800.avif",
+        "width": 800,
+        "bytes": 4924,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-blue.1200.avif",
+        "width": 1200,
+        "bytes": 6599,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-blue.800.jpg",
+        "width": 800,
+        "bytes": 24498,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/ground-blue.jpg",
+        "width": 1200,
+        "bytes": 39020,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/ground-charcoal-blue.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "ca6b86a7637c79a6fa5c29fc38d309650f06cc0f5a8577d74339e10c5ab8a401",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/ground-charcoal-blue.800.avif",
+        "width": 800,
+        "bytes": 4130,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-blue.1200.avif",
+        "width": 1200,
+        "bytes": 5536,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-blue.800.jpg",
+        "width": 800,
+        "bytes": 21600,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-blue.jpg",
+        "width": 1200,
+        "bytes": 34798,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/ground-charcoal-orange.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "dc6e4a3d479028d7b9c6217a111b807c16422d2c1dcea56c3882c0db9885493e",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/ground-charcoal-orange.800.avif",
+        "width": 800,
+        "bytes": 4671,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-orange.1200.avif",
+        "width": 1200,
+        "bytes": 6304,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-orange.800.jpg",
+        "width": 800,
+        "bytes": 25762,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-orange.jpg",
+        "width": 1200,
+        "bytes": 41448,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/ground-charcoal-teal.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "b1a8679769f2fc13c66d5ebbd006ea2accb1d388bbc4c70ceb43d83c8883b214",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/ground-charcoal-teal.800.avif",
+        "width": 800,
+        "bytes": 4838,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-teal.1200.avif",
+        "width": 1200,
+        "bytes": 6523,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-teal.800.jpg",
+        "width": 800,
+        "bytes": 22196,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal-teal.jpg",
+        "width": 1200,
+        "bytes": 35496,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/ground-charcoal.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "498d3c47e124724743e91d23b63cf11db9cbf4f1bf684e7a30213991503119e0",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/ground-charcoal.800.avif",
+        "width": 800,
+        "bytes": 5670,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal.1200.avif",
+        "width": 1200,
+        "bytes": 7619,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal.800.jpg",
+        "width": 800,
+        "bytes": 22853,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/ground-charcoal.jpg",
+        "width": 1200,
+        "bytes": 36729,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/ground-cream.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "5090582497d88e0b0d4fe949ff8a9795cd12e29b60dbaa315a6aadd2039234c7",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/ground-cream.800.avif",
+        "width": 800,
+        "bytes": 5699,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-cream.1200.avif",
+        "width": 1200,
+        "bytes": 7634,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-cream.800.jpg",
+        "width": 800,
+        "bytes": 22732,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/ground-cream.jpg",
+        "width": 1200,
+        "bytes": 36187,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/ground-orange.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "b776a9eb1d38252ff1e7dc2bc8e5ed6f2e7d6c3325a72f3fc16ff630fe84df79",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/ground-orange.800.avif",
+        "width": 800,
+        "bytes": 4583,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-orange.1200.avif",
+        "width": 1200,
+        "bytes": 6159,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-orange.800.jpg",
+        "width": 800,
+        "bytes": 24898,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/ground-orange.jpg",
+        "width": 1200,
+        "bytes": 40131,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/ground-teal.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1200,
+    "master": "a9d01556c9096fd6a0b2fed9df3b3c3b2d07eb987355f820f2bc58daa842c037",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/ground-teal.800.avif",
+        "width": 800,
+        "bytes": 3861,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-teal.1200.avif",
+        "width": 1200,
+        "bytes": 5211,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/ground-teal.800.jpg",
+        "width": 800,
+        "bytes": 20088,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/ground-teal.jpg",
+        "width": 1200,
+        "bytes": 32734,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/pattern.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 896,
+    "master": "d7b7ce7dfeeafc93e45bb3ab2ef1e2d80d0416541a86e810a898c4209cbfe772",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/pattern.800.avif",
+        "width": 800,
+        "bytes": 1295,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/pattern.1600.avif",
+        "width": 1600,
+        "bytes": 2036,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/pattern.2400.avif",
+        "width": 2400,
+        "bytes": 2726,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/pattern.800.jpg",
+        "width": 800,
+        "bytes": 5425,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/pattern.1600.jpg",
+        "width": 1600,
+        "bytes": 13265,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/pattern.jpg",
+        "width": 2400,
+        "bytes": 23486,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/pin.jpg": {
+    "kind": "photo",
+    "width": 1184,
+    "height": 778,
+    "master": "63d2a32f3f10bcbee0f752a4410626b7ecab8e5a079d0be13bb1fd667a33b458",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/pin.800.avif",
+        "width": 800,
+        "bytes": 33343,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/pin.1184.avif",
+        "width": 1184,
+        "bytes": 51042,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/pin.800.jpg",
+        "width": 800,
+        "bytes": 97395,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/pin.jpg",
+        "width": 1184,
+        "bytes": 170817,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/post-jury.jpg": {
+    "kind": "photo",
+    "width": 667,
+    "height": 834,
+    "master": "cc745b41599599cb50bdd4082da40329c6102557e5eccf97ce02af6f5ef94aa7",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/post-jury.667.avif",
+        "width": 667,
+        "bytes": 23491,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/post-jury.jpg",
+        "width": 667,
+        "bytes": 76808,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/post-mentor.jpg": {
+    "kind": "photo",
+    "width": 667,
+    "height": 832,
+    "master": "b7e7cd114de48889a73171b0c30d4158ea2a6b200f5898346b8f8572f828b3ad",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/post-mentor.667.avif",
+        "width": 667,
+        "bytes": 21072,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/post-mentor.jpg",
+        "width": 667,
+        "bytes": 66144,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/tote.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1602,
+    "master": "f41cd09a25ef1b9914936c19a96330c888f0960421b256ec165f23693a5bc79a",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/tote.800.avif",
+        "width": 800,
+        "bytes": 8518,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/tote.1600.avif",
+        "width": 1600,
+        "bytes": 24805,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/tote.2400.avif",
+        "width": 2400,
+        "bytes": 61348,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/tote.800.jpg",
+        "width": 800,
+        "bytes": 29835,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/tote.1600.jpg",
+        "width": 1600,
+        "bytes": 101389,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/tote.jpg",
+        "width": 2400,
+        "bytes": 223379,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/roma-game-jam/wordmark.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1800,
+    "master": "5364c83fffb104f3064e7272a8a0f3d28b390656ab458ed4f344ca8ce0014f10",
+    "variants": [
+      {
+        "file": "work/roma-game-jam/wordmark.800.avif",
+        "width": 800,
+        "bytes": 6035,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/wordmark.1600.avif",
+        "width": 1600,
+        "bytes": 10248,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/wordmark.2400.avif",
+        "width": 2400,
+        "bytes": 13970,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/roma-game-jam/wordmark.800.jpg",
+        "width": 800,
+        "bytes": 24425,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/wordmark.1600.jpg",
+        "width": 1600,
+        "bytes": 53346,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/roma-game-jam/wordmark.jpg",
+        "width": 2400,
+        "bytes": 88532,
+        "type": "image/jpeg"
+      }
+    ]
+  },
   "work/sguardi/cover.jpg": {
     "kind": "photo",
     "width": 2111,
