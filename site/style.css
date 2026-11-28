@@ -148,6 +148,18 @@ figure video{display:block;width:100%;height:auto;background:none} /* no placeho
 .card a:hover .title{color:var(--red)}
 .card .note{display:block;font-size:clamp(15px,1.15vw,17px);line-height:1.35;color:var(--grey);overflow-wrap:break-word}
 .card.planned .cover{background:none;border:1px dashed var(--line)}
+.card .chips{display:flex;flex-wrap:wrap;gap:0 .7em;margin-top:.45em;font:12px/1.4 var(--mono);color:var(--mk);font-variant-ligatures:none}
+/* the gallery (DESIGN.md §7): every project in a grid, filtered by the tag bar (site/tags.js); #pick first */
+.gallery{margin:.4em 0 1.6em;max-width:1180px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.tags button{font:12px/1 var(--mono);padding:9px 11px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;font-variant-ligatures:none}
+.tags button:hover,.tags button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+html:not(.js) .tags{display:none}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:36px 16px}
+.grid .card{flex:none;scroll-snap-align:none}
+.grid .card[hidden]{display:none}
+@media (min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
 .card.planned .title{color:var(--grey)}
 .row-btn{display:none;position:absolute;top:calc(4px + 8.25rem);transform:translateY(-50%);z-index:3;width:44px;height:44px;
   align-items:center;justify-content:center;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:15px/1 var(--mono);cursor:pointer}

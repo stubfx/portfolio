@@ -119,3 +119,15 @@ test('the punch line: red, large, in the text face at 600, not the heavy display
   assert.match(rule('p.punch'), /font-family:var\(--sans\)/);
   assert.match(rule('p.punch'), /font-weight:600/);
 });
+
+test('the gallery: one column, two from 600 px, three from 900 px; tag buttons in the bar-button style, pressed is inverted; no bar without JavaScript', () => {
+  assert.match(rule('.grid'), /display:grid/);
+  assert.match(rule('.grid'), /grid-template-columns:1fr/);
+  assert.match(css, /@media \(min-width:600px\)\{\.grid\{grid-template-columns:repeat\(2,1fr\)\}\}/);
+  assert.match(css, /@media \(min-width:900px\)\{\.grid\{grid-template-columns:repeat\(3,1fr\)\}\}/);
+  assert.match(rule('.tags button'), /border:1px solid var\(--ink\)/);
+  assert.match(rule('.tags button[aria-pressed="true"]'), /background:var\(--ink\)/);
+  assert.match(rule('html:not(.js) .tags'), /display:none/);
+  assert.match(rule('.grid .card[hidden]'), /display:none/);
+  assert.match(rule('.card .chips'), /font:12px\/1\.4 var\(--mono\)/);
+});

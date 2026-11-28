@@ -260,3 +260,10 @@ test('projects.md: a tagged gallery at /projects/, and its #pick items open the 
   assert.equal((await run(plain)).ok, true);
   assert.doesNotMatch(read(plain, 'index.html'), /gallery/);
 });
+
+test('the tag filter script: on a page whose gallery has a tag bar, not on the homepage picks', async () => {
+  const p = fixture({ 'projects.md': PAGE('Projects', '- [A](work/a.md): Idea. #3d #pick') });
+  assert.equal((await run(p)).ok, true);
+  assert.match(read(p, 'projects/index.html'), /<script type="module" src="\/assets\/tags\.js"><\/script>/);
+  assert.doesNotMatch(read(p, 'index.html'), /tags\.js/);
+});

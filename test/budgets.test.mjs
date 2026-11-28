@@ -61,7 +61,8 @@ test('JS under 3 KB gzipped on pages without video or embeds', () => {
     const row = fs.readFileSync(path.join(out, p), 'utf8').includes('class="row"');
     const graph = fs.readFileSync(path.join(out, p), 'utf8').includes('class="graph"');
     const world = fs.readFileSync(path.join(out, p), 'utf8').includes('class="world"');
-    assert.deepEqual(scripts, ['main.js', ...(world ? [] : ['pencil.js', 'here.js']), ...(row ? ['rows.js'] : []), ...(graph ? ['graph.js'] : [])], p); // the pencil, rows, graphs and a world's script have budgets of their own
+    const tags = fs.readFileSync(path.join(out, p), 'utf8').includes('class="tags"');
+    assert.deepEqual(scripts, ['main.js', ...(world ? [] : ['pencil.js', 'here.js']), ...(row ? ['rows.js'] : []), ...(graph ? ['graph.js'] : []), ...(tags ? ['tags.js'] : [])], p); // the pencil, rows, graphs and a world's script have budgets of their own
   }
 });
 
@@ -93,4 +94,9 @@ test('graph.js under 1 KB gzipped', () => {
 test('rows.js under 1 KB gzipped', () => {
   const gz = zlib.gzipSync(fs.readFileSync(path.join(out, 'assets/rows.js'))).length;
   assert.ok(gz < KB, `${gz} bytes`);
+});
+
+test('tags.js, the gallery filter, under 1 KB gzipped', () => {
+  const gz = zlib.gzipSync(fs.readFileSync(path.join(out, 'assets/tags.js'))).length;
+  assert.ok(gz < 1 * KB, `${gz} bytes`);
 });
