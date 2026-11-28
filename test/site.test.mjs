@@ -55,6 +55,16 @@ test('realCases: linked, existing, not sample', () => {
   assert.equal(realCases(s), 1);
 });
 
+test('realCases: the projects page counts too, once per page (the homepage lists only the picks, or none)', () => {
+  const s = site({
+    'index.md': PAGE('Home', '## Work\n\n[All projects](projects.md)\n'),
+    'projects.md': PAGE('Projects', '- [A](work/a.md): Real. #pick\n- [D](work/d.md): Real too. #3d\n- C: Planned.\n'),
+    'work/a.md': PAGE('A'),
+    'work/d.md': PAGE('D'),
+  });
+  assert.equal(realCases(s), 2);
+});
+
 test('resolveHref', () => {
   const s = site({
     'index.md': PAGE('Home'), 'now.md': PAGE('Now', '## Top'), 'work/x.md': PAGE('X', '## Here'), 'cv.pdf': Buffer.alloc(1),
