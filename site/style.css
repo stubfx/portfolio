@@ -35,9 +35,11 @@ html[data-theme="night"] .pencil{opacity:.62}
 
 /* the margin label (site/here.js): the section you're in, at the middle of the left margin, reading upward. A new name sweeps
    in along the line while the old one sweeps out ahead of it */
-.here{position:fixed;top:50%;left:max(12px,calc((var(--pad) - 12px) / 2));transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;
-  display:grid;font:12px/1 var(--mono);letter-spacing:.06em;color:var(--mk);white-space:nowrap;pointer-events:none;z-index:1;font-variant-ligatures:none}
-.here span{grid-area:1/1;clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.2,.7,.2,1)}
+/* a fixed point; each name centres on it by itself, so a long name leaving never moves a short one (Luca: "flickering") */
+.here{position:fixed;top:50%;left:max(12px,calc((var(--pad) - 12px) / 2));width:12px;height:0;
+  font:12px/1 var(--mono);letter-spacing:.06em;color:var(--mk);white-space:nowrap;pointer-events:none;z-index:1;font-variant-ligatures:none}
+.here span{position:absolute;left:0;top:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
+  clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.2,.7,.2,1)}
 .here span.in{clip-path:inset(0)}
 .here span.out{clip-path:inset(100% 0 0 0)}
 @media (prefers-reduced-motion:reduce){.here span{transition:none}}

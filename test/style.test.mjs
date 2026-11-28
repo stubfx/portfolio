@@ -79,7 +79,7 @@ test('the pencil draws behind the text, on the paper, never in the way or in pri
 test('the margin label: fixed at the middle of the left margin, reading upward, only where the margin is free, never printed', () => {
   assert.match(rule('.here'), /position:fixed/);
   assert.match(rule('.here'), /top:50%/);
-  assert.match(rule('.here'), /writing-mode:vertical-rl/);
+  assert.match(rule('.here span'), /writing-mode:vertical-rl/); // each name on its own: one leaving never moves another
   assert.match(rule('.here'), /pointer-events:none/);
   const src = fs.readFileSync('site/style.css', 'utf8');
   assert.match(src, /@media \(max-width:1099px\)\{[^}]*\.here\{display:none\}/);

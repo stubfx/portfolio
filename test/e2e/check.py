@@ -435,7 +435,13 @@ def here(r):
         if a['right'] > a['hang'] - 2:
             r.fail('here', f'it reaches the markers ({a["right"]} > {a["hang"]})')
     pg.evaluate("scrollTo(0, document.querySelector('main h2').getBoundingClientRect().top + scrollY - 200)")
+    pg.wait_for_timeout(150)
+    spot = "(() => { const s = document.querySelector('.here span.in:not(.out)'); if (!s) return null; const b = s.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; })()"
+    during = pg.evaluate(spot)
     pg.wait_for_timeout(800)
+    after = pg.evaluate(spot)
+    if during != after:
+        r.fail('here', f'the new name moved when the old one left (Luca: "slightly flickering"): {during} -> {after}')
     b = pg.evaluate(HERE)
     want = '## ' + pg.evaluate("[...document.querySelector('main h2').childNodes].filter(n => !n.classList?.contains('mk')).map(n => n.textContent).join('').trim()")
     if not b or b['text'] != want:
