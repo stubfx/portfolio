@@ -12,7 +12,7 @@ I work in the middle: between the **idea** and the machines that make it real. I
 
 ### 2026: Beyond the brief.
 
-Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" sessions. I founded the gaming and streaming corner.
+At Accenture, in Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" sessions. I founded the gaming and streaming corner.
 
 - [Direction as code](work/direction-as-code.md): What if the art direction were the input, not the review?
 - Live, in the browser: A luxury object, directed and running in real time.
@@ -39,9 +39,9 @@ Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" s
 - [AI gallery](work/ai-gallery.md): One look, held across a whole project.
 - [Photoshop](work/photoshop.md): Retouching and compositing, before and after. Someone had to hold the cape.
 
-### 2021: Accenture.
+### 2021: Accenture, in Accenture Song.
 
-From IBM to Accenture. Same lane, new colour. Real-time 3D for global luxury fashion and automotive brands.
+From IBM to Accenture, in Accenture Song: its branch focused on delivering innovation. Same lane, new colour. Real-time 3D for global luxury fashion and automotive brands.
 
 ### 2019–2024: Going live.
 
@@ -61,11 +61,11 @@ High school, side projects, pocket money. It compiled.
 
 ## Now
 
-Deep in ComfyUI, building workflows that turn one direction into a thousand on-brand assets. Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture Song. [More in now.md](now.md)
+Deep in ComfyUI, building workflows that turn one direction into a thousand on-brand assets. Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture, in Accenture Song. [More in now.md](now.md)
 
 ## About
 
-Modder since 2015. Engineer since 2017, at IBM, now at Accenture Song. Real-time 3D for global luxury and automotive brands. A BA in Art Direction, 110/110 cum laude, earned alongside the day job. GenAI trainer. Ten years of transverse flute. Blender, Linux, FOSS.
+Modder since 2015. Engineer since 2017, first at IBM, now at Accenture, in Accenture Song. Real-time 3D for global luxury and automotive brands. A BA in Art Direction, 110/110 cum laude, earned alongside the day job. GenAI trainer. Ten years of transverse flute. Blender, Linux, FOSS.
 
 AI is a tool, not a goal. It makes me faster. It doesn't decide what's good. [More in about.md](about.md)
 

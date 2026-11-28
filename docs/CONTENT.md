@@ -257,7 +257,9 @@ Format each line as `hash  message  date` (two or more spaces between parts). On
 
 ## 9. Facts to use
 
-From the Career project's profile doc (the source of truth): modder since 2015; engineer since 2017 (IBM, now Accenture Song); real-time 3D for global luxury fashion and automotive brands; BA in Art Direction & Visual Communication, AANT Rome, 2022 to 2025, 110/110 cum laude, earned alongside the day job; GenAI trainer for Palestre Digitali (classes of about 50); leads "AI Way of Work" sessions; ten years of transverse flute; Blender, Linux, FOSS. Email info@lucamolluso.com, LinkedIn linkedin.com/in/luca-molluso, Rome, open to remote.
+From the Career project's profile doc (the source of truth): modder since 2015; engineer since 2017 (IBM, then Accenture, in Accenture Song); real-time 3D for global luxury fashion and automotive brands; BA in Art Direction & Visual Communication, AANT Rome, 2022 to 2025, 110/110 cum laude, earned alongside the day job; GenAI trainer for Palestre Digitali (classes of about 50); leads "AI Way of Work" sessions; ten years of transverse flute; Blender, Linux, FOSS. Email info@lucamolluso.com, LinkedIn linkedin.com/in/luca-molluso, Rome, open to remote.
+
+Accenture is always named with its branch: Accenture, in Accenture Song, the Accenture branch focused on delivering innovation. Both, never one or the other ("Accenture, now Accenture Song" reads as a move; it isn't one). On each page that names it, say once what Accenture Song does. (Luca, 2026-11-28.)
 
 ## 10. Case slots
 

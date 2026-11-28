@@ -19,9 +19,9 @@ I work in Italian and English.
 
 ## Timeline
 
-### 2021–: Accenture, now Accenture Song.
+### 2021–: Accenture, in Accenture Song.
 
-3D web developer. Real-time 3D for global luxury fashion and automotive brands. Now also a GenAI trainer.
+Accenture Song is the Accenture branch focused on delivering innovation. I'm a 3D web developer there: real-time 3D for global luxury fashion and automotive brands. Now also a GenAI trainer.
 
 ### 2022–2025: AANT, BA in Art Direction.
 
