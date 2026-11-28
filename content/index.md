@@ -27,7 +27,7 @@ Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" s
 - [WAYLAY](work/waylay.md): A live Black Mirror episode. Three lives, and nobody tells you.
 - [Bricks of the Future](work/bricks-of-the-future.md): A LEGO and OpenAI museum where your sentence goes home as a box of bricks.
 - [Bilbo](work/bilbo.md): An audiobook app for a break from reality. The more you listen, the more you earn.
-- Interstellar credits: What if Kubrick had shot Interstellar in 1968?
+- [Interstellar credits](work/interstellar-credits.md): What if Kubrick had shot Interstellar in 1968? The opening titles, in 44 seconds.
 - Philadelphia: From invisible to indispensable, on street-food menus.
 - Yahoo, all you can eat: A brand everyone uses and nobody sees.
 - Sguardi: A magazine about Rome's smallest gestures.

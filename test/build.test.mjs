@@ -240,3 +240,10 @@ test('the pencil: on the frame pages, never on a world', async () => {
   for (const p of ['index.html', 'now/index.html', '404.html']) assert.match(read(w, p), /<script type="module" src="\/assets\/pencil\.js"><\/script>/, p);
   assert.doesNotMatch(read(w, 'work/a/index.html'), /pencil\.js/);
 });
+
+test('the margin label: on frame pages, never on a world', async () => {
+  const w = fixture({ 'work/a/world.css': ':root{--paper:#000000}\n' });
+  assert.equal((await run(w)).ok, true);
+  for (const p of ['index.html', 'now/index.html']) assert.match(read(w, p), /<script type="module" src="\/assets\/here\.js"><\/script>/, p);
+  assert.doesNotMatch(read(w, 'work/a/index.html'), /here\.js/);
+});

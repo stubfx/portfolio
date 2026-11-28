@@ -1,5 +1,5 @@
 // docs/BUILD.md §12, on the real build.
-import { test, before } from 'node:test';
+import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,6 +12,7 @@ import { loadManifest, checkManifest } from '../lib/media.mjs';
 
 const KB = 1024;
 let out;
+after(() => fs.rmSync(out, { recursive: true, force: true })); // a whole site per run: never leave it in /tmp
 before(async () => {
   out = fs.mkdtempSync(path.join(os.tmpdir(), 'real-'));
   const r = await build({ outDir: out });
@@ -58,7 +59,7 @@ test('JS under 3 KB gzipped on pages without video or embeds', () => {
     const row = fs.readFileSync(path.join(out, p), 'utf8').includes('class="row"');
     const graph = fs.readFileSync(path.join(out, p), 'utf8').includes('class="graph"');
     const world = fs.readFileSync(path.join(out, p), 'utf8').includes('class="world"');
-    assert.deepEqual(scripts, ['main.js', ...(world ? [] : ['pencil.js']), ...(row ? ['rows.js'] : []), ...(graph ? ['graph.js'] : [])], p); // the pencil, rows, graphs and a world's script have budgets of their own
+    assert.deepEqual(scripts, ['main.js', ...(world ? [] : ['pencil.js', 'here.js']), ...(row ? ['rows.js'] : []), ...(graph ? ['graph.js'] : [])], p); // the pencil, rows, graphs and a world's script have budgets of their own
   }
 });
 
@@ -70,6 +71,11 @@ test('fonts under 150 KB', () => {
 test('media within its caps', () => {
   const own = worldAssets(loadSite({ contentDir: 'content', repoDir: '.' }).pages.filter((p) => p.world).map((p) => p.world));
   assert.deepEqual(checkManifest(loadManifest('content'), 'content').errors.filter((e) => !own.has(e.file)), []);
+});
+
+test('here.js under 1 KB gzipped', () => {
+  const gz = zlib.gzipSync(fs.readFileSync(path.join(out, 'assets/here.js'))).length;
+  assert.ok(gz < KB, `${gz} bytes`);
 });
 
 test('pencil.js under 2 KB gzipped', () => {

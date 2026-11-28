@@ -8,7 +8,9 @@ import { codecString, videoArgs, photoArgs, encode, embedPoster, removeMedia, wi
 import { loadManifest, checkManifest, videoKind, LIMITS } from '../lib/media.mjs';
 
 const hasFfmpeg = spawnSync('ffprobe', ['-version']).status === 0 && spawnSync('ffmpeg', ['-version']).status === 0;
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'media-'));
+const made = [];
+process.on('exit', () => { for (const r of made) fs.rmSync(r, { recursive: true, force: true }); }); // leave nothing in /tmp
+const tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'media-')); made.push(d); return d; };
 const ffmpeg = (...args) => {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args]);
   if (r.status !== 0) throw new Error(String(r.stderr));

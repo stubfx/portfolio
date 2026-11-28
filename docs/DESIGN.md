@@ -142,6 +142,10 @@ On the frame pages the mouse draws (Luca: "make the mouse cursor draw like a pen
 - **Fades** from its oldest end; a mark lasts 3 s. A jump or a pause starts a new line rather than a straight connector.
 - **Where:** frame pages only (a world has its own look), with a mouse only (hover and a fine pointer); never on touch, never with reduced motion, never printed. Decorative, `aria-hidden`, never under the pointer. The body has no background on frame pages, so the paper colour is `html`'s and the canvas sits between them.
 
+### The margin label
+
+On the frame pages, the name of the section you're in sits at the middle of the left margin (Luca: "on the left side, on the center of the screen just leave the name of the section we are on, change it with a simple very very sweep animation"). `site/here.js`: written as Markdown, `## Timeline` (the page's `# Title` above the first section), JetBrains Mono 12 px in `--mk`, set vertically and reading upward. A heading counts once its top passes 45% of the screen. A new name sweeps in along the line while the old one sweeps out ahead of it (0.45 s, easing out); with reduced motion it simply changes. From 1100 px wide, centred in the free margin, clear of the hanging markers; never printed; `aria-hidden` (the headings are the real navigation).
+
 ## 9. Motion
 
 Only the grain, loops, logic graphs and the pencil's fading line move. No page transitions, no scroll effects, no hover animations beyond colour. Both stop with `prefers-reduced-motion` (a loop can still be played by hand).

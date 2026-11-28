@@ -15,6 +15,8 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   focus     every Tab stop shows an outline of at least 2 px
   graph     logic graphs: hidden until in view, then drawn in full; finished at once with reduced motion or without JavaScript
   pencil    the mouse leaves graphite on the paper that fades to nothing; no pencil on touch, with reduced motion, on a world
+  here      the margin label names the section you're in, centred in the left margin, clear of the markers; none below
+            1100 px or on a world
   header    the file bar is the same on a world page (a hostile one in the fixture) as on the homepage: type, size, layout, on top
   words     no word splits across two lines (Luca: "alexand - er") in any heading, punch line, quote or text, at 360 to 1920 px;
             breaking at a hyphen, dash or slash is fine
@@ -411,6 +413,40 @@ def pencil(r):
         pg.goto(r.dist + path, wait_until='networkidle')
         if pg.evaluate(PENCIL_INK) is not None:
             r.fail('pencil', f'{name}: there should be no pencil')
+        ctx.close()
+
+
+HERE = """(() => { const h = document.querySelector('.here'); if (!h) return null; const b = h.getBoundingClientRect();
+  return { shown: getComputedStyle(h).display !== 'none', text: h.querySelector('span.in:not(.out)')?.textContent, mid: Math.round(b.top + b.height / 2),
+    right: Math.round(b.right), hang: Math.min(...[...document.querySelectorAll('main .mk.hang')].map((e) => e.getBoundingClientRect().left)) }; })()"""
+
+
+@check
+def here(r):
+    ctx, pg = r.page(1440, 900)
+    pg.goto(r.dist + '/', wait_until='networkidle')
+    pg.wait_for_timeout(600)
+    a = pg.evaluate(HERE)
+    if not a or not a['shown'] or not (a['text'] or '').startswith('# '):
+        r.fail('here', f'at the top it should name the page: {a}')
+    else:
+        if abs(a['mid'] - 450) > 4:
+            r.fail('here', f'not centred: its middle is at {a["mid"]} px')
+        if a['right'] > a['hang'] - 2:
+            r.fail('here', f'it reaches the markers ({a["right"]} > {a["hang"]})')
+    pg.evaluate("scrollTo(0, document.querySelector('main h2').getBoundingClientRect().top + scrollY - 200)")
+    pg.wait_for_timeout(800)
+    b = pg.evaluate(HERE)
+    want = '## ' + pg.evaluate("[...document.querySelector('main h2').childNodes].filter(n => !n.classList?.contains('mk')).map(n => n.textContent).join('').trim()")
+    if not b or b['text'] != want:
+        r.fail('here', f'past the first heading it should read {want!r}: {b and b["text"]!r}')
+    ctx.close()
+    for name, w, path in [('1000 px', 1000, '/')] + [('a world', 1440, u.replace(r.dist, '')) for u in r.dist_pages if '/work/frammenti/' in u]:
+        ctx, pg = r.page(w, 900)
+        pg.goto(r.dist + path, wait_until='networkidle')
+        st = pg.evaluate(HERE)
+        if st and st['shown']:
+            r.fail('here', f'{name}: there should be no label')
         ctx.close()
 
 

@@ -2379,6 +2379,378 @@
       }
     }
   },
+  "work/interstellar-credits/orbits.jpg": {
+    "kind": "photo",
+    "width": 1408,
+    "height": 964,
+    "master": "6598ec70fe19cb3226c6583eca74a5b2ffd5b528a2fd6210e79adf941f0c9ce4",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/orbits.800.avif",
+        "width": 800,
+        "bytes": 8511,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/orbits.1408.avif",
+        "width": 1408,
+        "bytes": 13670,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/orbits.800.jpg",
+        "width": 800,
+        "bytes": 31442,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/orbits.jpg",
+        "width": 1408,
+        "bytes": 66880,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/poster-2014.jpg": {
+    "kind": "photo",
+    "width": 671,
+    "height": 992,
+    "master": "e56682c47915c22f4b0b7aaf178bfde771da71684ec5af132090d2a65eb05c62",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/poster-2014.671.avif",
+        "width": 671,
+        "bytes": 79618,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/poster-2014.jpg",
+        "width": 671,
+        "bytes": 164333,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/shot-1.jpg": {
+    "kind": "photo",
+    "width": 992,
+    "height": 558,
+    "master": "1b0899e765856c510902846f67f0b50e974b7298a4aff4a0aab150e67ec82963",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/shot-1.800.avif",
+        "width": 800,
+        "bytes": 9546,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-1.992.avif",
+        "width": 992,
+        "bytes": 11401,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-1.800.jpg",
+        "width": 800,
+        "bytes": 37950,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/shot-1.jpg",
+        "width": 992,
+        "bytes": 48825,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/shot-2.jpg": {
+    "kind": "photo",
+    "width": 992,
+    "height": 558,
+    "master": "dec540c44565763cd82c3740b6e416be04dd94d84435ec738df890e874ab207f",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/shot-2.800.avif",
+        "width": 800,
+        "bytes": 6600,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-2.992.avif",
+        "width": 992,
+        "bytes": 7777,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-2.800.jpg",
+        "width": 800,
+        "bytes": 25809,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/shot-2.jpg",
+        "width": 992,
+        "bytes": 33471,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/shot-3.jpg": {
+    "kind": "photo",
+    "width": 992,
+    "height": 558,
+    "master": "ed964737b7f250d0b0b9ccb11a4e3b6409954600793b5f4f20c847a9b70f094e",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/shot-3.800.avif",
+        "width": 800,
+        "bytes": 2205,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-3.992.avif",
+        "width": 992,
+        "bytes": 2542,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-3.800.jpg",
+        "width": 800,
+        "bytes": 7532,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/shot-3.jpg",
+        "width": 992,
+        "bytes": 10315,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/shot-4.jpg": {
+    "kind": "photo",
+    "width": 992,
+    "height": 558,
+    "master": "59d6c1070227e600aa1e4aa3a308cc857996a0d3ccfbfff852ffa2b937466b56",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/shot-4.800.avif",
+        "width": 800,
+        "bytes": 2448,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-4.992.avif",
+        "width": 992,
+        "bytes": 2999,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-4.800.jpg",
+        "width": 800,
+        "bytes": 25730,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/shot-4.jpg",
+        "width": 992,
+        "bytes": 40709,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/shot-5.jpg": {
+    "kind": "photo",
+    "width": 992,
+    "height": 558,
+    "master": "47a07c3282d7b8d81b6bb89b35ba0265641f3c06ad6d59b070255e79da721d2c",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/shot-5.800.avif",
+        "width": 800,
+        "bytes": 7734,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-5.992.avif",
+        "width": 992,
+        "bytes": 9338,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-5.800.jpg",
+        "width": 800,
+        "bytes": 50058,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/shot-5.jpg",
+        "width": 992,
+        "bytes": 74240,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/shot-6.jpg": {
+    "kind": "photo",
+    "width": 992,
+    "height": 558,
+    "master": "c40a5c52508f56eba51d014121d60af927bb5db6f17dc0be3d053cd1384188b9",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/shot-6.800.avif",
+        "width": 800,
+        "bytes": 7853,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-6.992.avif",
+        "width": 992,
+        "bytes": 9276,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-6.800.jpg",
+        "width": 800,
+        "bytes": 35971,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/shot-6.jpg",
+        "width": 992,
+        "bytes": 49842,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/shot-7.jpg": {
+    "kind": "photo",
+    "width": 992,
+    "height": 558,
+    "master": "f9e99033c64b8d37e84023d161d4f5e7a29cc2a0d3e01ed3c9cd71cc99984be9",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/shot-7.800.avif",
+        "width": 800,
+        "bytes": 4617,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-7.992.avif",
+        "width": 992,
+        "bytes": 5472,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-7.800.jpg",
+        "width": 800,
+        "bytes": 25877,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/shot-7.jpg",
+        "width": 992,
+        "bytes": 32996,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/shot-8.jpg": {
+    "kind": "photo",
+    "width": 992,
+    "height": 558,
+    "master": "fddbec3335a2a2f2fcd84b906377c6b2a72af956d3b105614d068fdd9a9e2bfa",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/shot-8.800.avif",
+        "width": 800,
+        "bytes": 8007,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-8.992.avif",
+        "width": 992,
+        "bytes": 9644,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/shot-8.800.jpg",
+        "width": 800,
+        "bytes": 29052,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/shot-8.jpg",
+        "width": 992,
+        "bytes": 38189,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/tesseract.jpg": {
+    "kind": "photo",
+    "width": 1408,
+    "height": 964,
+    "master": "c135fbb77f430c34b5999858d2b2193744b17edfdb2d1c29971378245ab8fb94",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/tesseract.800.avif",
+        "width": 800,
+        "bytes": 6510,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/tesseract.1408.avif",
+        "width": 1408,
+        "bytes": 17680,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/tesseract.800.jpg",
+        "width": 800,
+        "bytes": 55094,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/tesseract.jpg",
+        "width": 1408,
+        "bytes": 153796,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/interstellar-credits/watch.jpg": {
+    "kind": "photo",
+    "width": 1408,
+    "height": 964,
+    "master": "c94e04a621e0cf6b837146d9abf172a73de677ba025aa6ff89ef34c4ae956f46",
+    "variants": [
+      {
+        "file": "work/interstellar-credits/watch.800.avif",
+        "width": 800,
+        "bytes": 10756,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/watch.1408.avif",
+        "width": 1408,
+        "bytes": 17516,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/interstellar-credits/watch.800.jpg",
+        "width": 800,
+        "bytes": 43348,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/interstellar-credits/watch.jpg",
+        "width": 1408,
+        "bytes": 86748,
+        "type": "image/jpeg"
+      }
+    ]
+  },
   "work/photoshop/bay-1.jpg": {
     "kind": "photo",
     "width": 750,
@@ -4131,6 +4503,50 @@
         "file": "work/vimeo-1095388475.jpg",
         "width": 1280,
         "bytes": 92118,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vimeo-1101196112.jpg": {
+    "kind": "photo",
+    "width": 1872,
+    "height": 1054,
+    "master": "2eb448a8991d3d543080fd9efa3c0b1bde55161525ade0c412c88836976dcbbc",
+    "variants": [
+      {
+        "file": "work/vimeo-1101196112.800.avif",
+        "width": 800,
+        "bytes": 10891,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vimeo-1101196112.1600.avif",
+        "width": 1600,
+        "bytes": 19043,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vimeo-1101196112.1872.avif",
+        "width": 1872,
+        "bytes": 21536,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vimeo-1101196112.800.jpg",
+        "width": 800,
+        "bytes": 33385,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vimeo-1101196112.1600.jpg",
+        "width": 1600,
+        "bytes": 83785,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vimeo-1101196112.jpg",
+        "width": 1872,
+        "bytes": 102814,
         "type": "image/jpeg"
       }
     ]

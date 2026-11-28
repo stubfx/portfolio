@@ -1,0 +1,197 @@
+/* INTERSTELLAR, BY STANLEY KUBRICK: opening titles for a film that never was.
+   A cinema with the lights off: black edge to edge, white lines, one red. Everything sits on the centre line, the way
+   Kubrick framed it. Bebas Neue for every credit, Lato for what is said, JetBrains Mono (the header's) for the graph.
+   The rule of the red: red is a title or a name (INTERSTELLAR, the three actors, the punch line's Interstellar, the shot
+   numbers), and the one red screen, Murph's. Spec: world.md. */
+
+@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url(fonts/lato-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url(fonts/lato-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#000000;--ink:#ffffff;--mk:#8c8c8c;--line:#262626;--bar:rgba(0,0,0,.82);
+  --red:#ff1a1a;      /* the title's red (Readymag's computed colour; the film's frames sample #ff0e0c to #ff1a19). 5.4:1 on black */
+  --red-deep:#9e0c0b; /* the title's extrusion, as in the film's title card */
+  --red-screen:#ff100e; /* Murph's screen: the tesseract frame's own red, so the picture melts into the page */
+  --text:#e6e6e6;     /* body on black, 16.9:1 */
+  --sub:#bdbdbd;      /* subtitles (captions), the intro line, 11.1:1 */
+  --dim:#8c8c8c;      /* status line, closing line, lane names, 6.2:1 */
+  --bebas:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --lato:"Lato","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(16px,5vw,96px);
+  --gap:clamp(12px,1.8vw,32px);
+  --space:clamp(112px,14vw,232px);
+  --barh:49px;        /* the shared header's height */
+  --body:clamp(18px,calc(.5vw + 14px),23px);
+  color-scheme:dark;
+}
+
+html,body{background:#000}
+#grain{opacity:.035;mix-blend-mode:screen} /* tape noise: on black only screen shows; any higher and the black turns grey */
+::selection{background:var(--red);color:#000}
+
+/* ---------- the page: a grid per section, the Markdown syntax hidden (a cinema, not a file) ---------- */
+.page{max-width:none;margin:0;padding:0;color:var(--text);font-family:var(--lato)}
+.page .mk,.page .hr,.page .fence{display:none}
+.s{display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--gap);padding:var(--space) var(--pad) 0;overflow-x:clip}
+.s > *{grid-column:1/-1;min-width:0}
+@media (min-width:900px){.s{grid-template-columns:repeat(12,minmax(0,1fr))}}
+
+/* ---------- type ---------- */
+.page h1,.page h2,.page .punch{font-family:var(--bebas);font-weight:400;font-synthesis:none;text-transform:uppercase;letter-spacing:.01em;
+  color:#fff;margin:0;max-width:none;overflow-wrap:normal;hyphens:manual}
+.page h1 strong,.page h2 strong,.page .punch strong{font-weight:400}
+.page p,.page li{font:400 var(--body)/1.5 var(--lato);letter-spacing:0;max-width:30em;margin:0 0 1em;color:var(--text);overflow-wrap:normal}
+.page p strong{font-weight:700}
+.page a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+.page a:hover{color:var(--red)}
+.page :focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* section labels: quiet, spaced, on the centre line, like the Readymag page's STORYBOARD and PERSONAGGI */
+.s:is([data-s=two-odysseys],[data-s=storyboard]) h2{justify-self:center;text-align:center;font-size:clamp(26px,calc(2.2vw + 12px),48px);
+  line-height:1;letter-spacing:.16em;padding-left:.16em;margin:0 0 clamp(40px,6vw,96px)} /* padding: the tracking after the last letter, given back on the left */
+
+/* media: no frames, no boxes; the pictures come out of the black */
+.page figure{margin:0;display:flex;flex-direction:column}
+.page figure.narrow{max-width:none}
+.page img{background:transparent}
+/* captions are subtitles: the alt text only, centred under the picture */
+.page figcaption{order:2;font-size:0;line-height:0;margin:16px auto 0;padding:0 var(--pad);max-width:min(720px,100%);text-align:center}
+.page figcaption .alt{font:400 15px/1.45 var(--lato);color:var(--sub);letter-spacing:.005em}
+/* centred lines break evenly: no word left alone on the last line */
+.page :is(blockquote,figcaption,.punch),.s[data-s=storyboard] h2 + p,.s[data-s=two-odysseys] .punch + p{text-wrap:balance}
+@media (min-width:900px){.page figcaption .alt{font-size:16px}}
+
+/* ---------- intro: the title card. Black, a few stars, INTERSTELLAR in red, and the film right under it ---------- */
+.s[data-s=intro]{position:relative;padding-top:0;justify-items:center;text-align:center;
+  grid-template-rows:minmax(calc(54svh - 27px),auto) minmax(calc(46svh - 22px),auto) auto}
+/* the stars, placed as in the film's frames, each with its short tape smear to the right */
+.s[data-s=intro]::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100svh - var(--barh));pointer-events:none;
+  background:
+    radial-gradient(circle at 19% 16%,#fff 0 1.3px,transparent 2.3px),radial-gradient(ellipse 9px 1.2px at calc(19% + 7px) 16%,rgba(255,255,255,.4),transparent),
+    radial-gradient(circle at 37% 29%,#fff 0 1.2px,transparent 2.2px),radial-gradient(ellipse 8px 1.1px at calc(37% + 6px) 29%,rgba(255,255,255,.35),transparent),
+    radial-gradient(circle at 65% 27%,#fff 0 1.3px,transparent 2.3px),radial-gradient(ellipse 9px 1.2px at calc(65% + 7px) 27%,rgba(255,255,255,.4),transparent),
+    radial-gradient(circle at 86% 55%,#fff 0 1.2px,transparent 2.2px),radial-gradient(ellipse 8px 1.1px at calc(86% + 6px) 55%,rgba(255,255,255,.35),transparent),
+    radial-gradient(circle at 42% 76%,#fff 0 1.1px,transparent 2px),
+    radial-gradient(circle at 63% 86%,#fff 0 1.2px,transparent 2.2px),radial-gradient(ellipse 8px 1.1px at calc(63% + 6px) 86%,rgba(255,255,255,.35),transparent),
+    radial-gradient(circle at 61% 7%,#fff 0 1px,transparent 1.9px),
+    radial-gradient(circle at 9% 44%,#fff 0 1.1px,transparent 2px),
+    radial-gradient(circle at 27% 63%,#fff 0 1px,transparent 1.9px),
+    radial-gradient(circle at 78% 12%,#fff 0 1.1px,transparent 2px),
+    radial-gradient(circle at 93% 81%,#fff 0 1px,transparent 1.9px),
+    radial-gradient(circle at 14% 88%,#fff 0 1.1px,transparent 2px),
+    radial-gradient(ellipse 60px .8px at 88% 71%,rgba(255,255,255,.28),transparent), /* one long streak, as in frame 11 */
+    repeating-linear-gradient(to bottom,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)} /* scan lines, barely */
+.s[data-s=intro] h1{grid-row:1;align-self:end;position:relative;z-index:1;color:var(--red);
+  font-size:clamp(56px,19vw,96px);line-height:.86;letter-spacing:.012em;margin:0;
+  text-shadow:.012em .012em 0 var(--red-deep),.024em .022em 0 var(--red-deep),.034em .03em 0 #6b0807,0 0 .12em rgba(255,26,26,.5),0 0 .5em rgba(255,26,26,.2)}
+@media (min-width:900px){.s[data-s=intro] h1{font-size:clamp(120px,14.5vw,330px)}}
+/* BY STANLEY KUBRICK: the card's second line, small, red, tracked out */
+.s[data-s=intro] h1 strong{display:block;font-size:max(15px,.2em);letter-spacing:.1em;line-height:1;margin:.4em -.1em 0 0;
+  text-shadow:0 0 .35em rgba(255,26,26,.45)}
+.s[data-s=intro] blockquote{grid-row:2;align-self:start;position:relative;z-index:1;font:400 clamp(17px,calc(.55vw + 12px),24px)/1.45 var(--lato);
+  letter-spacing:.005em;color:var(--sub);max-width:26em;margin:clamp(28px,5svh,64px) 0 0}
+/* the film: one screen, edge to edge, never taller than the window */
+.s[data-s=intro] figure{grid-row:3;justify-self:center;width:min(calc(100% + 2 * var(--pad)),calc((100svh - var(--barh)) * 16 / 9));margin:0 calc(-1 * var(--pad))}
+.page .embed{background:#000;color:#fff}
+/* the play mark: a red disc under the title ring, not on the title */
+.page .embed .play{top:auto;bottom:4.5%;transform:translateX(-50%);font-size:0;line-height:0;padding:0;width:clamp(40px,5.6vw,104px);aspect-ratio:1;
+  border-radius:50%;background:var(--red);box-shadow:0 0 clamp(14px,2.4vw,44px) rgba(255,26,26,.55)}
+.page .embed .play::after{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(40% 29%,40% 71%,74% 50%)}
+.page .embed:is(:hover,:focus-visible) .play{background:#fff}
+.page .embed:is(:hover,:focus-visible) .play::after{background:var(--red)}
+.page .embed .tag{font:400 14px/1 var(--bebas);letter-spacing:.14em;background:none;color:var(--sub);padding:0;right:clamp(12px,2vw,32px);bottom:clamp(10px,1.8vw,28px)}
+@media (max-width:599.98px){.page .embed .tag{display:none}} /* on a phone the disc says enough */
+.s[data-s=intro] figcaption{margin-top:14px}
+
+/* ---------- two odysseys: the 2014 film, then the question ---------- */
+.s[data-s=two-odysseys] figure{justify-self:center;width:min(64%,420px);margin:0 0 clamp(40px,8vw,64px)}
+.s[data-s=two-odysseys] .punch{justify-self:center;text-align:center;font-size:clamp(44px,12.5vw,72px);line-height:.92;max-width:10em;
+  margin:clamp(88px,12vw,200px) 0 clamp(28px,3vw,52px)}
+.page .punch mark{background:none;color:inherit}
+.page .punch strong{color:var(--red);text-shadow:0 0 .14em rgba(255,26,26,.4)}
+.s[data-s=two-odysseys] .punch + p{justify-self:center;text-align:center;max-width:24em}
+@media (min-width:900px){
+  /* the poster spans two rows; the two paragraphs meet at its middle */
+  .s[data-s=two-odysseys] figure{grid-column:2/6;grid-row:2/4;align-self:center;justify-self:end;width:min(100%,380px);margin:0}
+  .s[data-s=two-odysseys] figure + p{grid-column:7/12;grid-row:2;align-self:end}
+  .s[data-s=two-odysseys] figure + p + p{grid-column:7/12;grid-row:3;align-self:start}
+  .s[data-s=two-odysseys] .punch{grid-row:4;font-size:clamp(76px,7vw,156px);max-width:11em}
+  .s[data-s=two-odysseys] .punch + p{grid-row:5}
+}
+
+/* ---------- storyboard: the score, then the projector. One frame holds the screen, the next one cuts over it ---------- */
+.s[data-s=storyboard]{display:block;text-align:center;counter-reset:shot;padding-bottom:8svh;container-type:inline-size} /* block, not grid: sticky needs the whole section. cqi: its width without the scrollbar */
+.s[data-s=storyboard] h2{width:fit-content;margin-inline:auto}
+.s[data-s=storyboard] h2 + p{margin:0 auto clamp(28px,4vw,56px);max-width:24em}
+.s[data-s=storyboard] .code{margin:0 auto clamp(56px,7vw,120px)}
+.page .graph{width:clamp(300px,36vw,760px);max-width:100%;margin:0 auto;
+  --g-me:#ffffff;--g-m:var(--red);--g-lane:var(--dim);--g-w:1.6;
+  --g-a0:var(--red);--g-a1:#ffffff;--g-a2:var(--red);--g-a3:#ffffff;--g-a4:var(--red);--g-a5:#ffffff}
+.page .graph text{text-transform:uppercase;letter-spacing:0}
+.s[data-s=storyboard] figure[data-m^=shot-]{
+  --fw:min(100cqi,1400px,(100svh - var(--barh) - 176px) * 16 / 9);
+  position:sticky;top:max(calc(var(--barh) + 8px),calc(var(--barh) + (100svh - var(--barh) - var(--fw) * 9 / 16 - 112px) / 2));
+  width:var(--fw);margin:0 auto 30svh;background:#000;counter-increment:shot}
+.s[data-s=storyboard] figure[data-m^=shot-]:last-of-type{margin-bottom:0}
+.s[data-s=storyboard] figure[data-m^=shot-] figcaption{min-height:96px;margin-top:0;padding-top:14px}
+.s[data-s=storyboard] figure[data-m^=shot-] figcaption::before{content:counter(shot,decimal-leading-zero) " / 08";display:block;
+  font:400 20px/1 var(--bebas);letter-spacing:.12em;color:var(--red);margin-bottom:8px}
+@media (max-width:899.98px){
+  .s[data-s=storyboard] figure[data-m^=shot-]{--fw:calc(100cqi + 2 * var(--pad));width:auto;margin:0 calc(-1 * var(--pad)) 30svh}
+  .s[data-s=storyboard] figure[data-m^=shot-]:last-of-type{margin-bottom:0}
+}
+
+/* ---------- the three credits: shape, then name. The pictures run off the screen's edge, left, right, left ---------- */
+.s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]){padding-bottom:var(--space);align-items:start}
+.s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) figure{order:-1;margin:0 calc(-1 * var(--pad)) clamp(28px,6vw,48px)}
+.s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) figcaption{display:none} /* the text says it; the alt stays on the picture */
+.s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) picture{
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fs),#000 calc(100% - var(--fs)),transparent),linear-gradient(to bottom,transparent,#000 var(--ft),#000 calc(100% - var(--ft)),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 var(--fs),#000 calc(100% - var(--fs)),transparent),linear-gradient(to bottom,transparent,#000 var(--ft),#000 calc(100% - var(--ft)),transparent);
+  mask-composite:intersect;--fs:5%;--ft:6%}
+.s[data-s$=-murph] picture{--fs:11%;--ft:12%} /* the tesseract's red melts into the page's red */
+/* the name credit: first name, surname, role, one per line (max-width 4.65em: MCCONAUGHEY is 4.5em) */
+.s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) h2{font-size:clamp(52px,16.5vw,96px);line-height:.86;max-width:4.65em;margin:0 0 .32em;transform-origin:0 70%}
+.s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) h2 strong{color:var(--red)}
+.s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) figure + p{font:700 clamp(22px,calc(1.1vw + 13px),34px)/1.2 var(--lato);color:#fff;margin:0 0 .65em}
+.s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) figure + p + p{max-width:25em}
+@media (min-width:900px){
+  .s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]){grid-template-rows:1fr auto auto 1fr auto}
+  .s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) h2{font-size:clamp(60px,7vw,176px);grid-row:1;align-self:end}
+  .s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) figure + p{grid-row:2}
+  .s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) figure + p + p{grid-row:3}
+  .s:is([data-s$=-cooper],[data-s$=-brand]) figure{grid-column:1/8;grid-row:1/5;align-self:center;margin:0 0 0 calc(-1 * var(--pad))}
+  .s:is([data-s$=-cooper],[data-s$=-brand]) :is(h2,p){grid-column:8/13}
+  .s[data-s$=-murph] figure{grid-column:6/13;grid-row:1/5;align-self:center;margin:0 calc(-1 * var(--pad)) 0 0}
+  .s[data-s$=-murph] :is(h2,p){grid-column:1/6}
+}
+/* Murph: the one red screen. Name in white, everything else in black */
+.s[data-s$=-murph]{background:var(--red-screen)}
+.s[data-s$=-murph] h2{color:#000}
+.s[data-s$=-murph] h2 strong{color:#fff}
+.s[data-s$=-murph] p,.s[data-s$=-murph] figure + p{color:#000}
+.s[data-s$=-murph] ::selection{background:#000;color:var(--red)}
+/* the closing line: small, on the centre line, like the last card of the credits */
+.s[data-s$=-brand]{padding-bottom:0}
+.s[data-s$=-brand] > p:last-child{grid-column:1/-1;grid-row:auto;justify-self:center;text-align:center;font-size:14px;line-height:1.5;color:var(--dim);
+  max-width:none;margin:clamp(96px,12vw,200px) 0 0}
+.s[data-s$=-brand] > p:last-child a{color:#fff}
+
+/* ---------- status line: end-credits small print ---------- */
+.status{max-width:none;margin:0;padding:28px var(--pad) 88px;justify-content:center;font:400 13px/1.6 var(--lato);letter-spacing:.02em;color:var(--dim)}
+.status b,.status a{color:#fff;font-weight:400}
+
+/* ---------- motion: the title powers on like a tape; the names arrive out of a blur, as in the film ---------- */
+@keyframes power{0%{opacity:0}9%{opacity:1}15%{opacity:.12}22%{opacity:1}28%{opacity:.35}36%{opacity:1;transform:translateX(.025em) skewX(-7deg)}43%{transform:translateX(-.012em)}50%,100%{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes credit{from{opacity:0;filter:blur(12px);transform:scale(1.16)}60%{opacity:1}to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .s[data-s=intro] h1{animation:power 1s steps(1,end) .3s both}
+  .s[data-s=intro] h1 strong{animation:power .7s steps(1,end) 1.15s both}
+  .s[data-s=intro] blockquote{animation:rise .7s cubic-bezier(.2,.7,.2,1) 1.6s both}
+  @supports (animation-timeline:view()){
+    .s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) h2{animation:credit linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  }
+}

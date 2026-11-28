@@ -10,9 +10,13 @@ export function git(root, ...args) {
   return r.stdout.trim();
 }
 
+const made = [];
+process.on('exit', () => { for (const r of made) fs.rmSync(r, { recursive: true, force: true }); }); // leave nothing in /tmp
+
 /** Writes root/content/<path> for each entry (string, Buffer, or {size} for a sparse file). With git, commits it all. */
 export function tmpSite(files, { git: commit = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
+  made.push(root);
   for (const [rel, data] of Object.entries(files)) {
     const p = path.join(root, 'content', rel);
     fs.mkdirSync(path.dirname(p), { recursive: true });
