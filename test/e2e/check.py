@@ -425,8 +425,11 @@ def graph(r):
     if 'armed' not in before['cls'] or 'play' in before['cls'] or before['hidden'] == 0:
         r.fail('graph', f'off screen it should wait, armed and hidden: {before}')
     pg.evaluate("document.querySelector('svg.graph').scrollIntoView({block: 'center'})")
-    pg.wait_for_timeout(4500)
-    after = pg.evaluate(GRAPH_STATE)
+    for _ in range(40):  # a graph's length sets its time (Frammenti's takes about 5 s): wait for the end, 10 s at most
+        pg.wait_for_timeout(250)
+        after = pg.evaluate(GRAPH_STATE)
+        if not after['hidden'] and not after['undrawn']:
+            break
     if 'play' not in after['cls'] or after['hidden'] or after['undrawn']:
         r.fail('graph', f'in view it should end fully drawn: {after}')
     ctx.close()
