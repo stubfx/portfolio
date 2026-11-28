@@ -29,16 +29,22 @@ GOOGLE_FONTS_COMMIT = 'a0b5fecfb2274abee69ebf3be32d4510b8ddf56c'
 RAW = 'https://github.com/google/fonts/raw/' + GOOGLE_FONTS_COMMIT + '/ofl/{}/{}'
 BUDGET = 150 * 1024
 
-# (output, family dir, source file, axis limits, licence name, css family, css weight, fallback)
+# (output, family dir, source file, axis limits, licence name, css family, css weight, fallback, bold fallback)
+# The bold fallback, where a page sets the family heavy: the instance it's measured from, and the CSS weights it covers.
+# The punch line is DM Sans 600 at 32 px and up (optical size 40): without its own fallback the browser fakes a bold
+# Arial whose widths differ, the line re-wraps when DM Sans arrives, and the page shifts.
 FONTS = [
-    ('archivo-black.woff2', 'archivoblack', 'ArchivoBlack-Regular.ttf', None, 'OFL-ArchivoBlack.txt', 'Archivo Black', '400', 'sans'),
-    ('dm-sans.woff2', 'dmsans', 'DMSans[opsz,wght].ttf', {'wght': (400, 700)}, 'OFL-DMSans.txt', 'DM Sans', '400 700', 'sans'),
-    ('jetbrains-mono.woff2', 'jetbrainsmono', 'JetBrainsMono[wght].ttf', {'wght': 400}, 'OFL-JetBrainsMono.txt', 'JetBrains Mono', '400', 'mono'),
+    ('archivo-black.woff2', 'archivoblack', 'ArchivoBlack-Regular.ttf', None, 'OFL-ArchivoBlack.txt', 'Archivo Black', '400', 'sans', None),
+    ('dm-sans.woff2', 'dmsans', 'DMSans[opsz,wght].ttf', {'wght': (400, 700)}, 'OFL-DMSans.txt', 'DM Sans', '400 700', 'sans',
+     ({'wght': 600, 'opsz': 40}, '600 700')),
+    ('jetbrains-mono.woff2', 'jetbrainsmono', 'JetBrainsMono[wght].ttf', {'wght': 400}, 'OFL-JetBrainsMono.txt', 'JetBrains Mono', '400', 'mono', None),
 ]
 # Published metrics of the local fonts the fallbacks map onto (as used by capsize and next/font).
 FALLBACK = {
     'sans': {'local': ['Arial', 'Liberation Sans', 'Arimo'], 'upm': 2048, 'x_width_avg': 904},
     'mono': {'local': ['Courier New', 'Liberation Mono', 'Cousine'], 'upm': 2048, 'x_width_avg': 1229},
+    # Arial Bold: measured from Arimo (its metric-compatible twin, OFL) at weight 700 when the script runs
+    'sans-bold': {'local': ['Arial Bold', 'Arial-BoldMT', 'Liberation Sans Bold', 'Arimo Bold'], 'measure': ('arimo', 'Arimo[wght].ttf', {'wght': 700})},
 }
 # Basic Latin and Latin-1 always, so new copy in any Western European language still renders.
 LATIN = set(range(0x20, 0x7F)) | set(range(0xA0, 0x100))
@@ -74,21 +80,36 @@ def x_width_avg(font):
     return sum(hmtx[cmap[ord(c)]][0] * w for c, w in FREQ.items() if ord(c) in cmap) / total
 
 
-def fallback_face(css_family, font, kind):
+def fallback_face(css_family, font, kind, weight=None):
     fb = FALLBACK[kind]
     upm, hhea = font['head'].unitsPerEm, font['hhea']
     size_adjust = (x_width_avg(font) / upm) / (fb['x_width_avg'] / fb['upm'])
     pct = lambda v: f'{v / (upm * size_adjust) * 100:.2f}%'
     src = ','.join(f'local("{name}")' for name in fb['local'])
-    return (f'@font-face{{font-family:"{css_family} fallback";src:{src};size-adjust:{size_adjust * 100:.2f}%;'
+    w = f'font-weight:{weight};' if weight else ''
+    return (f'@font-face{{font-family:"{css_family} fallback";src:{src};{w}size-adjust:{size_adjust * 100:.2f}%;'
             f'ascent-override:{pct(hhea.ascent)};descent-override:{pct(abs(hhea.descent))};line-gap-override:{pct(hhea.lineGap)}}}')
+
+
+def measure_fallbacks(scratch):
+    """Fill in the fallbacks measured at run time (Arial Bold, from Arimo)."""
+    for fb in FALLBACK.values():
+        if 'measure' in fb:
+            family, name, limits = fb['measure']
+            font = instancer.instantiateVariableFont(TTFont(fetch(family, name, scratch)), limits)
+            fb['upm'], fb['x_width_avg'] = font['head'].unitsPerEm, x_width_avg(font)
 
 
 def build(scratch):
     OUT.mkdir(parents=True, exist_ok=True)
     wanted = content_chars()
     css, coverage, total = [], {}, 0
-    for out, family, name, limits, licence, css_family, weight, kind in FONTS:
+    measure_fallbacks(scratch)
+    for out, family, name, limits, licence, css_family, weight, kind, bold in FONTS:
+        bold_face = None
+        if bold:  # measured from the full source, at the weight and optical size the page sets it
+            heavy = instancer.instantiateVariableFont(TTFont(fetch(family, name, scratch)), bold[0])
+            bold_face = fallback_face(css_family, heavy, 'sans-bold', bold[1])
         font = TTFont(fetch(family, name, scratch))
         if limits:
             font = instancer.instantiateVariableFont(font, limits)
@@ -114,6 +135,8 @@ def build(scratch):
         css.append(f'@font-face{{font-family:"{css_family}";src:url(fonts/{out}) format("woff2");'
                    f'font-weight:{weight};font-style:normal;font-display:swap}}')
         css.append(fallback_face(css_family, metrics_font, kind))
+        if bold_face:
+            css.append(bold_face)
         (OUT / licence).write_bytes(fetch(family, 'OFL.txt', scratch).read_bytes())
         print(f'{out}: {len(data) / 1024:.1f} KB, {len(coverage[out]["codepoints"])} glyphs')
     (OUT / 'fonts.css').write_text('/* Generated by scripts/fonts.py. Do not edit. */\n' + '\n'.join(css) + '\n')
