@@ -2,9 +2,19 @@
 // page and fades from its tail. Smooth curves through every sample; a paper-tooth texture. Mouse only; decorative.
 const LIFE = 6000;   // ms a mark lasts (Luca: "2x")
 const STEADY = 0.4;  // how far each sample moves the tip toward the mouse (1: no steadying)
-const root = document.documentElement;
+const root = globalThis.document?.documentElement; // absent when a test imports the nib
 
-if (!root.classList.contains('world') && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// The nib: from the last point and the hand's speed (px/ms) to the next point's width and touch. Quick is thinner and
+// lighter (Luca: "the faster i move, the lighter the touch!"). A quick hand's events land unevenly in time, so its
+// measured speed jitters: the speed is steadied first, then width and touch ease, so neither leaves bumps (Luca).
+export const START = { w: 4, a: 0.85, v: 0 };
+export function nib(prev, speed) {
+  const v = prev.v + (speed - prev.v) * 0.5;
+  const ease = (x, to) => x + (to - x) * 0.3;
+  return { v, w: ease(prev.w, Math.min(5.2, Math.max(2.2, 5.2 - v))), a: ease(prev.a, Math.min(1, Math.max(0.25, 1.1 - 0.3 * v))) };
+}
+
+if (root && !root.classList.contains('world') && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const c = document.createElement('canvas');
   c.className = 'pencil';
   c.setAttribute('aria-hidden', 'true');
@@ -80,16 +90,14 @@ if (!root.classList.contains('world') && matchMedia('(hover: hover) and (pointer
     // a jump or a pause starts a new line instead of a straight connector (a wheel jumps further than a hand)
     if (!prev || raw.t - prev.t > (scrolled ? 400 : 90) || Math.hypot(raw.x - prev.x, raw.y - prev.y) > (scrolled ? 900 : 160)) {
       pen = { ...raw };
-      strokes.push([{ ...pen, w: 4, a: 0.85 }]);
+      strokes.push([{ ...pen, ...START }]);
       return;
     }
     const k = scrolled ? 1 : STEADY; // a scrolled line is straight already: it lands right under the resting mouse
     pen.x += (raw.x - pen.x) * k;
     pen.y += (raw.y - pen.y) * k;
     const speed = Math.hypot(pen.x - prev.x, pen.y - prev.y) / Math.max(1, raw.t - prev.t);
-    const ease = (v, to) => v + (to - v) * 0.35;
-    // quick is thinner and lighter (Luca: "the faster i move, the lighter the touch!"); both ease
-    s.push({ x: pen.x, y: pen.y, t: raw.t, w: ease(prev.w, Math.min(5.2, Math.max(2.2, 5.2 - speed))), a: ease(prev.a, Math.min(1, Math.max(0.25, 1.1 - 0.3 * speed))) });
+    s.push({ x: pen.x, y: pen.y, t: raw.t, ...nib(prev, speed) });
   };
   const kick = () => { if (!frame) frame = requestAnimationFrame(draw); };
   addEventListener('pointermove', (e) => {
