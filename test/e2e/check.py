@@ -3,7 +3,7 @@
 Local only, never in CI. Builds dist/ and the fixture site (test/fixtures/e2e: an embed and a clip with sound,
 which the real content doesn't have yet), serves both with build.mjs's server (Range support for video), and runs:
 
-  shots     home and case, 1440x900 and 390x844, day and night, into test/e2e/shots/
+  shots     home and about in day and night, and a case (a world) as presented, 1440x900 and 390x844, into test/e2e/shots/
   reference the same views of prototype/index.html (restore it from commit 8a73210), into test/e2e/shots/reference/
   console   no console errors or page errors
   offsite   no request to another origin while loading and scrolling every page
@@ -88,9 +88,10 @@ class Run:
 @check
 def shots(r):
     SHOTS.mkdir(parents=True, exist_ok=True)
-    for path, name in (('/', 'home'), ('/work/direction-as-code/', 'case')):
+    # the frame look in both themes; a case page is a world, seen as presented: no theme switch (DESIGN.md section 10)
+    for path, name, themes in (('/', 'home', ('day', 'night')), ('/about/', 'about', ('day', 'night')), ('/work/direction-as-code/', 'case', ('world',))):
         for w, h in VIEWS:
-            for theme in ('day', 'night'):
+            for theme in themes:
                 ctx, pg = r.page(w, h, reduced_motion='reduce')
                 pg.goto(r.dist + path, wait_until='networkidle')
                 if theme == 'night':
