@@ -135,13 +135,13 @@ The only effect. Ported unchanged from the previous site (see [BUILD.md](BUILD.m
 
 ### The pencil
 
-On the frame pages the mouse draws (Luca: "make the mouse cursor draw like a pencil that fades away on the background [...] smooth af [...] stupidly real with simple strokes"). `site/pencil.js` keeps a canvas under the text, on the paper:
+On the frame pages the mouse draws (Luca: "make the mouse cursor draw like a pencil that fades away on the background [...] smooth af [...] stupidly real with simple strokes"). `site/pencil.js` keeps a canvas on top of the page (Luca: "on top of everything in the page while retaining the click of the elements"): above the content, under the header and the grain, and every click passes through it (`pointer-events:none`). By day it multiplies into what it crosses, so over a photo it darkens like pencil on a print; by night it draws normally:
 
 - **Smooth:** every sample the mouse gives (coalesced events), lightly steadied, drawn once per frame as one curve through the midpoints, at the screen's resolution.
 - **Real:** the stroke is a graphite texture (holes and an uneven deposit where the paper's tooth catches it) fixed to the paper, under the film grain. A quick stroke lays down less graphite: thinner (2.2 to 5.2 px; Luca: "make it 2x thicker"). Graphite `--pencil`: `#30344a` by day at 78%, `#e3dcd6` by night at 62%.
 - **On the page:** marks are kept in page coordinates, so a line drawn on a spot scrolls with it.
 - **Fades** from its oldest end; a mark lasts 6 s (Luca: "pencil ttl should be 2x"). A jump or a pause starts a new line rather than a straight connector.
-- **Where:** frame pages only (a world has its own look), with a mouse only (hover and a fine pointer); never on touch, never with reduced motion, never printed. Decorative, `aria-hidden`, never under the pointer. The body has no background on frame pages, so the paper colour is `html`'s and the canvas sits between them.
+- **Where:** frame pages only (a world has its own look), with a mouse only (hover and a fine pointer); never on touch, never with reduced motion, never printed. Decorative, `aria-hidden`, never in the way of a click.
 
 ### The margin label
 

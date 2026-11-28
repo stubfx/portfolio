@@ -27,11 +27,10 @@ body{min-height:100vh;overflow-x:clip} /* rows bleed to the screen edges; the pa
 #grain{position:fixed;left:-50%;top:-50%;width:200%;height:200%;z-index:50;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-repeat:repeat}
 html[data-theme="night"] #grain{opacity:.05;mix-blend-mode:normal}
 
-/* the pencil (site/pencil.js): the mouse draws on the paper, behind the text, and the line fades. The paper colour is html's,
-   so a layer under the body still sits on it */
+/* the pencil (site/pencil.js): the mouse draws on the page, over the text and the pictures, and the line fades */
 html:not(.world) body{background:none}
-.pencil{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:.78}
-html[data-theme="night"] .pencil{opacity:.62}
+.pencil{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:30;pointer-events:none;opacity:.78;mix-blend-mode:multiply} /* on top of the page, under the header; clicks pass through */
+html[data-theme="night"] .pencil{opacity:.62;mix-blend-mode:normal}
 
 /* the margin label (site/here.js): the section you're in, at the middle of the left margin, reading upward. A new name sweeps
    in along the line while the old one sweeps out ahead of it */

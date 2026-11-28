@@ -67,9 +67,10 @@ test('logic graphs: hidden before they play only with JavaScript and motion; red
   assert.match(rule('.graph'), /max-width:100%/);
 });
 
-test('the pencil draws behind the text, on the paper, never in the way or in print', () => {
+test('the pencil draws on top of the page, under the header, never in the way of a click or in print', () => {
   assert.match(rule('.pencil'), /position:fixed/);
-  assert.match(rule('.pencil'), /z-index:-1/);
+  assert.match(rule('.pencil'), /z-index:30/); // above the content (Luca: "on top of everything in the page"), under the header (40) and the grain (50)
+  assert.match(rule('.pencil'), /mix-blend-mode:multiply/); // by day graphite darkens what it crosses, like pencil on a print
   assert.match(rule('.pencil'), /pointer-events:none/);
   assert.match(rule('html:not(.world) body'), /background:none/); // the paper is html's, so a layer under the body still shows
   assert.match(css, /--pencil:/);
