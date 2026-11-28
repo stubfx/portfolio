@@ -1014,6 +1014,406 @@
       }
     }
   },
+  "work/vessel/awards.jpg": {
+    "kind": "photo",
+    "width": 1720,
+    "height": 972,
+    "master": "2548f4a6e076eabf74ff03bca4a51d2bed0145455dfc660cc7d5fc4f33092e48",
+    "variants": [
+      {
+        "file": "work/vessel/awards.800.avif",
+        "width": 800,
+        "bytes": 18792,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/awards.1600.avif",
+        "width": 1600,
+        "bytes": 51306,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/awards.1720.avif",
+        "width": 1720,
+        "bytes": 58635,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/awards.800.jpg",
+        "width": 800,
+        "bytes": 53132,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/awards.1600.jpg",
+        "width": 1600,
+        "bytes": 169543,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/awards.jpg",
+        "width": 1720,
+        "bytes": 195143,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/box.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1350,
+    "master": "5972563560aa51a921b955c3ea60f119cd62d8c03a34afa13b63ea23ab10f6d7",
+    "variants": [
+      {
+        "file": "work/vessel/box.800.avif",
+        "width": 800,
+        "bytes": 18667,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/box.1600.avif",
+        "width": 1600,
+        "bytes": 54392,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/box.2400.avif",
+        "width": 2400,
+        "bytes": 93029,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/box.800.jpg",
+        "width": 800,
+        "bytes": 43155,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/box.1600.jpg",
+        "width": 1600,
+        "bytes": 138105,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/box.jpg",
+        "width": 2400,
+        "bytes": 266605,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/cards-close.jpg": {
+    "kind": "photo",
+    "width": 1920,
+    "height": 696,
+    "master": "e3016f774cf4c7d06041ef1bba91c8c47944ad497c2797ae70a8bde9104c6906",
+    "variants": [
+      {
+        "file": "work/vessel/cards-close.800.avif",
+        "width": 800,
+        "bytes": 17794,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cards-close.1600.avif",
+        "width": 1600,
+        "bytes": 37327,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cards-close.1920.avif",
+        "width": 1920,
+        "bytes": 43817,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cards-close.800.jpg",
+        "width": 800,
+        "bytes": 45894,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/cards-close.1600.jpg",
+        "width": 1600,
+        "bytes": 116266,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/cards-close.jpg",
+        "width": 1920,
+        "bytes": 144268,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/cards-left.jpg": {
+    "kind": "photo",
+    "width": 1430,
+    "height": 804,
+    "master": "e5e3a8e7c1bb149de3041c4a23df3d0e80b237f2922f6a6fa48ab0e512277723",
+    "variants": [
+      {
+        "file": "work/vessel/cards-left.800.avif",
+        "width": 800,
+        "bytes": 33866,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cards-left.1430.avif",
+        "width": 1430,
+        "bytes": 65142,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cards-left.800.jpg",
+        "width": 800,
+        "bytes": 82190,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/cards-left.jpg",
+        "width": 1430,
+        "bytes": 182052,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/cards-right.jpg": {
+    "kind": "photo",
+    "width": 1430,
+    "height": 804,
+    "master": "6464c0f573cebd6ea47aaca658d38cac22f57868a537c7b495bcfdbd99f420f7",
+    "variants": [
+      {
+        "file": "work/vessel/cards-right.800.avif",
+        "width": 800,
+        "bytes": 28869,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cards-right.1430.avif",
+        "width": 1430,
+        "bytes": 54573,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cards-right.800.jpg",
+        "width": 800,
+        "bytes": 75036,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/cards-right.jpg",
+        "width": 1430,
+        "bytes": 164839,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/cave.jpg": {
+    "kind": "photo",
+    "width": 1373,
+    "height": 706,
+    "master": "a8c2cb66e23638e29a1628504cdfdacbe55137a3b531e8272f26131c87a9c370",
+    "variants": [
+      {
+        "file": "work/vessel/cave.800.avif",
+        "width": 800,
+        "bytes": 14928,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cave.1373.avif",
+        "width": 1373,
+        "bytes": 30912,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/cave.800.jpg",
+        "width": 800,
+        "bytes": 47043,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/cave.jpg",
+        "width": 1373,
+        "bytes": 125775,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/record.jpg": {
+    "kind": "photo",
+    "width": 1920,
+    "height": 1080,
+    "master": "5030a917566d66c95089df2ca2222c1eb75fd9198b7ea91c0b9fd26d4b08a3e2",
+    "variants": [
+      {
+        "file": "work/vessel/record.800.avif",
+        "width": 800,
+        "bytes": 22502,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/record.1600.avif",
+        "width": 1600,
+        "bytes": 58078,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/record.1920.avif",
+        "width": 1920,
+        "bytes": 71272,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/record.800.jpg",
+        "width": 800,
+        "bytes": 49340,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/record.1600.jpg",
+        "width": 1600,
+        "bytes": 145827,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/record.jpg",
+        "width": 1920,
+        "bytes": 194574,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/red-room.jpg": {
+    "kind": "photo",
+    "width": 704,
+    "height": 940,
+    "master": "e4fe9c84f0bcbfe48d5b3f609aa3a4349f4abc7711194773ed05445e47317c1e",
+    "variants": [
+      {
+        "file": "work/vessel/red-room.704.avif",
+        "width": 704,
+        "bytes": 6202,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/red-room.jpg",
+        "width": 704,
+        "bytes": 27113,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/ring.jpg": {
+    "kind": "photo",
+    "width": 1920,
+    "height": 1080,
+    "master": "9323e86f460ad4f38d0952a75b35f048e4536a28a4c3fe389948037a64d85e9f",
+    "variants": [
+      {
+        "file": "work/vessel/ring.800.avif",
+        "width": 800,
+        "bytes": 15400,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/ring.1600.avif",
+        "width": 1600,
+        "bytes": 31296,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/ring.1920.avif",
+        "width": 1920,
+        "bytes": 36739,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/ring.800.jpg",
+        "width": 800,
+        "bytes": 39186,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/ring.1600.jpg",
+        "width": 1600,
+        "bytes": 103847,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/ring.jpg",
+        "width": 1920,
+        "bytes": 132223,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/scarf.jpg": {
+    "kind": "photo",
+    "width": 750,
+    "height": 500,
+    "master": "c858514f8e4a98a48cbea52f7015861b1b811e1be106ce9cf6eb8c5078eb6c08",
+    "variants": [
+      {
+        "file": "work/vessel/scarf.750.avif",
+        "width": 750,
+        "bytes": 15515,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/scarf.jpg",
+        "width": 750,
+        "bytes": 40811,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vessel/wall.jpg": {
+    "kind": "photo",
+    "width": 1920,
+    "height": 1080,
+    "master": "4a678d5911b519922a342cae8992b9c6c80f071bacb8df4903c02da8ce79a2ff",
+    "variants": [
+      {
+        "file": "work/vessel/wall.800.avif",
+        "width": 800,
+        "bytes": 41115,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/wall.1600.avif",
+        "width": 1600,
+        "bytes": 109954,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/wall.1920.avif",
+        "width": 1920,
+        "bytes": 141938,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vessel/wall.800.jpg",
+        "width": 800,
+        "bytes": 99465,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/wall.1600.jpg",
+        "width": 1600,
+        "bytes": 290968,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vessel/wall.jpg",
+        "width": 1920,
+        "bytes": 384568,
+        "type": "image/jpeg"
+      }
+    ]
+  },
   "work/vimeo-1095364041.jpg": {
     "kind": "photo",
     "width": 1280,

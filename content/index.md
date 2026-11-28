@@ -32,7 +32,7 @@ Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" s
 - Yahoo, all you can eat: A brand everyone uses and nobody sees.
 - Sguardi: A magazine about Rome's smallest gestures.
 - Pieux Établissements: An identity for five churches and thirteen palaces in Rome.
-- Vessel: Twenty One Pilots' obsession, through repetition.
+- [Vessel](work/vessel.md): Twenty One Pilots' obsession, on repeat.
 - TAPE: Run the loop, break the loop.
 - Roma Game Jam: The identity of a game jam.
 - 3D: Renders and loops.

@@ -1,0 +1,251 @@
+/* Vessel: a record on repeat, in a dark room. Spec: world.md.
+   Bebas Neue for everything the packaging says, with hollow figures (fonts/vessel-hollow.woff2: Bebas Neue's
+   0-9 and colon, outlined, as every time on the sleeve is). Jost, the open Futura of the lyric cards, for the rest.
+   The room is #111, the sleeve is #f2f2f2, red is the balaclava's tape: the punch line and the strap across the sleeve (and the hover and selection colour). */
+
+@font-face{font-family:"Vessel Bebas";src:url(fonts/bebas-neue.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* defined last, so it wins for the figures: in this world every number is hollow */
+@font-face{font-family:"Vessel Bebas";src:url(fonts/vessel-hollow.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0030-003A}
+@font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+/* Jost 700, static, overlaps merged (fonts/jost-bold.woff2): an outline on the variable font would show every overlap inside the letters */
+@font-face{font-family:"Vessel Jost Bold";src:url(fonts/jost-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#111111;--ink:#f2f2f2;--mk:#8c8c8c;--line:#262626;--bar:rgba(17,17,17,.94); /* .94: the bar keeps its contrast over the white sleeve */
+  --sleeve:#f2f2f2;  /* the sleeve's paper; on it, type is #111 */
+  --red:#e8392a;     /* the balaclava's tape: the punch line and the strap across the sleeve. 4.5:1 on the room */
+  --grey:#a6a6a6;    /* captions: 7.8:1 on the room */
+  --echo:#3d3d3d;    /* hollow echoes of the punch line */
+  --bebas:"Vessel Bebas",Impact,"Arial Narrow",sans-serif;
+  --jost:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --pad:clamp(16px,5vw,96px);
+  --gap:8px;                                   /* the seam between pictures, as on the Readymag collage */
+  --space:clamp(120px,14vw,260px);             /* between sections */
+  --body:clamp(19px,calc(.5vw + 15.5px),26px);
+  --h2:clamp(56px,17vw,112px);                 /* phones: BALACLAVA. (3.75em) fits 328px at 360 */
+  --row:clamp(40px,6.4vw,150px);               /* the tracklist rows */
+  color-scheme:dark;
+}
+@media (min-width:900px){:root{--h2:clamp(78px,9vw,190px)}} /* BALACLAVA. in five of twelve columns, 900 to 2560 */
+
+html,body{background:var(--paper)}
+#grain{opacity:.08;mix-blend-mode:multiply} /* multiply: the room stays dark, the sleeve gets a paper tooth */
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- the page: a grid per section, no visible syntax ---------- */
+.page{max-width:none;margin:0;padding:0;color:var(--ink);font-family:var(--jost)}
+.page .mk,.page .hr{display:none}
+.s{position:relative;display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--gap);padding:var(--space) var(--pad) 0}
+.s > *{grid-column:1/-1;min-width:0}
+@media (min-width:900px){.s{grid-template-columns:repeat(12,minmax(0,1fr))}}
+
+/* ---------- type ---------- */
+.page h1,.page h2,.page .punch{font-family:var(--bebas);font-weight:400;font-synthesis:none;text-transform:uppercase;letter-spacing:.01em;
+  margin:0;max-width:none;overflow-wrap:normal;word-break:normal;hyphens:manual;color:var(--ink)}
+.page h2{font-size:var(--h2);line-height:.86;margin:0 0 .3em}
+.page p,.page li{font:400 var(--body)/1.45 var(--jost);letter-spacing:.004em;max-width:30em;margin:0 0 .8em;overflow-wrap:normal;hyphens:manual;text-wrap:pretty}
+.page strong{font-weight:inherit}
+.page a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.22em}
+.page a:hover{color:var(--red)}
+/* `0:00` in a sentence: the sleeve's own time, hollow */
+.page code{font:400 1.5em/0 var(--bebas);letter-spacing:.02em;vertical-align:-.04em}
+.page blockquote{max-width:none;margin:0;letter-spacing:0}
+
+/* ---------- media: the renders sit in the same dark room as the page ---------- */
+.page figure{margin:0;display:flex;flex-direction:column;min-width:0}
+.page figure.narrow{max-width:none}
+.page img{background:transparent}
+.page figure:not([data-m=record]){counter-increment:fig}
+.page{counter-reset:fig}
+/* captions: a hollow number, like a track, then the alt text */
+.page figcaption{order:2;display:flex;align-items:baseline;gap:.7rem;font-size:0;line-height:0;margin:14px 0 0;max-width:min(100%,36rem)}
+.page figcaption::before{content:counter(fig,decimal-leading-zero);flex:none;font:400 34px/.8 var(--bebas);letter-spacing:.02em;color:var(--ink);transform:translateY(4px)}
+.page figcaption .alt{font:400 15px/1.45 var(--jost);letter-spacing:.005em;color:var(--grey);text-wrap:pretty}
+@media (min-width:900px){.page figcaption .alt{font-size:16px}}
+/* full bleed: edge to edge, the caption back on the grid */
+figure:is([data-m=ring],[data-m=cards-close],[data-m=wall],[data-m=box]){margin-inline:calc(-1 * var(--pad))}
+figure:is([data-m=ring],[data-m=cards-close],[data-m=wall],[data-m=box]) figcaption{padding-inline:var(--pad)}
+/* the renders' own floor is the room: their top and bottom edges dissolve into it */
+figure:is([data-m=ring],[data-m=cards-close],[data-m=box]) picture{-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+
+/* ---------- intro: the record in the room, the title as on the Readymag cover ---------- */
+.s[data-s=intro]{padding-top:0;overflow:clip}
+.s[data-s=intro] figure{order:-1;margin:0 calc(-1 * var(--pad));aspect-ratio:1;overflow:hidden}
+.s[data-s=intro] figure figcaption{display:none}
+.s[data-s=intro] figure :is(picture,img){width:100%;height:100%}
+.s[data-s=intro] figure img{object-fit:cover;object-position:31% 50%}
+.s[data-s=intro] figure picture{-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
+/* VESSEL, hollow like the cover; ON REPEAT. solid, sized to the same width (3.455em x .69 = 2.384em) */
+.s[data-s=intro] h1{position:relative;z-index:1;font-size:clamp(96px,30vw,240px);line-height:.84;letter-spacing:.012em;margin:-.42em 0 0;
+  color:transparent;-webkit-text-stroke:max(1.5px,.011em) var(--ink)}
+.s[data-s=intro] h1 strong{display:block;font-size:.69em;line-height:.9;margin-top:.06em;color:var(--ink);-webkit-text-stroke:0}
+.s[data-s=intro] blockquote{position:relative;z-index:1;font:400 clamp(18px,calc(.45vw + 14px),23px)/1.45 var(--jost);color:#d4d4d4;max-width:24em;margin:1.4em 0 0;text-wrap:pretty}
+@media (min-width:900px){
+  .s[data-s=intro]{min-height:calc(100svh - 45px);grid-template-rows:1fr auto auto;padding-bottom:clamp(40px,7svh,88px)}
+  /* the render keeps its 16:9 and is wider than the screen to the left, so the record always sits clear of the title,
+     which takes the render's empty lower right, where the Readymag cover put its lockup */
+  .s[data-s=intro]{--shift:clamp(96px,13vw,340px)}
+  .s[data-s=intro] figure{position:absolute;top:0;left:calc(-1 * var(--shift));width:calc(100% + var(--shift));height:auto;margin:0;aspect-ratio:16/9;grid-area:auto}
+  .s[data-s=intro] figure picture{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .s[data-s=intro] h1{grid-column:7/13;grid-row:2;justify-self:end;text-align:right;font-size:clamp(130px,15vw,330px);margin:0}
+  .s[data-s=intro] blockquote{grid-column:8/13;grid-row:3;justify-self:end;margin-top:1.6em;max-width:23em}
+}
+
+/* ---------- the balaclava: the reference wall, pictures meeting at 8px seams ---------- */
+.s[data-s=the-balaclava]{row-gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.s[data-s=the-balaclava] h2{margin-bottom:.32em}
+.s[data-s=the-balaclava] > p{margin-bottom:.6em}
+.s[data-s=the-balaclava] > p:last-of-type{margin-bottom:1.6em}
+.s[data-s=the-balaclava] figure:is([data-m=cave],[data-m=awards]){margin-bottom:var(--gap)}
+.s[data-s=the-balaclava] figure figcaption{margin-top:10px}
+.s[data-s=the-balaclava] figure figcaption .alt{font-size:13px}
+.s[data-s=the-balaclava] figure figcaption::before{font-size:28px}
+.s[data-s=the-balaclava] figure:is([data-m=red-room],[data-m=scarf]){grid-column:auto}
+@media (min-width:900px){
+  /* row 1: the words, then the cave; row 2 steps down from left to right, as the Readymag wall did */
+  .s[data-s=the-balaclava]{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+  .s[data-s=the-balaclava] h2{grid-column:1/6;grid-row:1}
+  .s[data-s=the-balaclava] > p{grid-column:1/6;grid-row:2;max-width:19em}
+  .s[data-s=the-balaclava] > p + p{grid-row:3}
+  .s[data-s=the-balaclava] figure[data-m=cave]{grid-column:6/13;grid-row:1/5;margin:0}
+  .s[data-s=the-balaclava] figure[data-m=awards]{grid-column:1/6;grid-row:5;margin:0}
+  .s[data-s=the-balaclava] figure[data-m=red-room]{grid-column:6/9;grid-row:5}
+  .s[data-s=the-balaclava] figure[data-m=scarf]{grid-column:9/13;grid-row:5;margin-right:calc(-1 * var(--pad))}
+  /* captions sit on the pictures, on a black label, so the wall stays a wall */
+  .s[data-s=the-balaclava] figure{position:relative}
+  .s[data-s=the-balaclava] figure figcaption{position:absolute;left:0;bottom:0;margin:0;padding:10px 14px 9px 12px;background:var(--paper);max-width:min(88%,24rem)}
+  .s[data-s=the-balaclava] figure figcaption .alt{font-size:14px}
+}
+
+/* ---------- the idea: the question, repeated until it turns red ---------- */
+.s[data-s=the-idea]{justify-items:center;text-align:center;overflow:clip;padding-bottom:clamp(40px,6vw,96px)}
+.s[data-s=the-idea] h2{position:relative;z-index:1;font-size:clamp(22px,2vw,34px);line-height:1;letter-spacing:.14em;color:var(--grey);background:var(--paper);padding:.35em .2em .3em .34em;margin:0 0 1.1em}
+.page .punch{position:relative;z-index:0;justify-self:center;font-size:clamp(52px,21vw,150px);line-height:.88;letter-spacing:.006em;color:var(--red);
+  max-width:6.8em;text-wrap:balance;margin:0}
+.page .punch mark{background:none;color:inherit}
+/* the echoes: the same line, hollow, stacked above it. Generated text, silent for screen readers (the empty alt after the slash; a browser without that syntax shows no echoes, the line still reads).
+   If the punch line in vessel.md changes, change this string with it. */
+.page .punch::before,.page .punch mark::before{content:"Can repetition show an obsession?" / "";
+  position:absolute;left:0;right:0;color:transparent;-webkit-text-stroke:max(1px,.01em) var(--echo);pointer-events:none;text-wrap:balance}
+.page .punch::before{bottom:100%}
+.page .punch mark::before{bottom:200%;-webkit-text-stroke-color:#2a2a2a}
+.s[data-s=the-idea] .punch + p{position:relative;z-index:1;margin:1.4em auto 0;max-width:22em}
+.s[data-s=the-idea]{padding-top:calc(var(--space) + 2.4 * clamp(52px,21vw,150px))} /* phones: one echo, its last lines showing */
+@media (max-width:899px){.page .punch mark::before{display:none}}
+@media (min-width:900px){
+  .page .punch{font-size:clamp(112px,12.5vw,300px)}
+  .s[data-s=the-idea]{padding-top:calc(var(--space) + 1.76 * clamp(112px,12.5vw,300px))}
+}
+
+/* ---------- the sleeve: the tracklist, re-set live, edge to edge ---------- */
+.s[data-s=the-sleeve]{--strap:13%;margin-top:var(--space);padding-block:clamp(120px,22vw,200px);color:#111;overflow:clip;isolation:isolate;
+  /* the strap: the balaclava's red tape, laid across the sleeve under the type */
+  background:linear-gradient(90deg,transparent var(--strap),var(--red) 0 calc(var(--strap) + clamp(44px,6.5vw,124px)),transparent 0),var(--sleeve)}
+/* the rows: titles solid, times hollow (the font does it), each side starting again at 0:00. Decoration, silent */
+.s[data-s=the-sleeve]::before,.s[data-s=the-sleeve]::after{position:absolute;z-index:0;left:-9vw;top:-.12em;white-space:pre;pointer-events:none;
+  font:400 var(--row)/1.76 var(--bebas);letter-spacing:0;color:#111}
+.s[data-s=the-sleeve]::before{content:"0:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:40\A HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08\A 13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE\A CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13\A ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00\A 9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU\A HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30\A 20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO\A 5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP\A MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31\A 16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD\A 0:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:400:00ODETOSLEEP5:08HOLDINGONTOYOU9:31MIGRAINE13:30HOUSEOFGOLD16:13CARRADIO20:40" / ""}
+.s[data-s=the-sleeve]::after{content:"0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE\A THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03\A 20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS\A SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00\A 11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO\A TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15\A 4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC\A FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53\A 24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES\A SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14\A 15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT\A TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42TRUCE0:00SEMI-AUTOMATIC4:14SCREEN8:03THERUNANDGO11:53FAKEYOUOUT15:44GUNSFORHANDS20:15TREES24:42" / "";margin-top:.88em;left:-23vw}
+/* the window: a black slab cut into the type, holding the words */
+.s[data-s=the-sleeve] > *{z-index:2;background:var(--paper);color:var(--ink);margin:0;max-width:none;padding-inline:clamp(22px,3.2vw,60px)}
+.s[data-s=the-sleeve] h2{padding-top:clamp(26px,3.4vw,64px);padding-bottom:.3em;margin:0}
+.s[data-s=the-sleeve] > p{padding-bottom:.8em}
+.s[data-s=the-sleeve] > p:last-child{padding-bottom:clamp(26px,3.4vw,64px)}
+@media (max-width:899px){.s[data-s=the-sleeve] > *{margin-left:9vw}}
+@media (min-width:900px){
+  .s[data-s=the-sleeve] > *{grid-column:6/12}
+  .s[data-s=the-sleeve]{--strap:21%}
+}
+
+/* ---------- the cards ---------- */
+.s[data-s=the-cards] figure[data-m=ring]{margin-top:clamp(8px,2vw,24px)}
+.s[data-s=the-cards] figure[data-m=ring] + p{margin-top:clamp(72px,10vw,180px);color:var(--grey)}
+/* one line solid, the next one hollow: the cards' own rule, in their typeface */
+.s[data-s=the-cards] figure[data-m=ring] + p + p,
+.s[data-s=the-cards] figure[data-m=ring] + p + p + p{font:700 clamp(46px,10.5vw,170px)/.98 var(--jost);letter-spacing:-.02em;max-width:none;margin:0;text-wrap:balance}
+.s[data-s=the-cards] figure[data-m=ring] + p + p + p{font-family:"Vessel Jost Bold",var(--jost);color:transparent;-webkit-text-stroke:max(1.5px,.012em) var(--ink);margin-bottom:clamp(64px,9vw,160px)}
+.s[data-s=the-cards] figure[data-m=cards-left]{margin-inline:calc(-1 * var(--pad))}
+.s[data-s=the-cards] figure[data-m=cards-right]{margin:var(--gap) calc(-1 * var(--pad)) 0}
+.s[data-s=the-cards] figure:is([data-m=cards-left],[data-m=cards-right]) figcaption{padding-inline:var(--pad)}
+.s[data-s=the-cards] figure[data-m=cards-close]{margin-top:clamp(56px,8vw,140px)}
+@media (min-width:900px){
+  .s[data-s=the-cards]{align-items:start}
+  .s[data-s=the-cards] h2{grid-column:10/13;grid-row:1;align-self:end;position:relative;z-index:1;margin-top:clamp(150px,22vw,420px);font-size:min(var(--h2),calc((100vw - 2 * var(--pad)) / 4 / 2.25))} /* CARDS. (2.25em) inside three columns */
+  .s[data-s=the-cards] h2 + p{grid-column:10/13;grid-row:2;position:relative;z-index:1;max-width:11em}
+  .s[data-s=the-cards] figure[data-m=ring]{grid-row:1/4;margin-top:0}
+  .s[data-s=the-cards] figure[data-m=ring] figcaption{position:relative;z-index:1}
+  .s[data-s=the-cards] figure[data-m=ring] + p{grid-column:2/9;margin-top:clamp(56px,7vw,120px)}
+  .s[data-s=the-cards] figure[data-m=ring] + p + p,
+  .s[data-s=the-cards] figure[data-m=ring] + p + p + p{grid-column:2/13;font-size:clamp(84px,8.4vw,200px)}
+  .s[data-s=the-cards] figure[data-m=cards-left]{grid-column:1/7;margin:0 0 0 calc(-1 * var(--pad))}
+  .s[data-s=the-cards] figure[data-m=cards-right]{grid-column:7/13;margin:0 calc(-1 * var(--pad)) 0 0}
+  .s[data-s=the-cards] figure[data-m=cards-left] figcaption{padding:0 0 0 var(--pad)}
+  .s[data-s=the-cards] figure[data-m=cards-right] figcaption{padding:0 var(--pad) 0 0}
+}
+
+/* ---------- the wall: the cards on repeat, the words in a window cut into them ---------- */
+.s[data-s=the-wall] figure[data-m=wall]{grid-row:3}
+.s[data-s=the-wall] > :is(h2,p){position:relative;z-index:1;background:var(--paper);margin:0;max-width:none;padding-inline:clamp(22px,3.2vw,60px)}
+.s[data-s=the-wall] h2{padding-top:clamp(24px,3vw,56px);padding-bottom:.25em}
+.s[data-s=the-wall] h2 + p{padding-bottom:clamp(24px,3vw,56px)}
+@media (max-width:899px){
+  .s[data-s=the-wall] > :is(h2,p){margin-inline:8vw}
+  .s[data-s=the-wall] h2 + p{margin-bottom:-14vw}
+}
+@media (min-width:900px){
+  .s[data-s=the-wall]{grid-template-rows:auto auto auto}
+  .s[data-s=the-wall] figure[data-m=wall]{grid-row:1/4}
+  .s[data-s=the-wall] h2{grid-column:2/6;grid-row:1;margin-top:clamp(140px,17vw,330px)}
+  .s[data-s=the-wall] h2 + p{grid-column:2/6;grid-row:2;align-self:start}
+}
+
+/* ---------- the box, and the box's side to close ---------- */
+.s[data-s=the-box]{overflow:clip}
+.s[data-s=the-box] figure[data-m=box]{margin-top:clamp(24px,4vw,64px)}
+/* VESSEL, again and again, as on the box's sides */
+.s[data-s=the-box]::after{content:"VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL\A    VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL VESSEL" / "";
+  grid-column:1/-1;grid-row:auto;order:0;justify-self:start;width:140vw;margin:clamp(96px,12vw,200px) 0 0 calc(-1 * var(--pad));padding:.1em 0 .02em;white-space:pre;overflow:hidden;
+  font:400 clamp(44px,7vw,150px)/.9 var(--bebas);letter-spacing:.01em;color:#111;background:var(--sleeve);pointer-events:none}
+.s[data-s=the-box] > p:last-child{grid-row:auto;order:1;font-size:15px;line-height:1.5;color:var(--grey);margin:28px 0 0;max-width:none;text-align:center}
+.s[data-s=the-box] > p:last-child a{color:var(--ink)}
+@media (min-width:900px){
+  .s[data-s=the-box] h2{grid-column:1/7;grid-row:1}
+  .s[data-s=the-box] h2 ~ p:not(:last-child){grid-column:7/12;margin-top:.4em}
+  .s[data-s=the-box] h2 + p{grid-row:1;align-self:end;margin-bottom:.4em}
+  .s[data-s=the-box] h2 + p + p{grid-row:2}
+}
+
+/* ---------- status line ---------- */
+.status{max-width:none;padding:20px var(--pad) 72px;justify-content:center;font:400 13px/1.6 var(--jost);color:var(--mk)}
+.status b,.status a{color:var(--ink)}
+
+/* ---------- motion: only the repeats move, and only as you scroll ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .s[data-s=the-sleeve]::before{animation:slide-l linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .s[data-s=the-sleeve]::after{animation:slide-r linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .s[data-s=the-box]::after{animation:slide-l linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    .page .punch::before{animation:echo1 linear both;animation-timeline:view();animation-range:entry 30% cover 50%}
+    .page .punch mark::before{animation:echo2 linear both;animation-timeline:view();animation-range:entry 30% cover 50%}
+  }
+}
+@keyframes slide-l{from{transform:translateX(0)}to{transform:translateX(-14%)}}
+@keyframes slide-r{from{transform:translateX(-14%)}to{transform:translateX(0)}}
+@keyframes echo1{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes echo2{from{transform:translateY(200%);opacity:0}to{transform:none;opacity:1}}
+
+/* review fixes from the art director's alignment check, 2026-11-28 */
+
+/* 1. the closing band sits at the foot of the page and can never exit, so it slid only a third of its run:
+      run the slide while the band comes in, and it travels all of it by the last scroll */
+.s[data-s=the-box]::after{animation-range:cover 0% cover 28%}
+
+/* 2. THE CARDS. stood about 10px off the card stack at 1440: the ring render is wider than the screen to the left,
+      as the hero is, so the stack moves left, and the title drops into the render's empty lower right */
+@media (min-width:900px){
+  .s[data-s=the-cards]{overflow-x:clip}
+  .s[data-s=the-cards] figure[data-m=ring]{margin-left:calc(-1 * var(--pad) - 9vw)}
+  .s[data-s=the-cards] figure[data-m=ring] figcaption{padding-left:calc(var(--pad) + 9vw)}
+  .s[data-s=the-cards] h2{margin-top:clamp(190px,27vw,560px)}
+}
