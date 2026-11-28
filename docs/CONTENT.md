@@ -35,7 +35,7 @@ Anything not on this list fails the build, so content can't drift. The build rep
 | A paragraph | Body text | Short. Lines join with a space: no hard line breaks |
 | `==One line.==` alone in a paragraph | The punch line, large, in Maroon | **At most one per page.** Not allowed inside a sentence |
 | `- item` / `1. item` | Lists | One level, no nesting. `*` and `+` bullets fail. No "**Label:** text" bullets: they read like a chat answer |
-| A file list (below) | The index, or a row of cards | Inside `## Timeline`: a row of cards; anywhere else: the index table |
+| A file list (below) | The index, or a row of cards | Inside `## Timeline` or `## Generated`: a row of cards; anywhere else: the index table |
 | A table | A table in the index's look | Every row has the header's number of columns |
 | `![alt](photo.jpg)` alone on a line | A full-width photo with its line as caption | Alt text required, written as a caption |
 | `![alt](image.png)` alone on a line | An image with transparency, kept | Only for masters with transparency (section 4) |

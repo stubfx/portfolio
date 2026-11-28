@@ -135,6 +135,7 @@ figure video{display:block;width:100%;height:auto;background:none} /* no placeho
 .cards{list-style:none;margin:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
   padding:4px var(--bleed-r) 4px calc(var(--bleed-l) + var(--yr) + 1.5rem);scroll-padding-left:calc(var(--bleed-l) + var(--yr) + 1.5rem)}
 .cards::-webkit-scrollbar{display:none} /* swipe, trackpad, keyboard and the arrows scroll it; no bar shows */
+main > .row .cards{padding-left:var(--bleed-l);scroll-padding-left:var(--bleed-l)} /* a row outside the Timeline (Generated): no year column to clear */
 .card{flex:0 0 22rem;min-width:0;max-width:none;margin:0;scroll-snap-align:start;font-size:inherit;line-height:inherit}
 .card a{display:block;color:inherit;text-decoration:none}
 .cover{display:block;aspect-ratio:4/3;background:var(--line);overflow:hidden;margin-bottom:12px}
