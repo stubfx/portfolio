@@ -13,6 +13,11 @@ test('column styles belong to the index; a generic table reads as text', () => {
   assert.doesNotMatch(rule('.tbl:not(.index) th') + rule('.tbl td'), /--mk/);
 });
 
+test('a generic table keeps its header on a phone: its numbers mean nothing without it, and its width keeps a figure like 500,279 whole', () => {
+  assert.equal(rule('.tbl thead'), ''); // only the index hides its header on a phone: its columns explain themselves
+  assert.match(rule('.tbl.index thead'), /display:none/);
+});
+
 test('long words wrap instead of widening the page', () => {
   for (const sel of ['h1', 'h2', 'h3', 'p,li', 'blockquote']) assert.match(rules.find((r) => r.sel === sel)?.body ?? '', /overflow-wrap/, sel);
   assert.match(rule('.tbl td'), /overflow-wrap:anywhere/);

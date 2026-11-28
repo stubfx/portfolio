@@ -205,7 +205,7 @@ pre .m,pre .k{color:var(--grey)}
   :root{--hw:0px}
   .mk.hang{width:auto;margin-left:0;padding-right:.35em;font-size:calc(.12em + 9px)}
   .tbl > .mk.hang{display:none}
-  .tbl thead{display:none}
+  .tbl.index thead{display:none}
   .tbl.index tr{display:grid;grid-template-columns:3.4em 1fr auto;border-bottom:1px solid var(--line);padding:.7em 0}
   .tbl.index td{border:0;padding:0}
   .tbl.index td.c1{white-space:normal}
