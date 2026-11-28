@@ -59,6 +59,17 @@ Mods got me in. No joke.
 
 High school, side projects, pocket money. It compiled.
 
+## Generated
+
+Fully generated campaigns, for agencies of the future that never sleep. One line of brief from me; agents made the rest: the brand, the idea, the identity, the films and the page, all as code. Invented brands, no clients. Each one says what it took.
+
+- [2bis](work/2bis.md): The hour the clocks go back happens twice. A festival for the second one.
+- Say something: The launch of Tall Talk, an invented game your chat builds word by word.
+
+| Campaign | Brief to live | Agents' tokens |
+| --- | --- | --- |
+| [2bis](work/2bis.md) | {wall} | {tokens} |
+
 ## Now
 
 Deep in ComfyUI, building workflows that turn one direction into a thousand on-brand assets. Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture, in Accenture Song. [More in now.md](now.md)

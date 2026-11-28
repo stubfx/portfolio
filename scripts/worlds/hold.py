@@ -3,7 +3,7 @@
 Pages share content/media.json and content/index.md, so a page's commit must not list another page's media or link to a
 page that isn't in it, or that commit can't build on its own. `hold` writes both files without the held pages: their media
 entries (their folder, and the embed posters their Markdown points at, which sit beside the page in content/work/) and
-their homepage card turned back into a planned item. Stage and commit, then `restore` puts the full files back.
+their homepage card turned back into a planned item, and any table row linking to them dropped. Stage and commit, then `restore` puts the full files back.
 
 usage: python3 -I scripts/worlds/hold.py hold SLUG...   then: gitt add …; gitt commit …   then: python3 -I scripts/worlds/hold.py restore
 The originals wait in .git/hold/, which git never commits."""
@@ -32,6 +32,8 @@ if mode == 'hold':
     index = open(os.path.join(content, 'index.md')).read()
     for slug in slugs:  # "- [Title](work/slug.md): note" becomes "- Title: note", a planned card
         index = re.sub(rf'^- \[([^\]]+)\]\(work/{re.escape(slug)}\.md\):', r'- \1:', index, flags=re.M)
+        # a table row that links to it (the Generated section's production table) waits with it
+        index = re.sub(rf'^\|[^\n]*\]\(work/{re.escape(slug)}\.md\)[^\n]*\|\n', '', index, flags=re.M)
     open(os.path.join(content, 'index.md'), 'w').write(index)
     print('held:', ', '.join(slugs), f'({len(posters)} embed posters)')
 elif mode == 'restore':
