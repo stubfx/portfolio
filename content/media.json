@@ -6624,6 +6624,282 @@
       }
     ]
   },
+  "work/say-something/blink.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 12,
+    "audio": false,
+    "master": "75c66b549a47e0f774d4b43d33b3ffd30dbccd9ff869bee2271d5ca48ac68c20",
+    "posterAt": 0.1,
+    "variants": [
+      {
+        "file": "work/say-something/blink.av1.mp4",
+        "bytes": 326749,
+        "type": "video/mp4; codecs=\"av01.0.09M.08\""
+      },
+      {
+        "file": "work/say-something/blink.mp4",
+        "bytes": 681143,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/say-something/blink.jpg",
+        "bytes": 81276
+      },
+      "avif": {
+        "file": "work/say-something/blink.avif",
+        "bytes": 10821
+      }
+    }
+  },
+  "work/say-something/first-hi.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10,
+    "audio": false,
+    "master": "7f993904a4eec76e908ee6e9e32db91bffd90572eda0f612a267d5210a423307",
+    "posterAt": 6.6,
+    "variants": [
+      {
+        "file": "work/say-something/first-hi.av1.mp4",
+        "bytes": 483018,
+        "type": "video/mp4; codecs=\"av01.0.09M.08\""
+      },
+      {
+        "file": "work/say-something/first-hi.mp4",
+        "bytes": 520909,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/say-something/first-hi.jpg",
+        "bytes": 92082
+      },
+      "avif": {
+        "file": "work/say-something/first-hi.avif",
+        "bytes": 16367
+      }
+    }
+  },
+  "work/say-something/glossary.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1280,
+    "duration": 12,
+    "audio": false,
+    "master": "b5f3b929f2c3604643c0ddf5086c7bd56d0afc23c3a40ff261526d22ebe58170",
+    "posterAt": 1,
+    "variants": [
+      {
+        "file": "work/say-something/glossary.av1.mp4",
+        "bytes": 1574584,
+        "type": "video/mp4; codecs=\"av01.0.12M.08\""
+      },
+      {
+        "file": "work/say-something/glossary.mp4",
+        "bytes": 1579462,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/say-something/glossary.jpg",
+        "bytes": 203749
+      },
+      "avif": {
+        "file": "work/say-something/glossary.avif",
+        "bytes": 37884
+      }
+    }
+  },
+  "work/say-something/identity.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1500,
+    "master": "d98bbb83869dfe2d3054e127104f3cd05d4235f35343ac2827769046d02f61eb",
+    "variants": [
+      {
+        "file": "work/say-something/identity.800.avif",
+        "width": 800,
+        "bytes": 14926,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/identity.1600.avif",
+        "width": 1600,
+        "bytes": 27156,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/identity.2400.avif",
+        "width": 2400,
+        "bytes": 34480,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/identity.800.jpg",
+        "width": 800,
+        "bytes": 55729,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/say-something/identity.1600.jpg",
+        "width": 1600,
+        "bytes": 127976,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/say-something/identity.jpg",
+        "width": 2400,
+        "bytes": 213674,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/say-something/key-art.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1350,
+    "master": "8e2c319c656dbccfd384189d6375bca34831aa86f5e5ac4ce3cc1f12cbf4d197",
+    "variants": [
+      {
+        "file": "work/say-something/key-art.800.avif",
+        "width": 800,
+        "bytes": 18408,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/key-art.1600.avif",
+        "width": 1600,
+        "bytes": 36911,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/key-art.2400.avif",
+        "width": 2400,
+        "bytes": 52566,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/key-art.800.jpg",
+        "width": 800,
+        "bytes": 51696,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/say-something/key-art.1600.jpg",
+        "width": 1600,
+        "bytes": 132885,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/say-something/key-art.jpg",
+        "width": 2400,
+        "bytes": 226329,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/say-something/store.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1238,
+    "master": "bf7f5e4b0ba2de989f23bf9a9c71f436f162674da5caf0a045b79ea9a2c64390",
+    "variants": [
+      {
+        "file": "work/say-something/store.800.avif",
+        "width": 800,
+        "bytes": 30591,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/store.1200.avif",
+        "width": 1200,
+        "bytes": 54312,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/store.800.jpg",
+        "width": 800,
+        "bytes": 88832,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/say-something/store.jpg",
+        "width": 1200,
+        "bytes": 165953,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/say-something/tallest-talk.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1800,
+    "master": "a818ef49c90efff9c0100766c91f302a0bb53e6a797c54da796eba023b9aa950",
+    "variants": [
+      {
+        "file": "work/say-something/tallest-talk.800.avif",
+        "width": 800,
+        "bytes": 51144,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/tallest-talk.1200.avif",
+        "width": 1200,
+        "bytes": 79081,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/say-something/tallest-talk.800.jpg",
+        "width": 800,
+        "bytes": 143306,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/say-something/tallest-talk.jpg",
+        "width": 1200,
+        "bytes": 267159,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/say-something/trailer.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 62,
+    "audio": true,
+    "master": "554d7ee30a3f719e54fc2cd895052fa0232ddd94008b9724b267ac7c597c0b58",
+    "posterAt": 53.2,
+    "variants": [
+      {
+        "file": "work/say-something/trailer.av1.mp4",
+        "bytes": 10856273,
+        "type": "video/mp4; codecs=\"av01.0.09M.08\""
+      },
+      {
+        "file": "work/say-something/trailer.mp4",
+        "bytes": 12906505,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/say-something/trailer.jpg",
+        "bytes": 55591
+      },
+      "avif": {
+        "file": "work/say-something/trailer.avif",
+        "bytes": 8958
+      }
+    }
+  },
   "work/sguardi/cover.jpg": {
     "kind": "photo",
     "width": 2111,

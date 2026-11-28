@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tall Talk: The Tallest Talk</title>
+<script type="module">
+// The launch-day poster. 24 hours, 24 small streams, one tower: each stream climbs what its own chat builds and
+// hands the top to the next. The title uses the logo's grammar: TALLEST set tall, TALK set heavy. The tower is
+// 24 segments of chat, one per stream, each in its chat's two colours, with the hour beside it.
+import { stage } from './stage.js';
+import * as K from './kit.js';
+
+const W = 1200, H = 1800;
+const TOP = 600, BASE = H - 250;                            // the tower, between the title and the footer
+
+function draw(ctx) {
+  // the sky: night at the foot, morning at the top, in flat bands
+  const n = K.SKY.length, bh = H / n;
+  K.SKY.forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(0, H - (k + 1) * bh, W, bh + 1); });
+  K.sun(ctx, W / 2, TOP - 40, 150, 0.4);
+  for (let i = 0; i < 70; i++) {
+    const x = K.rnd(i, 1) * W, y = H * 0.55 + K.rnd(i, 2) * H * 0.42, r = 2 + K.rnd(i, 3) * 4;
+    ctx.fillStyle = '#ffffff'; ctx.globalAlpha = K.clamp((y - H * 0.5) / (H * 0.3)) * 0.8;
+    ctx.beginPath(); ctx.moveTo(x, y - r * 2); ctx.quadraticCurveTo(x, y, x + r * 2, y); ctx.quadraticCurveTo(x, y, x, y + r * 2); ctx.quadraticCurveTo(x, y, x - r * 2, y); ctx.quadraticCurveTo(x, y, x, y - r * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  const colorAt = (y) => K.SKY[K.clamp(Math.floor((H - y) / bh), 0, n - 1)];
+  K.farTowers(ctx, W, H, 0, 1, 1, { p: 0, base: -(H - BASE) + 40, zf: 1, n: 8, tall: 30, tint: 0.12, seed: 21, scale: 0.6, colorAt, clear: [W / 2, 260] });
+  // the tower: 24 streams, bottom to top
+  const segH = (BASE - TOP) / 24;
+  for (let s = 0; s < 24; s++) {
+    const y1 = BASE - s * segH, y0 = y1 - segH;
+    const half = K.lerp(220, 70, s / 23);
+    const pal = [K.CHAT[s % 7], K.CHAT[(s * 3 + 2) % 7]];
+    // one or two rows of chat, in this stream's colours
+    for (let row = 0; row < 2; row++) {
+      let x = W / 2 - half + 4 + (row % 2) * 10, i = 0;
+      const size = segH * 0.62;
+      const yb = y1 - row * segH * 0.5;
+      while (x < W / 2 + half - 10 && i < 12) {
+        const text = K.CHATTER[Math.floor(K.rnd(s, row * 20 + i, 9) * K.CHATTER.length)];
+        const m = K.measure(ctx, text, size * 0.62);
+        if (x + m.w > W / 2 + half) break;
+        K.word(ctx, text, x + m.w / 2, yb, { size: size * 0.62, color: pal[(i + row) % 2], shine: false });
+        x += m.w + 6; i++;
+      }
+    }
+    // the hour, and a tick
+    ctx.strokeStyle = s > 15 ? K.INK : '#ffffff'; ctx.globalAlpha = 0.7; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - half - 40, y1); ctx.lineTo(W / 2 - half - 16, y1); ctx.stroke();
+    K.setFont(ctx, 17, 'mono'); ctx.fillStyle = s > 15 ? K.INK : '#ffffff'; ctx.textAlign = 'right';
+    ctx.fillText(String(s + 1).padStart(2, '0'), W / 2 - half - 48, y1 - segH * 0.25);
+    ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  }
+  // the caret at the top, on the last word of the day
+  K.word(ctx, 'gg', W / 2, TOP, { size: 64, color: '#ffffff' });
+  K.caret(ctx, W / 2 - 6, TOP - K.wordHeight(ctx, 'gg', 64) - 2, { h: 70 });
+  // the night at the foot
+  K.tide(ctx, W, H, BASE + 34, 0.7);
+  // the title: THE, TALLEST set tall, TALK set heavy
+  const sW = 150, mW = K.measure(ctx, 'TALK', sW, 'wide');
+  const sT = 100 * mW.w / K.measure(ctx, 'TALLEST', 100, 'tall').w;
+  const hT = K.wordHeight(ctx, 'TALLEST', sT, 'tall'), hW = K.wordHeight(ctx, 'TALK', sW, 'wide');
+  const tb = 60 + 44 + hT + hW;
+  K.setFont(ctx, 40, 'stone'); ctx.fillStyle = K.INK; ctx.textAlign = 'center'; ctx.fillText('THE', W / 2, 92); ctx.textAlign = 'left';
+  K.word(ctx, 'TALK', W / 2, tb, { size: sW, style: 'wide', color: '#ff4d6d', outline: sW * 0.09 });
+  K.word(ctx, 'TALLEST', W / 2, tb - hW + 4, { size: sT, style: 'tall', color: '#ffffff', shade: '#b4abff', outline: sT * 0.05 });
+  // the lines, and the footer
+  K.setFont(ctx, 36, 'textBold'); ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+  ctx.fillText('24 hours. 24 small streams. One tower.', W / 2, H - 150);
+  K.setFont(ctx, 28, 'text'); ctx.globalAlpha = 0.85; ctx.textAlign = 'center';
+  ctx.fillText('Launch day. Then the tower ships in the game, every word in it.', W / 2, H - 104);
+  ctx.globalAlpha = 1; ctx.textAlign = 'left';
+  K.snail(ctx, W / 2 - 128, H - 22, 0.32, 0.3);
+  K.setFont(ctx, 26, 'textBold'); ctx.fillStyle = '#ffffff'; ctx.fillText('slow mode · tall talk', W / 2 - 90, H - 34);
+}
+
+stage({ W, H, ratio: 1, draw });
+</script>

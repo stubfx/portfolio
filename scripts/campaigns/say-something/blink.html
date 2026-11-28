@@ -1,0 +1,104 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tall Talk: the blink</title>
+<script type="module">
+// The teaser, 12 s at 60 fps, seamless. A flat city at night. On one billboard, an empty chat box and a caret.
+// The caret isn't blinking like a cursor: it's Morse, SAY HI, one unit 0.2 s (2.5 flashes a second at most).
+// Nothing else is written anywhere. drawFrame(t) is a pure function of t.
+import { stage } from './stage.js';
+import * as K from './kit.js';
+
+const W = 1920, H = 1080, FPS = 60, DURATION = 12, UNIT = 0.2;
+// SAY HI in Morse: 1 = on for a unit, 0 = off. Dot 1, dash 111, gaps 0 / 000 / 0000000. 60 units = 12 s.
+const MORSE = { S: '...', A: '.-', Y: '-.--', H: '....', I: '..' };
+const word = (w) => [...w].map((ch) => MORSE[ch].split('').map((s) => (s === '.' ? '1' : '111')).join('0')).join('000');
+const SIGNAL = (word('SAY') + '0000000' + word('HI')).padEnd(60, '0');
+const on = (t) => SIGNAL[Math.floor((((t % DURATION) + DURATION) % DURATION) / UNIT)] === '1';
+
+const HZN = 760;                                           // the street
+const BB = { x: 900, y: 170, w: 920, h: 400 };            // the billboard's face
+
+function building(ctx, x, y, w, h, color, lit, seed, t) {
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.roundRect(x, y, w, h + 400, [10, 10, 0, 0]); ctx.fill();
+  if (!lit) return;
+  const cols = Math.max(1, Math.floor((w - 20) / 34)), rows = Math.floor((h - 30) / 46);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const n = K.rnd(seed, r * 31 + c, 1);
+    if (n > 0.32) continue;
+    // a few windows change over the loop, on whole periods, so it stays seamless
+    const flick = K.rnd(seed, r * 31 + c, 2) < 0.15 ? Math.sin(t * K.TAU / DURATION * (1 + Math.floor(n * 6)) + c) > 0 : true;
+    if (!flick) continue;
+    ctx.fillStyle = n < 0.05 ? K.CHAT[(r + c) % 7] : '#ffd979';
+    ctx.globalAlpha = n < 0.05 ? 0.9 : 0.55;
+    ctx.fillRect(x + 14 + c * 34, y + 22 + r * 46, 18, 24);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function draw(ctx, t) {
+  t = ((t % DURATION) + DURATION) % DURATION;
+  // sky: flat night bands, darkest at the top
+  const bands = [K.SKY[0], K.SKY[0], K.SKY[1], K.SKY[2], K.SKY[3]];
+  bands.forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(0, k * HZN / bands.length, W, HZN / bands.length + 1); });
+  K.stars(ctx, W, H * 0.62, 400, t * (K.TAU / DURATION) * 2, 1, 0.22, 70);
+  // far skyline: other people's towers of words, blank, in the haze
+  K.farTowers(ctx, W, H, 0, t, 1, { p: 0, base: -260, zf: 1, n: 12, tall: 12, tint: 0.08, seed: 12, scale: 0.7, lit: true, litAlpha: 0.35, colorAt: () => K.SKY[2] });
+  // the city: three layers
+  for (let i = 0; i < 14; i++) building(ctx, -60 + i * 150 + K.rnd(i, 1) * 40, 430 + K.rnd(i, 2) * 140, 120 + K.rnd(i, 3) * 60, HZN - 430, K.mix(K.SKY[2], K.INK, 0.35), true, i + 20, t);
+  for (let i = 0; i < 9; i++) {
+    const x = -80 + i * 240 + K.rnd(i, 4) * 60;
+    if (x > 800 && x < 1800) continue;                     // the billboard's building stands here
+    building(ctx, x, 360 + K.rnd(i, 5) * 160, 170 + K.rnd(i, 6) * 70, HZN - 360, K.mix(K.SKY[1], K.INK, 0.45), true, i + 40, t);
+  }
+  // the billboard's building and its frame
+  building(ctx, 840, 640, 1040, 200, K.mix(K.SKY[1], K.INK, 0.55), true, 77, t);
+  ctx.fillStyle = K.mix(K.SKY[1], K.INK, 0.65);
+  for (const lx of [BB.x + 160, BB.x + BB.w - 180]) ctx.fillRect(lx, BB.y + BB.h, 30, 640 - BB.y - BB.h);
+  ctx.fillRect(BB.x - 30, BB.y + BB.h + 36, BB.w + 60, 14);                          // the catwalk
+  for (let k = 0; k < 22; k++) ctx.fillRect(BB.x - 30 + k * ((BB.w + 60) / 21), BB.y + BB.h + 6, 4, 32);
+  // its lamps and their light, flat
+  for (let k = 0; k < 3; k++) {
+    const lx = BB.x + 160 + k * 300;
+    ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.07;
+    ctx.beginPath(); ctx.moveTo(lx - 10, BB.y - 30); ctx.lineTo(lx - 150, BB.y + BB.h * 0.9); ctx.lineTo(lx + 150, BB.y + BB.h * 0.9); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = K.mix(K.SKY[1], K.INK, 0.65); ctx.fillRect(lx - 3, BB.y - 44, 6, 30);
+    ctx.fillStyle = '#ffd979'; ctx.beginPath(); ctx.roundRect(lx - 22, BB.y - 40, 44, 14, 7); ctx.fill();
+  }
+  // the face: one empty chat box, and the caret
+  ctx.fillStyle = '#0d0b24'; ctx.strokeStyle = K.mix(K.SKY[1], K.INK, 0.7); ctx.lineWidth = 16;
+  ctx.beginPath(); ctx.roundRect(BB.x, BB.y, BB.w, BB.h, 10); ctx.fill(); ctx.stroke();
+  const bx = BB.x + BB.w / 2, by = BB.y + BB.h / 2 + 6;
+  K.inputBox(ctx, bx, by, BB.w - 130, 136, { placeholder: 'say something…', fontSize: 54, phOffset: 66, phColor: '#a7a1e0', line: 6 });
+  K.caret(ctx, BB.x + 65 + 78, by + 35, { h: 70, on: on(t) });
+  // glow on the frame when the caret is on: barely, so the flash stays small
+  if (on(t)) { ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.05; ctx.beginPath(); ctx.roundRect(BB.x, BB.y, BB.w, BB.h, 10); ctx.fill(); ctx.globalAlpha = 1; }
+  // the street: a kerb, lamps, cars going both ways on whole loops
+  ctx.fillStyle = K.mix(K.SKY[0], K.INK, 0.3); ctx.fillRect(0, HZN, W, H - HZN);
+  ctx.fillStyle = K.mix(K.SKY[2], K.INK, 0.4); ctx.fillRect(0, HZN, W, 12);
+  ctx.fillStyle = K.SKY[2];
+  for (let k = 0; k < 16; k++) { const dx = ((k * 140 - t * 60) % (W + 140) + W + 140) % (W + 140) - 70; ctx.fillRect(dx, HZN + 150, 70, 8); }
+  for (let k = 0; k < 6; k++) {
+    const lx = 120 + k * 340;
+    ctx.fillStyle = K.mix(K.SKY[2], K.INK, 0.3); ctx.fillRect(lx, HZN - 120, 8, 132);
+    ctx.fillStyle = '#ffd979'; ctx.beginPath(); ctx.arc(lx + 4, HZN - 124, 10, 0, K.TAU); ctx.fill();
+    ctx.globalAlpha = 0.06; ctx.beginPath(); ctx.moveTo(lx + 4, HZN - 124); ctx.lineTo(lx - 90, HZN + 12); ctx.lineTo(lx + 98, HZN + 12); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  const cars = [[0, 1, K.CHAT[0], 82], [0.35, 1, K.CHAT[4], 82], [0.7, 1, K.CHAT[2], 82], [0.15, -1, K.CHAT[6], 210], [0.6, -1, K.CHAT[3], 210]];
+  for (const [ph, dir, col, lane] of cars) {
+    const u = ((t / DURATION * (dir > 0 ? 2 : 1) + ph) % 1);
+    const x = dir > 0 ? -260 + u * (W + 520) : W + 260 - u * (W + 520), y = HZN + lane;
+    ctx.fillStyle = col; ctx.strokeStyle = K.INK; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.roundRect(x - 90, y - 46, 180, 46, 16); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(x - 50, y - 78, 100, 38, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = K.INK; for (const wx of [-52, 52]) { ctx.beginPath(); ctx.arc(x + wx, y + 2, 17, 0, K.TAU); ctx.fill(); }
+    ctx.fillStyle = '#fff6d8'; ctx.globalAlpha = 0.18;
+    ctx.beginPath(); ctx.moveTo(x + dir * 90, y - 30); ctx.lineTo(x + dir * 330, y - 70); ctx.lineTo(x + dir * 330, y + 10); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#fff6d8'; ctx.beginPath(); ctx.arc(x + dir * 84, y - 28, 7, 0, K.TAU); ctx.fill();
+  }
+}
+
+stage({ W, H, ratio: 1, fps: FPS, duration: DURATION, draw });
+window.signal = SIGNAL;
+</script>
