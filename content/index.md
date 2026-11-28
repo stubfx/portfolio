@@ -10,7 +10,7 @@ Before AI, a person who covered both the art and the engineering of a project wa
 
 ## Work
 
-[All projects](projects.md), with a tag for each kind of work.
+[My work](projects.md): every project in one place, filtered by kind of work.
 
 ## Timeline
 
@@ -52,6 +52,6 @@ AI is a tool, not a goal. It makes me faster. It doesn't decide what's good. [Mo
 
 ---
 
-<!-- The work above is my pick; every project, tagged, is in projects.md. The academy pages are real: fifteen projects, each its own world. -->
+<!-- Every project, tagged, is in projects.md. The academy pages are real: fifteen projects, each its own world. -->
 
 <!-- This page is a markdown file. People read it here. Agents read the same words at /index.md and /llms.txt. -->

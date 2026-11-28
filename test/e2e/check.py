@@ -22,8 +22,8 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   header    the file bar is the same on a world page (a hostile one in the fixture) as on the homepage: type, size, layout, on top
   words     no word splits across two lines (Luca: "alexand - er") in any heading, punch line, quote or text, at 360 to 1920 px;
             breaking at a hyphen, dash or slash is fine
-  gallery   /projects/: 3, 2, 1 columns; a tag shows only its cards, #all restores; picks first, and the homepage shows
-            exactly the picks; without JavaScript no bar and every card
+  gallery   /projects/: 3, 2, 1 columns; a tag shows only its cards, #all restores; the homepage links to it; without
+            JavaScript no bar and every card
   punch     the frame look's punch line breaks between its sentences and leaves no word alone (Luca: "not break the phrase
             in a weird way"), at 360 to 2560 px
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
@@ -424,10 +424,9 @@ def gallery(r):
     ctx, pg = r.page(1440, 900)
     pg.goto(url, wait_until='networkidle')
     total = pg.evaluate("document.querySelectorAll('.gallery .card').length")
-    order = pg.evaluate("[...document.querySelectorAll('.gallery .card')].map((c) => c.dataset.tags.split(' ').includes('pick'))")
-    if not total or order != sorted(order, reverse=True):
-        r.fail('gallery', f'the picks should come first: {order}')
-    tag = pg.evaluate("[...document.querySelectorAll('.tags button')].map((b) => b.dataset.tag).find((t) => t && t !== 'pick')")
+    if not total:
+        r.fail('gallery', 'no cards on /projects/')
+    tag = pg.evaluate("[...document.querySelectorAll('.tags button')].map((b) => b.dataset.tag).find((t) => t)")
     pg.click(f'.tags button[data-tag="{tag}"]')
     shown = pg.evaluate(SHOWN + ".map((c) => c.dataset.tags)")
     if not shown or len(shown) == total or any(tag not in t.split() for t in shown):
@@ -437,14 +436,13 @@ def gallery(r):
     pg.click('.tags button[data-tag=""]')
     if pg.evaluate(SHOWN + ".length") != total:
         r.fail('gallery', '#all should show every card again')
-    picks = pg.evaluate("[...document.querySelectorAll('.gallery .card')].filter((c) => c.dataset.tags.split(' ').includes('pick')).map((c) => c.querySelector('.title').textContent)")
     ctx.close()
     ctx, pg = r.page(1440, 900)
     pg.goto(r.dist + '/', wait_until='networkidle')
-    home = pg.evaluate("[...document.querySelectorAll('.gallery.picks .card .title')].map((t) => t.textContent)")
+    link = pg.evaluate("!!document.querySelector('main a[href=\"/projects/\"]') && !document.querySelector('main .gallery')")
     ctx.close()
-    if not home or home != picks:
-        r.fail('gallery', f'the homepage should show the picks, in order: {home}, not {picks}')
+    if not link:
+        r.fail('gallery', 'the homepage should link to /projects/, and hold no gallery of its own')
     ctx, pg = r.page(1440, 900, java_script_enabled=False)
     pg.goto(url, wait_until='networkidle')
     st = pg.evaluate("[getComputedStyle(document.querySelector('.tags')).display, " + SHOWN + ".length]")

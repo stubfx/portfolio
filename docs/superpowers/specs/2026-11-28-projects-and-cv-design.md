@@ -2,6 +2,8 @@
 
 Approved by Luca on 2026-11-28 ("yes go ahead, build it"), after: "would you actually make a "projects" page so i can fuse them all and hand pick the best ones? maybe with just a tag? [...] like a gallery grid?" and "the more we work on it, the more it [the timeline] should just be like a digital cv? your pick sounds good."
 
+**Revised 2026-11-29:** the picks were removed (Luca: "we can remove the picks, and just leave the project page with the filters. maybe a link to "my work" in the homepage"). The homepage's `## Work` is a link to /projects/; `#pick` is no longer special.
+
 ## Intent
 
 One place holds every project, with tags; Luca hand-picks the best with a tag, and only those show on the homepage. The homepage timeline stops being a wall of cards and reads as a CV.

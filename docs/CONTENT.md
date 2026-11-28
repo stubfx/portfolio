@@ -8,7 +8,7 @@ How to write the site. Everything visible on the site is written here, in Markdo
 | --- | --- | --- |
 | `content/index.md` | `/` | Also served as `/index.md` and `/llms.txt` |
 | `content/now.md` | `/now/` | What I'm doing this month |
-| `content/projects.md` | `/projects/` | Every project, tagged, as a gallery; its `#pick` items open the homepage's `## Work` |
+| `content/projects.md` | `/projects/` | Every project, tagged, as a gallery with a tag filter; the homepage links to it |
 | `content/about.md` | `/about/` | About me, in the homepage's look: the order of the old Readymag About page (bio, tools, languages, work, contact). No portrait for now (Luca, 2026-11-28); the terminal-style closing line and Suzanne were for Readymag only |
 | `content/cv.md` | `/cv/` | The master CV from the profile doc |
 | `content/404.md` | `/404.html` | The not-found page |
@@ -87,12 +87,12 @@ It renders as the index: the row number comes from the position, then the title,
 An item may end with tags, after its note and its year: `#` and lowercase letters, digits and dashes, with at least one letter (`#3d` is a tag; a `#` inside the note, or a bare `#1`, stays text):
 
 ```markdown
-- [Frammenti](work/frammenti.md): Alexander the Great's face, anchored in marble. #3d #ai #pick
+- [Frammenti](work/frammenti.md): Alexander the Great's face, anchored in marble. #3d #ai
 ```
 
-**A file list with tags is a gallery** (outside the Timeline): a grid of the same cards, each with its tags in small mono under the note, and above it a bar of tag buttons (`#all`, `#pick`, then the others in order of first appearance) that shows only the cards with one tag. Items tagged **`#pick`** come first, each group in file order; planned items are dashed cards. Without JavaScript every card shows and the bar is hidden.
+**A file list with tags is a gallery** (outside the Timeline): a grid of the same cards, each with its tags in small mono under the note, and above it a bar of tag buttons (`#all`, then each tag in order of first appearance) that shows only the cards with one tag. Cards keep the file's order; planned items are dashed cards. Without JavaScript every card shows and the bar is hidden.
 
-**`content/projects.md` holds every project** (Luca, 2026-11-28: "fuse them all and hand pick the best ones"). Moving `#pick` is how a project goes on or off the homepage: **the homepage's `## Work` opens with the `#pick` items of projects.md**, as the same grid without chips or bar, followed by whatever the section says (a link to all projects). No projects.md, no picks.
+**`content/projects.md` holds every project** (Luca, 2026-11-28: "fuse them all"), and the homepage's `## Work` only links to it ("My work"). A homepage grid of hand-picked projects (`#pick`) was built and dropped the next day (Luca: "we can remove the picks, and just leave the project page with the filters").
 
 ## 3. Honest by construction: planned and sample
 
@@ -147,7 +147,7 @@ I work in the middle: between the **idea** and the machines that make it real. â
 
 ## Work
 
-[All projects](projects.md), with a tag for each kind of work.
+[My work](projects.md): every project in one place, filtered by kind of work.
 
 ## Timeline
 
@@ -178,7 +178,7 @@ Short bio. AI is a tool, not a goal. It makes me faster. It doesn't decide what'
 
 **`now.md`:** H1 "Now", a blockquote with the updated date, three to five list items, a link back to the index. Update it monthly; git shows when.
 
-**The timeline is the CV** (Luca, 2026-11-28: "it should just be like a digital cv"): each entry is the role and the place in its heading and one paragraph of substance; no card rows (the work is in `## Work` and projects.md). About points to it rather than keeping a second one.
+**The timeline is the CV** (Luca, 2026-11-28: "it should just be like a digital cv"): each entry is the role and the place in its heading and one paragraph of substance; no card rows (the work is on projects.md, linked from `## Work`). About points to it rather than keeping a second one.
 
 **`projects.md`:** H1, the blockquote, one tagged file list (the gallery), planned case slots at the end.
 

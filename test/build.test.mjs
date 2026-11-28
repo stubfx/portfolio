@@ -248,21 +248,18 @@ test('the margin label: on frame pages, never on a world', async () => {
   assert.doesNotMatch(read(w, 'work/a/index.html'), /here\.js/);
 });
 
-test('projects.md: a tagged gallery at /projects/, and its #pick items open the homepage ## Work; without it, the homepage is as before', async () => {
-  const p = fixture({ 'projects.md': PAGE('Projects', '- [A](work/a.md): Idea. #3d #pick\n- C: Soon. #soon') });
+test('projects.md: a tagged gallery at /projects/; the homepage only links to it', async () => {
+  const p = fixture({ 'projects.md': PAGE('Projects', '- [A](work/a.md): Idea. #3d\n- C: Soon. #soon'), 'index.md': INDEX.replace('## Work\n\n', '## Work\n\n[My work](projects.md): every project.\n\n') });
   const res = await run(p);
   assert.equal(res.ok, true, JSON.stringify(res.problems));
-  assert.match(read(p, 'index.html'), /<h2 id="work">.*?<\/h2><div class="gallery picks"><ul class="grid"><li class="card" data-tags="3d pick"><a href="\/work\/a\/">/);
-  assert.doesNotMatch(read(p, 'index.html'), /Soon\./);
   assert.match(read(p, 'projects/index.html'), /<div class="gallery"><div class="tags" role="group" aria-label="Filter by tag">/);
   assert.match(read(p, 'projects/index.html'), /<li class="card planned" data-tags="soon">/);
-  const plain = fixture();
-  assert.equal((await run(plain)).ok, true);
-  assert.doesNotMatch(read(plain, 'index.html'), /gallery/);
+  assert.match(read(p, 'index.html'), /<a href="\/projects\/">My work<\/a>/);
+  assert.doesNotMatch(read(p, 'index.html'), /gallery/);
 });
 
-test('the tag filter script: on a page whose gallery has a tag bar, not on the homepage picks', async () => {
-  const p = fixture({ 'projects.md': PAGE('Projects', '- [A](work/a.md): Idea. #3d #pick') });
+test('the tag filter script: on a page whose gallery has a tag bar, nowhere else', async () => {
+  const p = fixture({ 'projects.md': PAGE('Projects', '- [A](work/a.md): Idea. #3d') });
   assert.equal((await run(p)).ok, true);
   assert.match(read(p, 'projects/index.html'), /<script type="module" src="\/assets\/tags\.js"><\/script>/);
   assert.doesNotMatch(read(p, 'index.html'), /tags\.js/);
