@@ -1,11 +1,11 @@
 # Now
 
-> What I'm doing this month. Updated Nov 27, 2026.
+> What I'm doing this month. Updated Nov 28, 2026.
 
 - Teaching GenAI to classes of about 50 graduates, for Palestre Digitali.
 - Running "AI Way of Work" sessions at Accenture Song.
 - Building this site, one markdown file at a time.
-- Next: my first ComfyUI custom nodes, in Python.
+- Deep in ComfyUI: advanced workflows and my own nodes, built to turn one direction into a thousand on-brand assets. If your team makes variants by the hundred, this is for you.
 
 ---
 

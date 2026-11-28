@@ -50,7 +50,8 @@ Other accessibility rules: one H1 per page; real headings, lists, tables and fig
 
 | Role | Family | Notes |
 | --- | --- | --- |
-| Display (H1, H2, punch line) | Archivo Black (OFL) | Weight 400, tracking about -0.045em |
+| Display (H1, H2) | Archivo Black (OFL) | Weight 400, tracking about -0.045em |
+| Punch line | DM Sans (OFL) at 600 | The text face, large and red: lighter than the display face (Luca: "that font looks a bit too heavy on my eyes"). Tracking -0.035em |
 | Text (body, lists, blockquote, table) | DM Sans (OFL), variable | Optical sizing on; bold 700 for `**strong**` |
 | Mono (syntax markers, captions, code, file bar, status line) | JetBrains Mono (OFL), weight 400 | Self-hosted. Covers the box-drawing lines and the `▲ ▶ ▼ ◀` triangles of the logic diagrams; IBM Plex Mono lacks the triangles |
 
@@ -93,7 +94,7 @@ The page shows its own Markdown, quietly.
 
 **Status line** (bottom, mono 12 px, `--mk`): file name in `--ink`, edit count, last edit date, a `history` link in `--ink`.
 
-**Punch line:** a paragraph that is only `==text==`. Display face, Maroon, grey `==` on both sides.
+**Punch line:** a paragraph that is only `==text==`. DM Sans 600, Maroon, grey `==` on both sides.
 
 **Index** (the Work file list, rendered as a table): column labels `# · case · idea · year` in 11 px mono caps `--mk` over a 1 px `--ink` rule; rows separated by `--line` hairlines; a hanging `-` in `--mk` on each row. Columns: number from the row's position (mono, `--mk`), case title (link, large body size), idea (`--grey`, smaller), year (mono, `--mk`, right-aligned). **Planned** rows (no link yet): title in `--grey`, no underline, not a link. Below 720 px: no header; each row stacks as number, title and year on one line, the idea below.
 

@@ -103,3 +103,8 @@ test('the pencil has its switch, bottom right, in the header buttons\' layer so 
   assert.match(frame, /\.btn\.pencil-switch\{position:fixed;right:16px;bottom:16px/);
   assert.match(src, /@media print\{[^}]*\.pencil-switch/);
 });
+
+test('the punch line: red, large, in the text face at 600, not the heavy display face (Luca: "that font looks a bit too heavy")', () => {
+  assert.match(rule('p.punch'), /font-family:var\(--sans\)/);
+  assert.match(rule('p.punch'), /font-weight:600/);
+});

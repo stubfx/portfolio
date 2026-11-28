@@ -128,7 +128,7 @@ A master that hasn't changed is skipped (same file, same `--poster` time, same `
 
 I work in the middle: between the **idea** and the machines that make it real. …
 
-==The outcome is cheap now. The idea isn't.==
+==Anything can be made now. The why is where change begins.==
 
 ![The machine makes outcomes on a beat. I keep one, and it becomes the idea.](outcomes.mp4)
 

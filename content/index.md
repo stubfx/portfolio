@@ -4,7 +4,7 @@
 
 I work in the middle: between the **idea** and the machines that make it real. I design the logic. Agents, tools and people run it. I hold the direction from the first line to the last frame.
 
-==The outcome is cheap now. The idea isn't.==
+==Anything can be made now. The why is where change begins.==
 
 ![The machine makes outcomes on a beat. I keep one, and it becomes the idea. Sample animation, written as code.](outcomes.mp4)
 
@@ -61,7 +61,7 @@ High school, side projects, pocket money. It compiled.
 
 ## Now
 
-Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture Song. Building this site. [More in now.md](now.md)
+Deep in ComfyUI, building workflows that turn one direction into a thousand on-brand assets. Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture Song. [More in now.md](now.md)
 
 ## About
 
