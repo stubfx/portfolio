@@ -31,6 +31,372 @@
     },
     "sample": true
   },
+  "work/bilbo/clouds.png": {
+    "kind": "photo",
+    "width": 800,
+    "height": 448,
+    "master": "9423c8b29549c953e5d1fa9d2b164b155c225d2d698e22ea8da98a1d54d1ea21",
+    "variants": [
+      {
+        "file": "work/bilbo/clouds.800.webp",
+        "width": 800,
+        "bytes": 42328,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/clouds.1600.webp",
+        "width": 1600,
+        "bytes": 171534,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/clouds.2400.webp",
+        "width": 2400,
+        "bytes": 300962,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/clouds.png",
+        "width": 800,
+        "bytes": 479076,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/bilbo/concept.png": {
+    "kind": "photo",
+    "width": 480,
+    "height": 480,
+    "master": "794feb35d8d5f20106665d830940f66ef9afbda58f03aa191381adc307b9efda",
+    "variants": [
+      {
+        "file": "work/bilbo/concept.480.webp",
+        "width": 480,
+        "bytes": 31536,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/concept.png",
+        "width": 480,
+        "bytes": 89702,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/bilbo/idea.png": {
+    "kind": "photo",
+    "width": 428,
+    "height": 428,
+    "master": "5e5a35365396d6c28e7854eba0e675f1f98676ed507855353ec406d5ba42bf91",
+    "variants": [
+      {
+        "file": "work/bilbo/idea.428.webp",
+        "width": 428,
+        "bytes": 19450,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/idea.png",
+        "width": 428,
+        "bytes": 52503,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/bilbo/isometric.jpg": {
+    "kind": "photo",
+    "width": 1896,
+    "height": 926,
+    "master": "ebf920d9e8a2830f945649bae74aaa6a366d58077bbe2ae80d8a97cdb4a5f64d",
+    "variants": [
+      {
+        "file": "work/bilbo/isometric.800.avif",
+        "width": 800,
+        "bytes": 15884,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/bilbo/isometric.1600.avif",
+        "width": 1600,
+        "bytes": 32777,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/bilbo/isometric.1896.avif",
+        "width": 1896,
+        "bytes": 37799,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/bilbo/isometric.800.jpg",
+        "width": 800,
+        "bytes": 49502,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/bilbo/isometric.1600.jpg",
+        "width": 1600,
+        "bytes": 118768,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/bilbo/isometric.jpg",
+        "width": 1896,
+        "bytes": 145409,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/bilbo/key-visual.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1450,
+    "master": "729f44fd66527da09079fc712a7cc88a95906e122303f72e3698ab243991c06e",
+    "variants": [
+      {
+        "file": "work/bilbo/key-visual.800.avif",
+        "width": 800,
+        "bytes": 12470,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/bilbo/key-visual.1600.avif",
+        "width": 1600,
+        "bytes": 37524,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/bilbo/key-visual.2400.avif",
+        "width": 2400,
+        "bytes": 64719,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/bilbo/key-visual.800.jpg",
+        "width": 800,
+        "bytes": 36686,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/bilbo/key-visual.1600.jpg",
+        "width": 1600,
+        "bytes": 111993,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/bilbo/key-visual.jpg",
+        "width": 2400,
+        "bytes": 204456,
+        "type": "image/jpeg"
+      }
+    ],
+    "bg": "#0c0719"
+  },
+  "work/bilbo/market.png": {
+    "kind": "photo",
+    "width": 2000,
+    "height": 866,
+    "master": "b528257a387d057d45a835ac6527aa2b3be8bb720f949a804b04aa25c104db57",
+    "variants": [
+      {
+        "file": "work/bilbo/market.800.webp",
+        "width": 800,
+        "bytes": 83070,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/market.1600.webp",
+        "width": 1600,
+        "bytes": 240488,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/market.2000.webp",
+        "width": 2000,
+        "bytes": 129870,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/market.png",
+        "width": 2000,
+        "bytes": 293260,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/bilbo/need.png": {
+    "kind": "photo",
+    "width": 494,
+    "height": 494,
+    "master": "8fb7c1f6eb2be7954e30da3de787840a0f8c8be2d82fc26d3a571693a7db32a6",
+    "variants": [
+      {
+        "file": "work/bilbo/need.494.webp",
+        "width": 494,
+        "bytes": 31422,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/need.png",
+        "width": 494,
+        "bytes": 75285,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/bilbo/prototype.mp4": {
+    "kind": "video",
+    "width": 756,
+    "height": 1544,
+    "duration": 19.3,
+    "audio": false,
+    "master": "2a9b0ee3ab70c8078bc319cdfb285386e9a62fb301557a238ca42d86dda33561",
+    "posterAt": 0.5,
+    "variants": [
+      {
+        "file": "work/bilbo/prototype.av1.mp4",
+        "bytes": 693971,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/bilbo/prototype.mp4",
+        "bytes": 1603523,
+        "type": "video/mp4; codecs=\"avc1.640028\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/bilbo/prototype.jpg",
+        "bytes": 52563
+      },
+      "avif": {
+        "file": "work/bilbo/prototype.avif",
+        "bytes": 11673
+      }
+    }
+  },
+  "work/bilbo/screens-1.png": {
+    "kind": "photo",
+    "width": 1600,
+    "height": 368,
+    "master": "5b9fd76b65b4938b18ae61e4f2168228bbeef99726f38b20c770ae4fb0f8e57f",
+    "variants": [
+      {
+        "file": "work/bilbo/screens-1.800.webp",
+        "width": 800,
+        "bytes": 14768,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-1.1600.webp",
+        "width": 1600,
+        "bytes": 36398,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-1.2400.webp",
+        "width": 2400,
+        "bytes": 63950,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-1.png",
+        "width": 1600,
+        "bytes": 493355,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/bilbo/screens-2.png": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 276,
+    "master": "77bebbcaae08e1231f7d707b842ee7f512a079686ec22d708d32e3adb7c50ce7",
+    "variants": [
+      {
+        "file": "work/bilbo/screens-2.800.webp",
+        "width": 800,
+        "bytes": 25822,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-2.1600.webp",
+        "width": 1600,
+        "bytes": 68888,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-2.2400.webp",
+        "width": 2400,
+        "bytes": 113574,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-2.png",
+        "width": 1200,
+        "bytes": 374078,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/bilbo/screens-3.png": {
+    "kind": "photo",
+    "width": 1600,
+    "height": 368,
+    "master": "619bfda38528036b9aadf61ad3233df44bf44bbf40732443d8a4cdeed1ef953a",
+    "variants": [
+      {
+        "file": "work/bilbo/screens-3.800.webp",
+        "width": 800,
+        "bytes": 28024,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-3.1600.webp",
+        "width": 1600,
+        "bytes": 71322,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-3.2400.webp",
+        "width": 2400,
+        "bytes": 119684,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/screens-3.png",
+        "width": 1600,
+        "bytes": 598669,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/bilbo/wireframes.png": {
+    "kind": "photo",
+    "width": 800,
+    "height": 1176,
+    "master": "5ef2ea44373b64cec358617227a848b4480b8ee8a8ffbbbd30cd68e678c9e7d8",
+    "variants": [
+      {
+        "file": "work/bilbo/wireframes.800.webp",
+        "width": 800,
+        "bytes": 232724,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/wireframes.1200.webp",
+        "width": 1200,
+        "bytes": 401670,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/bilbo/wireframes.png",
+        "width": 800,
+        "bytes": 521751,
+        "type": "image/png"
+      }
+    ]
+  },
   "work/bricks-of-the-future/banner.jpg": {
     "kind": "photo",
     "width": 1443,

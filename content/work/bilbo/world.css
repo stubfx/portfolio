@@ -1,0 +1,234 @@
+/* Bilbo: an audiobook app for a break from reality. The page is a night.
+   It opens in the dark with the title, the dream rises under it, then the page sinks through the clouds
+   into violet and darkens chapter by chapter, until the phone glows in the dark.
+   Lato throughout, the app's own type: Light Italic for what the story says aloud, Regular for what it explains.
+   One magenta, the app's "continue" button, used once. Spec: world.md. */
+
+@font-face{font-family:"Lato";src:url(fonts/lato-300-italic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Lato";src:url(fonts/lato-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Lato";src:url(fonts/lato-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url(fonts/lato-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+
+:root{
+  --paper:#0c0719;--ink:#f3ecfb;--mk:#9d8bb8;--line:#2b1d40;--bar:rgba(12,7,25,.82);
+  --night:#0c0719;   /* the sky at the top of the key visual */
+  --violet:#7038a8;  /* where the dream starts: the Readymag gradient, top left */
+  --lilac:#f3ecfb;   /* display type: the logo's lilac white */
+  --soft:#ddd0ef;    /* captions, the intro line, labels */
+  --cta:#fc71ff;     /* the app's continue button: the one link that is a button */
+  --cta-ink:#24103a;
+  --rim:rgba(255,255,255,.8);  /* glass edges */
+  --pink:#ffb6dc;--blue:#a3d5ff; /* the bubbles inside the crystals: the punch line only */
+  --red:var(--cta);--grey:var(--soft);
+  --lato:"Lato","Helvetica Neue",Arial,sans-serif;
+  --g:clamp(18px,5vw,96px);
+  --cl:56.04vw;                   /* the cloud bank's height: clouds.png at full width (2880 x 1614) */
+  --dip:clamp(56px,10vw,180px);   /* how far the clouds reach up into the black */
+  color-scheme:dark;
+}
+html,body{background:var(--night)}
+body{font-family:var(--lato)}
+#grain{opacity:.05;mix-blend-mode:screen}
+::selection{background:var(--cta);color:var(--cta-ink)}
+:focus-visible{outline:2px solid var(--cta);outline-offset:3px}
+
+/* ---------- the page: one night, lighter at the top left, darker the further you read ---------- */
+.page{max-width:none;margin:0;padding:0;color:#fff;font-family:var(--lato);counter-reset:ch;
+  background:
+    linear-gradient(90deg,rgba(10,4,20,0) 8%,rgba(10,4,20,.5) 100%),
+    linear-gradient(180deg,var(--violet) 0%,var(--violet) 14%,#5b2d8b 38%,#3d1d60 58%,#24113a 70%,var(--night) 80%)}
+.page .mk,.page .hr{display:none}
+.page :is(h1,h2,h3,p,li,blockquote,figcaption,.alt){overflow-wrap:normal;word-break:normal;hyphens:manual}
+.s{display:grid;grid-template-columns:[full-start] minmax(var(--g),1fr) [col-start] minmax(0,1120px) [col-end] minmax(var(--g),1fr) [full-end];
+  padding-top:clamp(120px,15vw,240px);position:relative}
+.s > *{grid-column:col;min-width:0}
+
+/* ---------- type ---------- */
+.page h1,.page h2,.page .punch{font-family:var(--lato);font-weight:300;font-style:italic;color:var(--lilac);text-align:center;justify-self:center;max-width:none;margin:0;text-wrap:balance}
+.page h1{font-size:clamp(50px,10.4vw,188px);line-height:.94;letter-spacing:-.025em}
+.page h2{font-size:clamp(46px,7.2vw,128px);line-height:.98;letter-spacing:-.02em;margin-bottom:.42em}
+/* chapters, as in the app's chapter list */
+.s:not([data-s=intro]) h2{counter-increment:ch}
+.s:not([data-s=intro]) h2::before{content:"Chapter " counter(ch);display:block;margin:0 0 22px;font:700 13px/1 var(--lato);font-style:normal;letter-spacing:.26em;text-transform:uppercase;color:var(--soft)}
+.page h3{font:700 clamp(19px,calc(1vw + 9px),24px)/1.2 var(--lato);letter-spacing:.005em;color:#fff;margin:0;text-align:center}
+.page p,.page li{font-size:clamp(18px,calc(.9vw + 10px),24px);line-height:1.55;letter-spacing:0;max-width:31em;margin:0 0 1em;justify-self:center;text-align:center;text-wrap:pretty}
+.page strong{font-weight:700}
+.page a{color:#fff;text-decoration-thickness:1px;text-underline-offset:.22em}
+.page a:hover{color:var(--cta)}
+.page blockquote{margin:0;max-width:none}
+
+/* ---------- media: no syntax; captions are small italic lines under the work ---------- */
+.page figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.page figure.narrow{max-width:none}
+.page img,.page figure video{background:transparent}
+.page figcaption{order:2;font-size:0;line-height:0;margin:18px auto 0;max-width:min(34rem,100%);text-align:center}
+.page figcaption .alt{font:italic 400 15px/1.5 var(--lato);color:var(--soft);letter-spacing:.005em;text-wrap:pretty}
+figure:is([data-m=key-visual],[data-m=clouds],[data-m=need],[data-m=concept],[data-m=idea],[data-m^=screens-],[data-m=isometric]) figcaption{display:none}
+
+/* ---------- intro: the dark, the title, the dream rising under it ---------- */
+.s[data-s=intro]{padding-top:clamp(56px,9vh,128px);padding-bottom:var(--dip);background:linear-gradient(180deg,var(--night) 0,var(--night) 40%,#000 100%)}
+.s[data-s=intro] h1{grid-row:1;position:relative;z-index:1}
+.s[data-s=intro] blockquote{grid-row:2;position:relative;z-index:1;justify-self:center;max-width:29em;margin:1.5em 0 0;
+  font:400 clamp(17px,calc(.6vw + 10px),23px)/1.55 var(--lato);letter-spacing:0;color:var(--soft);text-align:center;text-wrap:balance}
+.s[data-s=intro] figure[data-m=key-visual]{grid-column:full;grid-row:3;justify-self:center;width:min(100%,2200px);margin-top:calc(-1 * clamp(0px,5vw,96px))}
+.s[data-s=intro] figure[data-m=key-visual] picture{width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%);mask-image:linear-gradient(180deg,transparent 0,#000 12%)}
+@media (min-width:2200px){
+  .s[data-s=intro] figure[data-m=key-visual] picture{
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,transparent 0,#000 12%),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+}
+
+/* ---------- chapter 1, the market: down through the clouds ---------- */
+.s[data-s=the-market]{padding-top:0;background:linear-gradient(180deg,#000 0,rgba(0,0,0,0) clamp(220px,34vw,640px))}
+.s[data-s=the-market] figure[data-m=clouds]{grid-column:full;grid-row:1;align-self:start;margin:calc(-1 * var(--dip)) 0 calc(-.38 * var(--cl));pointer-events:none} /* the title comes out under the thick of it */
+.s[data-s=the-market] figure[data-m=clouds] picture{width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%);mask-image:linear-gradient(180deg,transparent 0,#000 15%)}
+.s[data-s=the-market] figure[data-m=clouds] img{transform:rotate(180deg)} /* hung upside down, as on the Readymag page; its own alpha fades it into the violet */
+.s[data-s=the-market] h2{grid-row:2;position:relative;z-index:1;text-shadow:0 0 48px rgba(30,10,50,.55)}
+.s[data-s=the-market] h2 + p{grid-row:3;position:relative;z-index:1}
+.s[data-s=the-market] figure[data-m=market]{grid-row:4;justify-self:center;width:min(100%,1040px);margin-top:clamp(36px,4.5vw,64px)}
+.s[data-s=the-market] figure[data-m=market] picture{padding:clamp(16px,3vw,44px) clamp(12px,2.6vw,40px) clamp(12px,2vw,28px);border:1.5px solid var(--rim);border-radius:clamp(16px,2vw,28px);
+  background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* ---------- chapter 2, the listeners: three crystals on glass, then the promise ---------- */
+.s[data-s=the-listeners] figure:is([data-m=need],[data-m=concept],[data-m=idea]){position:relative;aspect-ratio:1;justify-content:center;width:100%;
+  border:1.5px solid var(--rim);border-radius:clamp(18px,2.2vw,32px);background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 62%);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.s[data-s=the-listeners] figure:is([data-m=need],[data-m=concept],[data-m=idea]) picture{width:74%}
+.s[data-s=the-listeners] figure:is([data-m=need],[data-m=concept],[data-m=idea]) img{filter:drop-shadow(0 16px 36px rgba(255,160,225,.22))}
+.s[data-s=the-listeners] h3 + p{font-size:clamp(16px,calc(.4vw + 12px),19px);line-height:1.5;max-width:19em;margin:.6em 0 0}
+.page .punch{grid-column:full;justify-self:center;max-width:11.5em;padding:0 var(--g);margin:clamp(110px,13vw,220px) 0 0;
+  font-size:clamp(44px,7.4vw,140px);line-height:1.02;letter-spacing:-.02em}
+.page .punch mark{display:block;color:var(--lilac);background:linear-gradient(100deg,var(--pink),#e6c6ff 50%,var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.s[data-s=the-listeners] .punch + p{font-style:italic;font-size:clamp(15px,calc(.3vw + 12px),18px);color:var(--soft);margin-top:1.8em;max-width:26em}
+@media (min-width:900px){
+  .s[data-s=the-listeners]{grid-template-columns:[full-start] minmax(var(--g),1fr) [col-start a-start] minmax(0,340px) [a-end b-start] minmax(0,340px) [b-end c-start] minmax(0,340px) [c-end col-end] minmax(var(--g),1fr) [full-end];column-gap:clamp(24px,3.4vw,50px)}
+  .s[data-s=the-listeners] figure:is([data-m=need],[data-m=concept],[data-m=idea]){grid-row:3;margin-top:clamp(64px,8vw,120px)}
+  .s[data-s=the-listeners] figure[data-m=need],.s[data-s=the-listeners] > h3:nth-of-type(1),.s[data-s=the-listeners] > h3:nth-of-type(1) + p{grid-column:a}
+  .s[data-s=the-listeners] figure[data-m=concept],.s[data-s=the-listeners] > h3:nth-of-type(2),.s[data-s=the-listeners] > h3:nth-of-type(2) + p{grid-column:b}
+  .s[data-s=the-listeners] figure[data-m=idea],.s[data-s=the-listeners] > h3:nth-of-type(3),.s[data-s=the-listeners] > h3:nth-of-type(3) + p{grid-column:c}
+  .s[data-s=the-listeners] > h3{grid-row:4;margin-top:1.2em}
+  .s[data-s=the-listeners] > h3 + p{grid-row:5}
+  /* the middle crystal sits a step lower: three stones, not a table */
+  .s[data-s=the-listeners] figure[data-m=concept]{transform:translateY(clamp(20px,3vw,48px))}
+  .s[data-s=the-listeners] > h3:nth-of-type(2),.s[data-s=the-listeners] > h3:nth-of-type(2) + p{position:relative;top:clamp(20px,3vw,48px)}
+}
+@media (max-width:899px){
+  .s[data-s=the-listeners]{grid-template-columns:[full-start] var(--g) [col-start a-start] minmax(0,36fr) [a-end t-start] minmax(0,64fr) [t-end col-end] var(--g) [full-end];column-gap:18px}
+  .s[data-s=the-listeners] figure:is([data-m=need],[data-m=concept],[data-m=idea]){grid-column:a;margin-top:44px;align-self:start}
+  .s[data-s=the-listeners] figure[data-m=need]{grid-row:3/span 2}
+  .s[data-s=the-listeners] figure[data-m=concept]{grid-row:5/span 2}
+  .s[data-s=the-listeners] figure[data-m=idea]{grid-row:7/span 2}
+  .s[data-s=the-listeners] > h3,.s[data-s=the-listeners] > h3 + p{grid-column:t;text-align:left;justify-self:start}
+  .s[data-s=the-listeners] > h3{align-self:end;margin-top:44px}
+  .s[data-s=the-listeners] > h3:nth-of-type(1){grid-row:3}
+  .s[data-s=the-listeners] > h3:nth-of-type(1) + p{grid-row:4}
+  .s[data-s=the-listeners] > h3:nth-of-type(2){grid-row:5}
+  .s[data-s=the-listeners] > h3:nth-of-type(2) + p{grid-row:6}
+  .s[data-s=the-listeners] > h3:nth-of-type(3){grid-row:7}
+  .s[data-s=the-listeners] > h3:nth-of-type(3) + p{grid-row:8}
+  .s[data-s=the-listeners] h3 + p{margin-top:.35em;align-self:start}
+}
+
+/* ---------- chapter 3, wireframes: the words hold still while the sketches go by ---------- */
+.s[data-s=wireframes-first] figure[data-m=wireframes]{justify-self:center;width:min(100%,720px);margin-top:clamp(28px,4vw,56px)}
+@media (min-width:900px){
+  .s[data-s=wireframes-first]{--fs:clamp(46px,5vw,80px);--top:28vh;
+    grid-template-columns:[full-start] minmax(var(--g),1fr) [col-start t-start] minmax(0,400px) [t-end] clamp(32px,5vw,96px) [w-start] minmax(0,640px) [w-end col-end] minmax(var(--g),1fr) [full-end];
+    grid-template-rows:auto auto 1fr}
+  /* the title and its line share one cell; the line sticks one title-height lower.
+     The title's margin-bottom is as tall as the line can get, so the title lets go first and they never overlap */
+  .s[data-s=wireframes-first] h2,.s[data-s=wireframes-first] h2 + p{grid-column:t;grid-row:1;justify-self:start;align-self:start;text-align:left;position:sticky;top:var(--top)}
+  .s[data-s=wireframes-first] h2{font-size:var(--fs);max-width:min(6em,100%);margin-bottom:calc(.42 * var(--fs) + 130px)} /* 6em: always two lines, Wireframes / first */
+  .s[data-s=wireframes-first] h2 + p{--x:calc(35px + 2.38 * var(--fs));max-width:15em;margin-top:var(--x);top:calc(var(--top) + var(--x))} /* label 35px, two lines at .98, then .42em */
+  .s[data-s=wireframes-first] figure[data-m=wireframes]{grid-column:w;grid-row:1/span 3;margin-top:0;width:100%}
+  .s[data-s=wireframes-first] figure[data-m=wireframes] figcaption{margin-left:0;text-align:left}
+}
+
+/* ---------- chapter 4, twenty-seven screens: the night falls; three shelves of screens drift past ---------- */
+.s[data-s=twenty-seven-screens]{--sw:330vw;overflow-x:clip;padding-bottom:clamp(24px,4vw,64px);background:linear-gradient(180deg,rgba(12,7,25,0) 0,var(--night) clamp(160px,22vw,420px))}
+@media (min-width:600px){.s[data-s=twenty-seven-screens]{--sw:230vw}}
+@media (min-width:900px){.s[data-s=twenty-seven-screens]{--sw:172vw}}
+@media (min-width:1700px){.s[data-s=twenty-seven-screens]{--sw:150vw}}
+.s[data-s=twenty-seven-screens] h2{text-wrap:wrap} /* balance would break after the hyphen: Twenty- / seven */
+.s[data-s=twenty-seven-screens] h2 + p{margin-bottom:clamp(40px,5vw,80px)}
+.s[data-s=twenty-seven-screens] figure[data-m^=screens-]{grid-column:full;align-items:flex-start;margin-top:clamp(10px,1.4vw,24px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.s[data-s=twenty-seven-screens] figure[data-m^=screens-]::-webkit-scrollbar{display:none}
+.s[data-s=twenty-seven-screens] figure[data-m^=screens-] picture{width:var(--sw);max-width:none;flex:none}
+
+/* ---------- chapter 5, try it: the phone in front of the screens it came from ---------- */
+.s[data-s=try-it]{background:linear-gradient(180deg,var(--night) 0,var(--night) 50%,#000 100%);padding-bottom:0;padding-top:clamp(110px,12vw,200px)}
+.s[data-s=try-it] h2{grid-row:1}
+.s[data-s=try-it] h2 + p{grid-row:2}
+.s[data-s=try-it] figure[data-m=isometric]{grid-column:full;grid-row:3/span 2;align-self:stretch;width:100%;margin-top:clamp(24px,3vw,48px)}
+.s[data-s=try-it] figure[data-m=isometric] picture{width:100%;height:100%;opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 70%,transparent 100%)}
+.s[data-s=try-it] figure[data-m=isometric] img{height:100%;object-fit:cover}
+.s[data-s=try-it] figure[data-m=prototype]{grid-row:3;position:relative;z-index:1;justify-self:center;width:clamp(232px,23vw,360px);margin-top:clamp(96px,9vw,170px)}
+.s[data-s=try-it] figure[data-m=prototype] video{border-radius:clamp(26px,2.6vw,42px);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 0 0 9px #07040d,0 0 0 10.5px rgba(255,255,255,.3),0 40px 120px rgba(0,0,0,.7),0 0 160px rgba(160,90,230,.35)}
+.s[data-s=try-it] figure[data-m=prototype] .frame{border-radius:clamp(26px,2.6vw,42px)}
+.s[data-s=try-it] figure[data-m=prototype] figcaption{margin-top:30px;max-width:22rem}
+.s[data-s=try-it] figure[data-m=prototype] figcaption .alt{text-shadow:0 0 18px #000,0 0 4px #000}
+.s[data-s=try-it] figure[data-m=prototype] + p{grid-row:4;position:relative;z-index:1;align-self:start;margin:clamp(30px,3.4vw,48px) 0 clamp(120px,13vw,220px)}
+.s[data-s=try-it] figure[data-m=prototype] + p > a{display:inline-flex;align-items:center;gap:.65em;padding:.9em 1.25em .9em 1.4em;border-radius:6px;
+  background:var(--cta);color:var(--cta-ink);font:400 clamp(17px,calc(.5vw + 12px),20px)/1 var(--lato);text-decoration:none;box-shadow:0 12px 44px rgba(252,113,255,.32)}
+.s[data-s=try-it] figure[data-m=prototype] + p > a::after{content:"›";display:inline-grid;place-items:center;width:1.15em;height:1.15em;border:1.5px solid currentColor;border-radius:50%;font-size:.95em;line-height:0;padding-bottom:.08em;box-sizing:border-box}
+.s[data-s=try-it] figure[data-m=prototype] + p > a:hover{background:#ff9cff;color:var(--cta-ink)}
+.s[data-s=try-it] figure[data-m=prototype] + p > a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.s[data-s=try-it] > p:last-child{grid-row:5;font-size:14px;line-height:1.5;color:var(--soft);margin:clamp(40px,5vw,80px) 0 0}
+.s[data-s=try-it] > p:last-child a{color:var(--soft)}
+
+/* ---------- status line ---------- */
+.status{max-width:none;margin:0;padding:24px var(--g) 72px;justify-content:center;background:#000;font-size:11px;color:var(--mk)}
+.status b,.status a{color:var(--soft)}
+
+/* ---------- motion: the title wakes, the crystals float, the shelves drift, and the page plays like a chapter ---------- */
+@keyframes wake{from{opacity:0;filter:blur(16px)}to{opacity:1;filter:blur(0)}}
+@keyframes float{from{transform:translateY(-3.5%)}to{transform:translateY(3.5%)}}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes drift-l{from{transform:translateX(0)}to{transform:translateX(calc(100vw - var(--sw)))}}
+@keyframes drift-r{from{transform:translateX(calc(100vw - var(--sw)))}to{transform:translateX(0)}}
+@keyframes listen{to{--p:100%}}
+@keyframes knob{to{transform:translateX(calc(100vw - 10px))}}
+@media (prefers-reduced-motion:no-preference){
+  .s[data-s=intro] h1{animation:wake 1.8s cubic-bezier(.2,.6,.2,1) .15s both}
+  .s[data-s=intro] blockquote{animation:wake 1.4s cubic-bezier(.2,.6,.2,1) .9s both}
+  .s[data-s=the-listeners] figure:is([data-m=need],[data-m=concept],[data-m=idea]) img{animation:float 6.5s ease-in-out infinite alternate}
+  .s[data-s=the-listeners] figure[data-m=concept] img{animation-delay:-2.2s}
+  .s[data-s=the-listeners] figure[data-m=idea] img{animation-delay:-4.4s}
+  @supports (animation-timeline:view()){
+    :is(figure[data-m=market],figure[data-m=need],figure[data-m=concept],figure[data-m=idea],figure[data-m=wireframes]) picture,figure[data-m=prototype]{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    .s[data-s=twenty-seven-screens] figure[data-m^=screens-]{overflow-x:clip}
+    .s[data-s=twenty-seven-screens] figure[data-m^=screens-] picture{animation:drift-l linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .s[data-s=twenty-seven-screens] figure[data-m=screens-2] picture{animation-name:drift-r}
+  }
+  /* the player's scrub bar along the bottom: the page plays like a chapter */
+  @supports (animation-timeline:scroll()){
+    .page::before{content:"";position:fixed;left:0;right:0;bottom:0;height:3px;z-index:30;pointer-events:none;
+      background:linear-gradient(90deg,#d9b8ff var(--p),rgba(255,255,255,.16) var(--p));animation:listen linear both;animation-timeline:scroll(root)}
+    .page::after{content:"";position:fixed;left:0;bottom:-3.5px;width:10px;height:10px;border-radius:50%;background:#fff;z-index:31;pointer-events:none;
+      box-shadow:0 0 12px rgba(217,184,255,.9);animation:knob linear both;animation-timeline:scroll(root)}
+  }
+}
+
+/* ---------- phones and narrow windows ---------- */
+@media (max-width:899px){
+  .s{padding-top:clamp(96px,22vw,150px)}
+  .s[data-s=intro]{padding-top:clamp(44px,8vh,80px)}
+  .s[data-s=the-market]{padding-top:0}
+  .s[data-s=try-it]{padding-top:clamp(96px,22vw,150px)}
+}
+@media (max-width:599px){
+  /* the key visual as a square: the girl, the name, a corner of the glass cards */
+  .s[data-s=intro] figure[data-m=key-visual] picture{aspect-ratio:1}
+  .s[data-s=intro] figure[data-m=key-visual] img{height:100%;object-fit:cover;object-position:6% 50%}
+  .s[data-s=try-it] figure[data-m=prototype]{width:min(64vw,300px);margin-top:clamp(64px,18vw,110px)}
+}
+
+/* review fixes from the art director's alignment check, 2026-11-28 */
+/* 1. phones 360 to 374px: the punch line broke into three ragged lines (The more you / listen, the / more you earn.).
+      Cap its size so "The more you listen," (7.48em) always fits the column: two lines at every width; unchanged from 375px up */
+.page .punch{font-size:min(clamp(44px,7.4vw,140px),calc((100vw - 2 * var(--g)) / 7.6))}
+/* 2. the screen rows are drawn 150 to 330vw wide: their pictures ask for that much, so the browser loads a file that stays sharp */
+figure[data-m^=screens-]{--sizes:"(min-width:1700px) 150vw, (min-width:900px) 172vw, (min-width:600px) 230vw, 330vw"}
