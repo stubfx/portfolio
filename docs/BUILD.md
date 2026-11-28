@@ -16,7 +16,7 @@ How the site is built, served and deployed.
 | Build | `build.mjs`, Node 22+, built-in modules only |
 | Markdown | `lib/parse.mjs`, `lib/inline.mjs`, `lib/render.mjs`: our parser and renderer for the subset |
 | Styles | One hand-written `site/style.css` (the frame), CSS custom properties and cascade layers; a project page may add its own `world.css` (CONTENT.md section 11) |
-| Client JS | `site/main.js` (theme, copy and raw, grain), `site/media.js` (loops and embeds, only on pages with video), `site/rows.js` (row arrows) and `site/graph.js` (plays logic graphs, only on pages with one). Content never needs JS |
+| Client JS | `site/main.js` (theme, copy and raw, grain), `site/media.js` (loops and embeds, only on pages with video), `site/rows.js` (row arrows), `site/graph.js` (plays logic graphs, only on pages with one) and `site/pencil.js` (the mouse draws, on frame pages). Content never needs JS |
 | Dev server | `node build.mjs --serve` |
 | Tests | `node --test`, run locally before every merge |
 | Deploy | GitHub Actions to GitHub Pages: build and deploy only |
@@ -167,6 +167,7 @@ Port, don't rewrite. From this repo's history at commit `5ed1192`: `src/client/g
 | JS on pages without video or embeds | under 3 KB gzipped |
 | `rows.js` (pages with a row of cards) | under 1 KB gzipped |
 | `graph.js` (pages with a logic graph) | under 1 KB gzipped |
+| `pencil.js` (frame pages, loaded deferred, decorative) | under 2 KB gzipped |
 | Media (MB = 1024 × 1024 bytes) | a loop file 10 MB (warning above 6 MB), a player file 60 MB, a photo file 600 KB, all media 700 MB |
 | Layout shift | under 0.05 while fonts load, at 1440 and 390 px |
 | Lighthouse (mobile) | 95+ in all four categories, checked by hand before launch |

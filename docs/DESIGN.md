@@ -132,9 +132,19 @@ The only effect. Ported unchanged from the previous site (see [BUILD.md](BUILD.m
 - Night: opacity 0.05, normal blending. Day: opacity 0.07, multiply blending.
 - Still with reduced motion, paused when the tab is hidden, hidden when printing.
 
+### The pencil
+
+On the frame pages the mouse draws (Luca: "make the mouse cursor draw like a pencil that fades away on the background [...] smooth af [...] stupidly real with simple strokes"). `site/pencil.js` keeps a canvas under the text, on the paper:
+
+- **Smooth:** every sample the mouse gives (coalesced events), lightly steadied, drawn once per frame as one curve through the midpoints, at the screen's resolution.
+- **Real:** the stroke is a graphite texture (holes and an uneven deposit where the paper's tooth catches it) fixed to the paper, under the film grain. A quick stroke lays down less graphite: thinner (1.1 to 2.6 px). Graphite `--pencil`: `#30344a` by day at 78%, `#e3dcd6` by night at 62%.
+- **On the page:** marks are kept in page coordinates, so a line drawn on a spot scrolls with it.
+- **Fades** from its oldest end; a mark lasts 3 s. A jump or a pause starts a new line rather than a straight connector.
+- **Where:** frame pages only (a world has its own look), with a mouse only (hover and a fine pointer); never on touch, never with reduced motion, never printed. Decorative, `aria-hidden`, never under the pointer. The body has no background on frame pages, so the paper colour is `html`'s and the canvas sits between them.
+
 ## 9. Motion
 
-Only the grain, loops and logic graphs move. No page transitions, no scroll effects, no hover animations beyond colour. Both stop with `prefers-reduced-motion` (a loop can still be played by hand).
+Only the grain, loops, logic graphs and the pencil's fading line move. No page transitions, no scroll effects, no hover animations beyond colour. Both stop with `prefers-reduced-motion` (a loop can still be played by hand).
 
 ## 10. Worlds: each project page is its own site
 

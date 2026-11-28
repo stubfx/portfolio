@@ -57,7 +57,8 @@ test('JS under 3 KB gzipped on pages without video or embeds', () => {
     const scripts = [...fs.readFileSync(path.join(out, p), 'utf8').matchAll(/<script type="module" src="\/assets\/([^"]+)"/g)].map((m) => m[1]);
     const row = fs.readFileSync(path.join(out, p), 'utf8').includes('class="row"');
     const graph = fs.readFileSync(path.join(out, p), 'utf8').includes('class="graph"');
-    assert.deepEqual(scripts, ['main.js', ...(row ? ['rows.js'] : []), ...(graph ? ['graph.js'] : [])], p); // a world's own script is counted in its own budget
+    const world = fs.readFileSync(path.join(out, p), 'utf8').includes('class="world"');
+    assert.deepEqual(scripts, ['main.js', ...(world ? [] : ['pencil.js']), ...(row ? ['rows.js'] : []), ...(graph ? ['graph.js'] : [])], p); // the pencil, rows, graphs and a world's script have budgets of their own
   }
 });
 
@@ -69,6 +70,11 @@ test('fonts under 150 KB', () => {
 test('media within its caps', () => {
   const own = worldAssets(loadSite({ contentDir: 'content', repoDir: '.' }).pages.filter((p) => p.world).map((p) => p.world));
   assert.deepEqual(checkManifest(loadManifest('content'), 'content').errors.filter((e) => !own.has(e.file)), []);
+});
+
+test('pencil.js under 2 KB gzipped', () => {
+  const gz = zlib.gzipSync(fs.readFileSync(path.join(out, 'assets/pencil.js'))).length;
+  assert.ok(gz < 2 * KB, `${gz} bytes`);
 });
 
 test('graph.js under 1 KB gzipped', () => {

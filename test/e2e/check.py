@@ -14,6 +14,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   overflow  no horizontal scrolling at 360 px
   focus     every Tab stop shows an outline of at least 2 px
   graph     logic graphs: hidden until in view, then drawn in full; finished at once with reduced motion or without JavaScript
+  pencil    the mouse leaves graphite on the paper that fades to nothing; no pencil on touch, with reduced motion, on a world
   header    the file bar is the same on a world page (a hostile one in the fixture) as on the homepage: type, size, layout, on top
   words     no word splits across two lines (Luca: "alexand - er") in any heading, punch line, quote or text, at 360 to 1920 px;
             breaking at a hyphen, dash or slash is fine
@@ -382,6 +383,34 @@ def graph(r):
         st = pg.evaluate(GRAPH_STATE)
         if st['hidden'] or st['undrawn']:
             r.fail('graph', f'{name}: it should be there, finished, without playing: {st}')
+        ctx.close()
+
+
+PENCIL_INK = """(() => { const c = document.querySelector('canvas.pencil'); if (!c) return null;
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 3; i < d.length; i += 16) s += d[i]; return s; })()"""
+
+
+@check
+def pencil(r):
+    ctx, pg = r.page(1440, 900)
+    pg.goto(r.dist + '/', wait_until='networkidle')
+    pg.mouse.move(700, 400)
+    for k in range(40):
+        pg.mouse.move(700 + k * 12, 400 + (k % 10) * 9)
+    ink = pg.evaluate(PENCIL_INK)
+    if not ink:
+        r.fail('pencil', f'a mouse stroke left no graphite ({ink})')
+    pg.wait_for_timeout(3600)
+    if pg.evaluate(PENCIL_INK):
+        r.fail('pencil', 'the stroke did not fade away')
+    ctx.close()
+    cases = [('touch', {'has_touch': True, 'is_mobile': True}, '/'), ('reduced motion', {'reduced_motion': 'reduce'}, '/')]
+    cases += [('a world', {}, u.replace(r.dist, '')) for u in r.dist_pages if '/work/frammenti/' in u]
+    for name, opts, path in cases:
+        ctx, pg = r.page(1440, 900, **opts)
+        pg.goto(r.dist + path, wait_until='networkidle')
+        if pg.evaluate(PENCIL_INK) is not None:
+            r.fail('pencil', f'{name}: there should be no pencil')
         ctx.close()
 
 

@@ -66,3 +66,12 @@ test('logic graphs: hidden before they play only with JavaScript and motion; red
   assert.doesNotMatch(outside, /\.graph\.armed|\.graph\.play/);
   assert.match(rule('.graph'), /max-width:100%/);
 });
+
+test('the pencil draws behind the text, on the paper, never in the way or in print', () => {
+  assert.match(rule('.pencil'), /position:fixed/);
+  assert.match(rule('.pencil'), /z-index:-1/);
+  assert.match(rule('.pencil'), /pointer-events:none/);
+  assert.match(rule('html:not(.world) body'), /background:none/); // the paper is html's, so a layer under the body still shows
+  assert.match(css, /--pencil:/);
+  assert.match(fs.readFileSync('site/style.css', 'utf8'), /@media print\{[^}]*\.pencil/);
+});
