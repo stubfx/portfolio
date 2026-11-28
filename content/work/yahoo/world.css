@@ -1,0 +1,275 @@
+/* Yahoo becomes edible: All Yahoo Can Eat, an academy brief. The page is the brand's own purple.
+   It opens on the street by day, the store under a Yahoo-purple sky; a white card says what's wrong;
+   then the sun goes down: the menu, the takeaway rings and the neon sign glow in the night.
+   Jost (the campaign's Futura-like voice) for everything that would be printed on a pack or a sign;
+   Inter (the Readymag page's own text face) for what explains. The logo's slanted exclamation mark,
+   bar and dot, is the one ornament. Spec: world.md. */
+
+@font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@property --n{syntax:"<number>";inherits:false;initial-value:0}
+
+:root{
+  --paper:#6001d2;--ink:#ffffff;--mk:#d4c0ff;--line:#7a2fe6;--bar:rgba(96,1,210,.9);
+  --grape:#6001d2;   /* Yahoo's purple: the sky, the store, the page */
+  --violet:#7d2eff;  /* the light at the top of the sky; the card's heading */
+  --night:#130033;   /* after dark: the menu, the takeaway, the neon */
+  --deep:#0a001c;    /* the very end, under the sign */
+  --sweep:#52299e;   /* the packshots' studio backdrop: tiles load on it */
+  --lilac:#e3d4ff;   /* captions, labels, second voice */
+  --teal:#66b9c6;--blue:#4c51ce;--orange:#e8973a; /* the takeaway rings */
+  --fries:#feb415;   /* the fries: the graph's menu lane, link hover */
+  --neon:#ffe8fb;--glow:#ff5fd2; /* the sign: its tube and its glow */
+  --tube:0 0 .03em #fff,0 0 .12em var(--glow),0 0 .34em var(--glow),0 0 .9em rgba(170,60,255,.65);
+  --red:var(--fries);--grey:var(--lilac);
+  --jost:"Jost","Futura","Century Gothic",sans-serif;
+  --inter:"Inter","Helvetica Neue",Arial,sans-serif;
+  --g:clamp(18px,5vw,96px);
+  color-scheme:dark;
+}
+/* the canvas: purple above (the sky, when a phone pulls the page down), night below */
+html{background:linear-gradient(180deg,var(--grape) 0 50%,var(--deep) 50% 100%)}
+body{background:transparent}
+#grain{opacity:.05;mix-blend-mode:soft-light}
+::selection{background:var(--fries);color:var(--night)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- the page: no syntax, every section a grid ---------- */
+.page{max-width:none;margin:0;padding:0;background:var(--night);color:#fff;font-family:var(--inter)}
+.page .mk,.page .fence{display:none}
+.page :is(h1,h2,h3,p,li,blockquote,figcaption,.alt){overflow-wrap:normal;word-break:normal;hyphens:manual}
+.s{position:relative;display:grid;grid-template-columns:[full-start] minmax(var(--g),1fr) [col-start] minmax(0,1240px) [col-end] minmax(var(--g),1fr) [full-end];align-content:start}
+.s > *{grid-column:col;min-width:0}
+
+/* ---------- type: Jost Bold for what a sign would say, Inter for what explains ---------- */
+.page h1,.page h2,.page .punch{font-family:var(--jost);font-weight:700;color:#fff;margin:0;max-width:none;text-align:center;justify-self:center;text-wrap:balance}
+.page h1{font-size:clamp(54px,8vw,146px);line-height:.92;letter-spacing:-.032em}
+.page h1::after{content:"!";font-style:italic;margin-left:.03em} /* the logo's own ending: slanted */
+.page h2{font-size:clamp(42px,6.6vw,112px);line-height:.96;letter-spacing:-.026em;margin:0 0 .42em}
+.page p,.page li{font-size:clamp(18px,calc(.5vw + 14px),23px);line-height:1.5;letter-spacing:-.011em;max-width:31em;margin:0 0 1em;justify-self:center;text-align:center;text-wrap:pretty}
+.page strong{font-weight:700}
+.page a{color:#fff;text-decoration-thickness:.08em;text-underline-offset:.18em}
+.page a:hover{color:var(--fries)}
+.page blockquote{margin:0;max-width:none;justify-self:center;text-align:center;text-wrap:balance;font-family:var(--jost);font-style:italic;color:#fff}
+
+/* ---------- media: captions are small Inter lines under the work; tiles load on the studio purple ---------- */
+.page figure{margin:0;max-width:none;display:flex;flex-direction:column}
+.page img{background:var(--sweep)}
+.page figure:is([data-m=storefront],[data-m=neon]) img{background:none}
+.page figcaption{order:2;font-size:0;line-height:0;margin:12px 0 0;max-width:none}
+.page figcaption .alt{font:500 15px/1.45 var(--inter);letter-spacing:-.005em;color:var(--lilac);text-wrap:pretty}
+.page figure:is([data-m=storefront],[data-m=neon]) figcaption{display:none}
+
+/* ---------- intro: a purple sky, the name in white, the store standing on its street ---------- */
+[data-s=intro]{grid-template-columns:[full-start] minmax(var(--g),1fr) [col-start] minmax(0,1640px) [col-end] minmax(var(--g),1fr) [full-end];
+  padding-top:clamp(64px,8.5vw,150px);
+  background:radial-gradient(90% 60% at 50% 0,rgba(125,46,255,.85),rgba(125,46,255,0) 70%),linear-gradient(180deg,var(--grape) 0,var(--grape) 35%,#7321d7 100%)}
+[data-s=intro] blockquote{max-width:23em;margin:.95em 0 0;font-size:clamp(20px,calc(.9vw + 13px),31px);font-weight:500;line-height:1.32;letter-spacing:-.005em}
+/* the photo's sky melts into the page; past 1440px (its own width) the street carries on in flat sky and pavement */
+[data-s=intro] figure[data-m=storefront]{grid-column:full;margin-top:clamp(16px,3vw,48px);
+  background:linear-gradient(180deg,rgba(115,33,215,0) 0,#7a2bd9 45%,#7c2eda 100%) 0 0 / 100% 79.6% no-repeat,linear-gradient(90deg,#c2acc1,#ab97a8 50%,#978692) 0 100% / 100% 20.4% no-repeat}
+[data-s=intro] figure[data-m=storefront] picture{width:min(100%,1440px);margin:0 auto;
+  mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
+@media (min-width:1441px){
+  [data-s=intro] figure[data-m=storefront] picture{
+    mask-image:linear-gradient(180deg,transparent 0,#000 16%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+}
+
+/* ---------- used, not seen: the white card and the exclamation mark, then the line, then the two numbers ---------- */
+[data-s=used-not-seen]{--cw:min(1100px,100%);--p:clamp(28px,5vw,88px);--bw:clamp(120px,13vw,210px);--bgap:clamp(28px,4vw,72px);
+  padding:clamp(96px,11vw,180px) var(--g) clamp(110px,12vw,200px);background:var(--grape);justify-content:center;
+  grid-template-columns:[full-start card-start] var(--p) [bang-start] var(--bw) [bang-end] var(--bgap) [text-start] calc(var(--cw) / 2 - var(--p) - var(--bw) - var(--bgap)) [mid] calc(var(--cw) / 2 - var(--p)) [text-end] var(--p) [card-end full-end];
+  grid-template-rows:[card-top] clamp(52px,6vw,96px) auto auto auto clamp(52px,6vw,96px) [card-bottom] auto auto auto}
+[data-s=used-not-seen] > *{grid-column:card}
+[data-s=used-not-seen]::before{content:"";grid-column:card;grid-row:card-top / card-bottom;background:#fff;border-radius:clamp(14px,1.6vw,24px);box-shadow:0 40px 90px rgba(19,0,51,.36)}
+/* the bar: a grid item as tall as the whole mark, painted in its top 62% (the logo's 22.5° slant) */
+[data-s=used-not-seen]::after{content:"";grid-column:bang;grid-row:2 / 5;align-self:start;width:var(--bw);aspect-ratio:189 / 300;
+  background:linear-gradient(112.5deg,transparent 38.4%,var(--grape) 38.9% 70.8%,transparent 71.3%) 0 0 / 100% 62% no-repeat;
+  filter:drop-shadow(10px 16px 14px rgba(40,0,96,.26))}
+[data-s=used-not-seen] h2{grid-column:text;grid-row:2;position:relative;justify-self:start;text-align:left;margin:0 0 .36em;
+  font-size:clamp(40px,4.6vw,76px);color:var(--violet);text-wrap:wrap}
+/* the dot, hung from the heading: same left edge and top as the bar */
+[data-s=used-not-seen] h2::after{content:"";position:absolute;left:calc(-1 * (var(--bgap) + var(--bw)));top:calc(var(--bw) * 204 / 189);
+  width:calc(var(--bw) * 96 / 189);aspect-ratio:1;border-radius:50%;background:var(--grape);filter:drop-shadow(10px 16px 14px rgba(40,0,96,.26))}
+[data-s=used-not-seen] h2 + p{grid-row:3}
+[data-s=used-not-seen] h2 + p + p{grid-row:4;margin-bottom:0}
+[data-s=used-not-seen] :is(h2 + p,h2 + p + p){grid-column:text;justify-self:start;text-align:left;max-width:27em;color:var(--grape)}
+/* the punch line: barely there, then there */
+.page .punch{grid-row:6;justify-self:center;max-width:11.5em;margin:clamp(96px,11vw,180px) 0 0;font-size:clamp(40px,7.2vw,124px);line-height:1;letter-spacing:-.03em}
+.page .punch mark{background:none;color:#fff}
+/* the label over the numbers, set like the deck's own BACKGROUND / IDEA labels */
+[data-s=used-not-seen] .punch + p{grid-row:7;margin:clamp(72px,8vw,128px) 0 clamp(28px,3vw,44px);
+  font:700 clamp(13px,calc(.25vw + 11px),15px)/1.4 var(--jost);letter-spacing:.14em;text-transform:uppercase;color:var(--lilac)}
+/* the numbers: the figure, ten dots, the sentence */
+[data-s=used-not-seen] .punch + p ~ p{--d:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;align-items:center;
+  max-width:19em;margin:0;padding:0 12px;color:#fff}
+[data-s=used-not-seen] .punch + p + p{grid-column:card-start / mid;grid-row:8}
+[data-s=used-not-seen] .punch + p + p::before{--n:9}
+[data-s=used-not-seen] .punch + p + p + p{grid-column:mid / card-end;grid-row:8}
+[data-s=used-not-seen] .punch + p + p + p::before{--n:2.6}
+[data-s=used-not-seen] .punch + p ~ p strong{order:-2;font:700 clamp(46px,5.4vw,88px)/.95 var(--jost);letter-spacing:-.03em;white-space:nowrap}
+[data-s=used-not-seen] .punch + p ~ p::before{content:"";order:-1;flex:none;width:calc(10 * var(--d));max-width:100%;height:var(--d);margin:.55em 0 .6em;
+  background:linear-gradient(90deg,#fff calc(var(--n) * var(--d)),rgba(255,255,255,.24) 0);
+  mask:radial-gradient(circle,#000 calc(var(--d) * .34),transparent calc(var(--d) * .34 + 1px)) 0 0 / var(--d) var(--d) repeat-x}
+
+/* ---------- too much of everything: dusk, and the brief's one big sentence ---------- */
+[data-s=too-much-of-everything]{padding:clamp(40px,6vw,90px) 0 clamp(120px,13vw,220px);
+  background:linear-gradient(180deg,var(--grape) 0,#4a039f 45%,#24005a 78%,var(--night) 100%)}
+[data-s=too-much-of-everything] blockquote{max-width:17em;margin:.3em 0 clamp(40px,4.4vw,72px);font-size:clamp(27px,4.1vw,68px);font-weight:600;line-height:1.1;letter-spacing:-.018em}
+[data-s=too-much-of-everything] p{color:var(--lilac)}
+[data-s=too-much-of-everything] p:last-child{color:#fff;font-weight:600;margin-bottom:0}
+
+/* ---------- on the menu: the translation, then the board ---------- */
+[data-s=on-the-menu]{padding:clamp(40px,6vw,96px) 0 clamp(120px,13vw,210px);background:var(--night)}
+[data-s=on-the-menu] .code.logic{justify-self:center;width:min(100%,600px);margin:clamp(36px,4.6vw,72px) 0 clamp(56px,6vw,96px)}
+.page .graph{display:block;width:100%;height:auto;margin:0;
+  --g-me:#ffffff;--g-m:var(--fries);--g-lane:var(--lilac);--g-w:1.9;
+  --g-a0:var(--teal);--g-a1:var(--orange);--g-a2:#9a9eff;--g-a3:var(--glow);--g-a4:var(--fries);--g-a5:#ffffff}
+.page .graph text{font-family:var(--inter);font-weight:600;letter-spacing:-.01em}
+.page .graph text.lane{font-family:var(--jost);font-weight:700;letter-spacing:.12em}
+[data-s=on-the-menu] .code + p{font-family:var(--jost);font-weight:600;font-size:clamp(24px,2.6vw,40px);line-height:1.15;letter-spacing:-.015em;margin-bottom:clamp(28px,3.4vw,52px)}
+/* the board: tiles on the studio purple, rounded like the deck's cards, the jokes underneath */
+[data-s=on-the-menu] figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0;align-content:start}
+[data-s=on-the-menu] figure picture{grid-row:1;border-radius:clamp(10px,1vw,16px);overflow:hidden;background:var(--sweep)}
+[data-s=on-the-menu] figure img{height:100%;object-fit:cover}
+[data-s=on-the-menu] figure figcaption{grid-row:2;margin:10px 2px clamp(16px,1.8vw,26px)}
+[data-s=on-the-menu] figure:last-of-type + p{margin-top:clamp(28px,3.4vw,52px)}
+@media (min-width:760px){
+  [data-s=on-the-menu]{grid-template-columns:[full-start] minmax(var(--g),1fr) [col-start a-start] minmax(0,450px) [a-end] clamp(10px,1.2vw,18px) [b-start] minmax(0,385px) [b-end] clamp(10px,1.2vw,18px) [c-start] minmax(0,385px) [c-end col-end] minmax(var(--g),1fr) [full-end]}
+  .page figure[data-m=fries]{grid-column:a;grid-row:5 / span 4}
+  .page figure[data-m=fries] picture{grid-row:1 / span 3}
+  .page figure[data-m=fries] figcaption{grid-row:4}
+  .page figure[data-m=fries] img{object-position:50% 40%}
+  .page figure[data-m=cookie]{grid-column:b;grid-row:5 / span 2}
+  .page figure[data-m=burger]{grid-column:c;grid-row:5 / span 2}
+  .page figure[data-m=nuggets]{grid-column:b;grid-row:7 / span 2}
+  .page figure[data-m=shake]{grid-column:c;grid-row:7 / span 2}
+  [data-s=on-the-menu] figure:last-of-type + p{grid-row:9}
+}
+@media (max-width:759.98px){
+  [data-s=on-the-menu]{grid-template-columns:[full-start] var(--g) [col-start a-start] minmax(0,1fr) [a-end] 10px [b-start] minmax(0,1fr) [b-end col-end] var(--g) [full-end]}
+  .page figure[data-m=fries]{grid-row:5 / span 2}
+  .page figure[data-m=fries] picture{aspect-ratio:5 / 4}
+  .page figure:is([data-m=cookie],[data-m=burger],[data-m=nuggets],[data-m=shake]) picture{aspect-ratio:1}
+  .page figure[data-m=cookie]{grid-column:a;grid-row:7 / span 2}
+  .page figure[data-m=burger]{grid-column:b;grid-row:7 / span 2}
+  .page figure[data-m=nuggets]{grid-column:a;grid-row:9 / span 2}
+  .page figure[data-m=shake]{grid-column:b;grid-row:9 / span 2}
+  [data-s=on-the-menu] figure:last-of-type + p{grid-row:11}
+  [data-s=on-the-menu] figure figcaption .alt{font-size:14px}
+}
+
+/* ---------- to go: the rings, blown up behind the two bags ---------- */
+[data-s=to-go]{--rw:clamp(22px,3vw,50px);padding:clamp(40px,6vw,96px) 0 clamp(120px,13vw,210px);background:var(--night);overflow-x:clip}
+[data-s=to-go]::before{content:"";grid-column:full;grid-row:3;justify-self:center;width:min(100%,1600px);margin:calc(-1 * clamp(48px,7vw,120px)) 0;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% 50%,var(--teal) 0 var(--rw),var(--blue) 0 calc(2 * var(--rw)),var(--orange) 0 calc(3 * var(--rw)),var(--grape) 0 calc(4 * var(--rw)));
+  mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+[data-s=to-go] h2 + p{grid-row:2;margin-bottom:clamp(56px,7vw,110px)}
+[data-s=to-go] figure{grid-row:3;position:relative;align-self:center}
+[data-s=to-go] figure picture{border-radius:clamp(14px,1.6vw,24px);overflow:hidden;box-shadow:0 0 0 clamp(6px,.7vw,10px) var(--night),0 30px 70px rgba(10,0,28,.55)}
+[data-s=to-go] figure figcaption{text-align:center;margin-top:clamp(18px,2vw,26px)}
+[data-s=to-go] figure figcaption .alt{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--night);color:#fff}
+[data-s=to-go] figure + figure + p{grid-row:4;margin:clamp(64px,7vw,110px) 0 0}
+@media (min-width:760px){
+  [data-s=to-go]{grid-template-columns:[full-start] minmax(var(--g),1fr) [col-start a-start] minmax(0,440px) [a-end] clamp(48px,8vw,150px) [b-start] minmax(0,440px) [b-end col-end] minmax(var(--g),1fr) [full-end]}
+  .page figure[data-m=bag]{grid-column:a;transform:rotate(-2.5deg)}
+  .page figure[data-m=delivery]{grid-column:b;transform:rotate(2deg) translateY(clamp(24px,4vw,64px))}
+}
+@media (max-width:759.98px){
+  [data-s=to-go] figure{width:min(100%,420px);justify-self:center}
+  .page figure[data-m=bag]{transform:rotate(-2deg)}
+  .page figure[data-m=delivery]{grid-row:4;margin-top:clamp(40px,10vw,64px);transform:rotate(2deg)}
+  [data-s=to-go]::before{grid-row:3 / 5}
+  [data-s=to-go] figure + figure + p{grid-row:5}
+}
+
+/* ---------- after dark: the sign switches on, the table lights up ---------- */
+[data-s=after-dark]{padding:clamp(40px,6vw,96px) 0 0;background:linear-gradient(180deg,var(--night) 0,var(--deep) 60%)}
+[data-s=after-dark] h2{color:var(--neon);font-weight:600;letter-spacing:-.01em;margin-bottom:.2em;
+  text-shadow:var(--tube)}
+[data-s=after-dark] figure[data-m=neon]{grid-column:full;justify-self:center;width:min(100%,1920px)}
+[data-s=after-dark] figure[data-m=neon] picture{
+  mask-image:radial-gradient(62% 50% at 50% 48%,#000 58%,transparent 100%)}
+[data-s=after-dark] figure[data-m=neon] + p{font-family:var(--jost);font-style:italic;font-weight:500;font-size:clamp(22px,2.2vw,34px);line-height:1.25;margin:clamp(-48px,-2vw,-16px) 0 clamp(64px,8vw,130px);position:relative}
+/* the billboard, framed in white like the deck's cards, beside what it says */
+[data-s=after-dark] figure[data-m=billboard]{justify-self:center;width:min(100%,440px)}
+[data-s=after-dark] figure[data-m=billboard] picture{padding:clamp(8px,.8vw,12px);background:#fff;border-radius:clamp(12px,1.2vw,18px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+[data-s=after-dark] figure[data-m=billboard] img{border-radius:clamp(6px,.6vw,9px)}
+[data-s=after-dark] figure[data-m=billboard] figcaption{text-align:center;margin-top:16px}
+[data-s=after-dark] p:has(+ .hr){font-family:var(--jost);font-weight:700;font-size:clamp(30px,4.2vw,70px);line-height:1.05;letter-spacing:-.025em;max-width:13em;margin:clamp(90px,10vw,170px) 0 0;text-wrap:balance}
+@media (min-width:900px){
+  [data-s=after-dark]{grid-template-columns:[full-start] minmax(var(--g),1fr) [col-start a-start] minmax(0,520px) [a-end] clamp(40px,6vw,110px) [b-start] minmax(0,520px) [b-end col-end] minmax(var(--g),1fr) [full-end]}
+  [data-s=after-dark] figure[data-m=billboard]{grid-column:a;grid-row:4 / span 2;justify-self:end;transform:rotate(-2deg)}
+  [data-s=after-dark] figure[data-m=billboard] + p{grid-column:b;grid-row:4;align-self:end;justify-self:start;text-align:left;max-width:18em;margin:0 0 .6em}
+}
+@media (max-width:899.98px){
+  [data-s=after-dark] figure[data-m=billboard] + p{margin-top:clamp(28px,6vw,44px)}
+}
+/* the end: the --- becomes a small exclamation mark, the same slant, then the closing line */
+.page .hr{grid-column:col;justify-self:center;width:30px;aspect-ratio:189 / 300;margin:clamp(110px,12vw,190px) 0 22px;font-size:0;line-height:0;color:transparent;background:#fff;
+  mask:linear-gradient(112.5deg,transparent 38.4%,#000 38.9% 70.8%,transparent 71.3%) 0 0 / 100% 62% no-repeat,radial-gradient(circle closest-side at 25.4% 50%,#000 94%,transparent 100%) 0 100% / 100% 32% no-repeat}
+[data-s=after-dark] .hr + p{font-size:15px;line-height:1.5;color:var(--lilac);margin:0 0 clamp(64px,7vw,110px)}
+[data-s=after-dark] .hr + p a{color:#fff}
+
+/* ---------- status line ---------- */
+.status{max-width:none;margin:0;padding:22px var(--g) 64px;justify-content:center;background:var(--deep);font:400 12px/1.6 var(--inter);color:#b9a6e8}
+.status b,.status a{color:#fff}
+
+/* ---------- motion: quick, flat, 2D. On load the name pops and the store rises; on scroll the mark lands,
+   the line surfaces, the dots fill, the tiles pop, the rings spread and the sign flickers on ---------- */
+@keyframes pop{0%{opacity:0;transform:translateY(.25em) scale(.92)}60%{opacity:1;transform:translateY(-.03em) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-34%)}55%{opacity:1;transform:translateY(5%)}75%{transform:translateY(-2%)}100%{opacity:1;transform:none}}
+@keyframes bounce{0%{transform:scale(0)}55%{transform:scale(1.22)}78%{transform:scale(.93)}100%{transform:none}}
+@keyframes surface{from{opacity:.1}to{opacity:1}}
+@keyframes fill{from{--n:0}}
+@keyframes tile{0%{opacity:0;transform:translateY(44px) scale(.86)}65%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes spread{from{transform:scale(.72)}to{transform:scale(1.18)}}
+@keyframes lights{from{filter:brightness(.35) saturate(.6)}to{filter:none}}
+@keyframes flicker{
+  0%,9%,15%,27%{color:#5b3a86;text-shadow:none}
+  11%,21%,33%,100%{color:var(--neon);text-shadow:var(--tube)}}
+@media (prefers-reduced-motion:no-preference){
+  [data-s=intro] h1{animation:pop .62s cubic-bezier(.3,1.5,.6,1) .05s both}
+  [data-s=intro] blockquote{animation:rise .5s cubic-bezier(.2,.7,.2,1) .28s both}
+  [data-s=intro] figure[data-m=storefront] picture{animation:rise .8s cubic-bezier(.2,.7,.2,1) .18s both}
+  @supports (animation-timeline:view()){
+    [data-s=used-not-seen]::after{animation:drop linear both;animation-timeline:view();animation-range:entry 20% entry 100%}
+    [data-s=used-not-seen] h2::after{animation:bounce linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
+    .page .punch{animation:surface linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    [data-s=used-not-seen] .punch + p ~ p::before{animation:fill linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    [data-s=on-the-menu] figure picture,[data-s=to-go] figure picture{animation:tile linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    .page figure:is([data-m=burger],[data-m=shake]) picture{animation-range:entry 12% entry 95%}
+    [data-s=to-go]::before{animation:spread linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    [data-s=after-dark] h2{animation:flicker linear both;animation-timeline:view();animation-range:entry 35% cover 42%}
+    [data-s=after-dark] figure[data-m=neon] img{animation:lights linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    [data-s=after-dark] figure[data-m=billboard] picture{animation:tile linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  }
+}
+
+/* ---------- phones and narrow windows ---------- */
+@media (max-width:899.98px){
+  /* the card: the mark small above the heading */
+  [data-s=used-not-seen]{--p:clamp(22px,6vw,40px);--bw:clamp(64px,17vw,96px);--bgap:0px;
+    grid-template-columns:[full-start card-start] var(--p) [bang-start text-start mid] minmax(0,1fr) [bang-end text-end] var(--p) [card-end full-end];
+    grid-template-rows:[card-top] clamp(32px,8vw,52px) auto auto auto auto clamp(36px,8vw,52px) [card-bottom] auto auto auto auto}
+  [data-s=used-not-seen]::after{grid-row:2;justify-self:start}
+  [data-s=used-not-seen] h2{grid-row:3;margin-top:clamp(18px,4vw,28px)}
+  [data-s=used-not-seen] h2::after{left:0;top:calc(-1 * (clamp(18px,4vw,28px) + var(--bw) * 300 / 189) + var(--bw) * 204 / 189)}
+  [data-s=used-not-seen] h2 + p{grid-row:4}
+  [data-s=used-not-seen] h2 + p + p{grid-row:5}
+  .page .punch{grid-row:7}
+  [data-s=used-not-seen] .punch + p{grid-row:8;text-wrap:balance}
+  [data-s=used-not-seen] .punch + p + p{grid-column:card;grid-row:9;margin-bottom:clamp(56px,16vw,80px)}
+  [data-s=used-not-seen] .punch + p + p + p{grid-column:card;grid-row:10}
+  [data-s=used-not-seen] .punch + p ~ p{--d:clamp(24px,7.4vw,34px)}
+}
+@media (max-width:599px){
+  /* the store, closer: the sign and the tower fill the width */
+  [data-s=intro] figure[data-m=storefront] picture{aspect-ratio:5 / 4}
+  [data-s=intro] figure[data-m=storefront] img{height:100%;object-fit:cover;object-position:50% 100%}
+  [data-s=after-dark] figure[data-m=neon] picture{aspect-ratio:4 / 3}
+  [data-s=after-dark] figure[data-m=neon] img{height:100%;object-fit:cover;object-position:50% 50%}
+  [data-s=after-dark] figure[data-m=neon] + p{margin-top:0}
+}

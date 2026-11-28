@@ -5055,5 +5055,277 @@
         "type": "image/jpeg"
       }
     ]
+  },
+  "work/yahoo/bag.jpg": {
+    "kind": "photo",
+    "width": 1025,
+    "height": 1144,
+    "master": "b911eb4d0da4a9df2898182d90385fd4cb7c6b7452af3a60cae513d41543e7f8",
+    "variants": [
+      {
+        "file": "work/yahoo/bag.800.avif",
+        "width": 800,
+        "bytes": 10003,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/bag.1025.avif",
+        "width": 1025,
+        "bytes": 12483,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/bag.800.jpg",
+        "width": 800,
+        "bytes": 54995,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/yahoo/bag.jpg",
+        "width": 1025,
+        "bytes": 80342,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/billboard.jpg": {
+    "kind": "photo",
+    "width": 437,
+    "height": 280,
+    "master": "579f638f15846867ce800065f6698f5599427e390992abf59685a610b4fb2eca",
+    "variants": [
+      {
+        "file": "work/yahoo/billboard.437.avif",
+        "width": 437,
+        "bytes": 9112,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/billboard.jpg",
+        "width": 437,
+        "bytes": 26767,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/burger.jpg": {
+    "kind": "photo",
+    "width": 657,
+    "height": 562,
+    "master": "9c95a2bc137d8de868197c56d4e17192017b88eaba26ca4f15e7689983f7e43c",
+    "variants": [
+      {
+        "file": "work/yahoo/burger.657.avif",
+        "width": 657,
+        "bytes": 10375,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/burger.jpg",
+        "width": 657,
+        "bytes": 29819,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/cookie.jpg": {
+    "kind": "photo",
+    "width": 657,
+    "height": 562,
+    "master": "73f70e459a3dee57dafa6a039ae817941df691ba228ac80c3f1f48006b573bf5",
+    "variants": [
+      {
+        "file": "work/yahoo/cookie.657.avif",
+        "width": 657,
+        "bytes": 11266,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/cookie.jpg",
+        "width": 657,
+        "bytes": 36736,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/delivery.jpg": {
+    "kind": "photo",
+    "width": 1145,
+    "height": 1144,
+    "master": "fbeabac54407d730318f6436b48b6251f1ab59e1c95d643e2d34e8d8a1aada78",
+    "variants": [
+      {
+        "file": "work/yahoo/delivery.800.avif",
+        "width": 800,
+        "bytes": 15178,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/delivery.1145.avif",
+        "width": 1145,
+        "bytes": 38426,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/delivery.800.jpg",
+        "width": 800,
+        "bytes": 58917,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/yahoo/delivery.jpg",
+        "width": 1145,
+        "bytes": 122274,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/fries.jpg": {
+    "kind": "photo",
+    "width": 1134,
+    "height": 1006,
+    "master": "656ebc5ab6cab16c2a0c2004a2520cdae40e021f5493b496562e1023cad7632e",
+    "variants": [
+      {
+        "file": "work/yahoo/fries.800.avif",
+        "width": 800,
+        "bytes": 10258,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/fries.1134.avif",
+        "width": 1134,
+        "bytes": 20117,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/fries.800.jpg",
+        "width": 800,
+        "bytes": 41065,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/yahoo/fries.jpg",
+        "width": 1134,
+        "bytes": 81115,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/neon.jpg": {
+    "kind": "photo",
+    "width": 1920,
+    "height": 1024,
+    "master": "d0c303b23069794d7ea7ec792690ae50f07749150410934d556577bf46a7c55a",
+    "variants": [
+      {
+        "file": "work/yahoo/neon.800.avif",
+        "width": 800,
+        "bytes": 8778,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/neon.1600.avif",
+        "width": 1600,
+        "bytes": 22364,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/neon.1920.avif",
+        "width": 1920,
+        "bytes": 29817,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/neon.800.jpg",
+        "width": 800,
+        "bytes": 28243,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/yahoo/neon.1600.jpg",
+        "width": 1600,
+        "bytes": 110747,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/yahoo/neon.jpg",
+        "width": 1920,
+        "bytes": 177977,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/nuggets.jpg": {
+    "kind": "photo",
+    "width": 657,
+    "height": 582,
+    "master": "e08d6bbc61b3c90ff1b0204423e7e0d0c0d8d6b22df1ba67fb6850c7dd54ac82",
+    "variants": [
+      {
+        "file": "work/yahoo/nuggets.657.avif",
+        "width": 657,
+        "bytes": 7266,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/nuggets.jpg",
+        "width": 657,
+        "bytes": 27204,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/shake.jpg": {
+    "kind": "photo",
+    "width": 657,
+    "height": 562,
+    "master": "b465e57af236df31425663495bb2beb4bacf7e20b8abc815b8b48a0c47aa0c36",
+    "variants": [
+      {
+        "file": "work/yahoo/shake.657.avif",
+        "width": 657,
+        "bytes": 10012,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/shake.jpg",
+        "width": 657,
+        "bytes": 33011,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/yahoo/storefront.jpg": {
+    "kind": "photo",
+    "width": 1440,
+    "height": 924,
+    "master": "ec09d0956c7543e5bf23c10b8a8c1d7cc9787e670a7f677fe458949e8998e019",
+    "variants": [
+      {
+        "file": "work/yahoo/storefront.800.avif",
+        "width": 800,
+        "bytes": 9441,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/storefront.1440.avif",
+        "width": 1440,
+        "bytes": 18761,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/yahoo/storefront.800.jpg",
+        "width": 800,
+        "bytes": 40780,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/yahoo/storefront.jpg",
+        "width": 1440,
+        "bytes": 97238,
+        "type": "image/jpeg"
+      }
+    ]
   }
 }
