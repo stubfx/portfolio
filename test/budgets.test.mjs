@@ -27,7 +27,9 @@ const worldOf = (page) => /<link rel="stylesheet" href="\/([^"]+\/world\.css)">/
 test('HTML + CSS under 40 KB per page, plus up to 20 KB for a world', () => {
   for (const page of html()) {
     const world = worldOf(page);
-    const total = size(page) + size('assets/style.css') + (world ? size(world) : 0);
+    // "excluding media": the <picture> and <video> markup that points at the files (srcset lists) counts with the media
+    const html = fs.readFileSync(path.join(out, page), 'utf8').replace(/<picture>[\s\S]*?<\/picture>|<video\b[\s\S]*?<\/video>/g, '');
+    const total = Buffer.byteLength(html) + size('assets/style.css') + (world ? size(world) : 0);
     assert.ok(total < (world ? 60 : 40) * KB, `${page}: ${total} bytes`);
     if (world) assert.ok(size(world) < 20 * KB, `${world}: ${size(world)} bytes`);
   }

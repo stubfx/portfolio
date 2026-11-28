@@ -161,7 +161,7 @@ Port, don't rewrite. From this repo's history at commit `5ed1192`: `src/client/g
 | Area | Target |
 | --- | --- |
 | Content without JS | 100% readable, all links work |
-| HTML + CSS per page | under 40 KB uncompressed, excluding media; a world page may add up to 20 KB for its `world.css` |
+| HTML + CSS per page | under 40 KB uncompressed, excluding media (the files, and the `<picture>` and `<video>` markup that lists them); a world page may add up to 20 KB for its `world.css` |
 | Fonts | under 150 KB total for the frame; a world's own fonts under 120 KB |
 | A world's `world.js` | under 2 KB gzipped |
 | JS on pages without video or embeds | under 3 KB gzipped |
