@@ -104,6 +104,12 @@ test('the pencil has its switch, bottom right, in the header buttons\' layer so 
   assert.match(src, /@media print\{[^}]*\.pencil-switch/);
 });
 
+test('the punch line breaks between its sentences, and a sentence that must wrap wraps evenly (Luca: "not break the phrase in a weird way")', () => {
+  assert.match(rule('html:not(.world) p.punch mark>span'), /display:inline-block/);
+  assert.match(rule('html:not(.world) p.punch mark>span'), /text-wrap:balance/);
+  assert.match(rule('html:not(.world) p.punch'), /text-wrap:balance/); // one sentence wraps evenly too: no orphan
+});
+
 test('the punch line: red, large, in the text face at 600, not the heavy display face (Luca: "that font looks a bit too heavy")', () => {
   assert.match(rule('p.punch'), /font-family:var\(--sans\)/);
   assert.match(rule('p.punch'), /font-weight:600/);

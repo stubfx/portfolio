@@ -48,6 +48,15 @@ test('quote, paragraph, punch', () => {
   assert.equal(r('==Big.==\n'), '<p class="punch"><span class="mk" aria-hidden="true">==</span><mark>Big.</mark><span class="mk" aria-hidden="true">==</span></p>');
 });
 
+test('a punch line of several sentences: each sentence in its own span, so the line can break between them', () => {
+  const mark = (s) => /<mark>(.*)<\/mark>/.exec(r(s))[1];
+  assert.equal(mark("==The how is cheap now. The why isn't.==\n"), "<span>The how is cheap now.</span> <span>The why isn&#39;t.</span>");
+  assert.equal(mark('==The world changes. **The look holds.**==\n'), '<span>The world changes.</span> <span><strong>The look holds.</strong></span>');
+  assert.equal(mark('==**Play all day.** **Jam all night.**==\n'), '<span><strong>Play all day.</strong></span> <span><strong>Jam all night.</strong></span>');
+  assert.equal(mark('==What if he had shot **Interstellar** instead?==\n'), 'What if he had shot <strong>Interstellar</strong> instead?');
+  assert.equal(mark('==Rome, a fraction of eternity.==\n'), 'Rome, a fraction of eternity.');
+});
+
 test('lists with hanging markers', () => {
   assert.equal(r('- a\n- b\n'), '<ul><li><span class="mk hang" aria-hidden="true">-</span>a</li><li><span class="mk hang" aria-hidden="true">-</span>b</li></ul>');
   assert.equal(r('1. a\n2. b\n'), '<ol><li><span class="mk hang" aria-hidden="true">1.</span>a</li><li><span class="mk hang" aria-hidden="true">2.</span>b</li></ol>');

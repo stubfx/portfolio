@@ -22,6 +22,8 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   header    the file bar is the same on a world page (a hostile one in the fixture) as on the homepage: type, size, layout, on top
   words     no word splits across two lines (Luca: "alexand - er") in any heading, punch line, quote or text, at 360 to 1920 px;
             breaking at a hyphen, dash or slash is fine
+  punch     the frame look's punch line breaks between its sentences and leaves no word alone (Luca: "not break the phrase
+            in a weird way"), at 360 to 2560 px
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
@@ -354,6 +356,52 @@ def words(r):
             ctx.close()
             if split:
                 r.fail('words', f'{url.replace(r.dist, "")} at {w}: {", ".join(split[:6])}')
+
+
+# the punch line's lines, as words: a new sentence starts a new line, and no line is one word left over from a sentence
+PUNCH_BREAKS = """(() => { const m = document.querySelector('p.punch mark'); if (!m) return null;
+  const words = []; const tw = document.createTreeWalker(m, NodeFilter.SHOW_TEXT); let n;
+  while ((n = tw.nextNode())) { const re = /\\S+/g; let x; while ((x = re.exec(n.data))) {
+    const r = document.createRange(); r.setStart(n, x.index); r.setEnd(n, x.index + x[0].length);
+    words.push({ t: x[0], y: r.getBoundingClientRect().top }); } }
+  const lines = []; words.forEach((w, i) => { const l = lines.at(-1);
+    if (l && Math.abs(l.y - w.y) < 4) l.w.push(i); else lines.push({ y: w.y, w: [i] }); });
+  const end = (i) => i < 0 || /[.?!]$/.test(words[i].t);
+  const problems = [];
+  for (const l of lines) {
+    if (!end(l.w[0] - 1)) {
+      if (l.w.length === 1 && end(l.w[0])) problems.push('a lone word: ' + words[l.w[0]].t);
+    }
+    for (const i of l.w.slice(1)) if (end(i - 1)) problems.push('a sentence starts mid-line: ' + words[i].t);
+  }
+  const text = lines.map((l) => l.w.map((i) => words[i].t).join(' ')).join(' / ');
+  return problems.length ? text + ' (' + problems.join('; ') + ')' : '';
+})()"""
+
+
+@check
+def punch(r):
+    # Luca: "make sure to not break the phrase in a weird way". The frame look's punch line breaks between its
+    # sentences, and a sentence too long for one line wraps evenly (no orphan); the worlds set their own.
+    urls = []
+    for url in r.dist_pages:
+        ctx, pg = r.page()
+        pg.goto(url, wait_until='load')
+        if pg.evaluate("!document.documentElement.classList.contains('world') && !!document.querySelector('p.punch')"):
+            urls.append(url)
+        ctx.close()
+    if not urls:
+        r.fail('punch', 'no page in the frame look has a punch line to check')
+    for w in (360, 390, 430, 600, 768, 1024, 1280, 1440, 1920, 2560):
+        for url in urls:
+            ctx, pg = r.page(w, 900)
+            pg.goto(url, wait_until='load')
+            pg.evaluate('document.fonts.ready.then(() => 0)')
+            pg.wait_for_timeout(100)
+            bad = pg.evaluate(PUNCH_BREAKS)
+            ctx.close()
+            if bad:
+                r.fail('punch', f'{url.replace(r.dist, "")} at {w}: {bad}')
 
 
 GRAPH_STATE = """(() => { const g = document.querySelector('svg.graph'); if (!g) return null;

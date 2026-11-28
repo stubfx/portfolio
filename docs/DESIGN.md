@@ -94,7 +94,7 @@ The page shows its own Markdown, quietly.
 
 **Status line** (bottom, mono 12 px, `--mk`): file name in `--ink`, edit count, last edit date, a `history` link in `--ink`.
 
-**Punch line:** a paragraph that is only `==text==`. DM Sans 600, Maroon, grey `==` on both sides.
+**Punch line:** a paragraph that is only `==text==`. DM Sans 600, Maroon, grey `==` on both sides. It breaks between its sentences, never inside one when the sentence fits a line; a sentence too long for one line wraps evenly, with no word left alone (Luca: "make sure to not break the phrase in a weird way"). The `punch` browser check holds it from 360 to 2560 px. Worlds set their own.
 
 **Index** (the Work file list, rendered as a table): column labels `# · case · idea · year` in 11 px mono caps `--mk` over a 1 px `--ink` rule; rows separated by `--line` hairlines; a hanging `-` in `--mk` on each row. Columns: number from the row's position (mono, `--mk`), case title (link, large body size), idea (`--grey`, smaller), year (mono, `--mk`, right-aligned). **Planned** rows (no link yet): title in `--grey`, no underline, not a link. Below 720 px: no header; each row stacks as number, title and year on one line, the idea below.
 
