@@ -36,7 +36,7 @@ Accenture Song. GenAI trainer for classes of about 50. Weekly "AI Way of Work" s
 - [TAPE](work/tape.md): Every letter cut by the same gap, except the L.
 - Roma Game Jam: The identity of a game jam.
 - [3D](work/3d.md): Nothing here was photographed. Renders and loops, grey first.
-- AI gallery: One look, held across a whole project.
+- [AI gallery](work/ai-gallery.md): One look, held across a whole project.
 - [Photoshop](work/photoshop.md): Retouching and compositing, before and after. Someone had to hold the cape.
 
 ### 2021: Accenture.

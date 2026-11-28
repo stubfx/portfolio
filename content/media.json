@@ -1030,6 +1030,1271 @@
       }
     }
   },
+  "work/ai-gallery/astronaut.mp4": {
+    "kind": "video",
+    "width": 880,
+    "height": 880,
+    "duration": 24.96,
+    "audio": false,
+    "master": "c0c252701afe7b21dc4f005d9358964bbc94853ca24a397f8bf8177b05983e84",
+    "posterAt": 0,
+    "variants": [
+      {
+        "file": "work/ai-gallery/astronaut.av1.mp4",
+        "bytes": 3944447,
+        "type": "video/mp4; codecs=\"av01.0.05M.08\""
+      },
+      {
+        "file": "work/ai-gallery/astronaut.mp4",
+        "bytes": 5409317,
+        "type": "video/mp4; codecs=\"avc1.64001f\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/ai-gallery/astronaut.jpg",
+        "bytes": 75882
+      },
+      "avif": {
+        "file": "work/ai-gallery/astronaut.avif",
+        "bytes": 21370
+      }
+    }
+  },
+  "work/ai-gallery/cube.mp4": {
+    "kind": "video",
+    "width": 1200,
+    "height": 1200,
+    "duration": 16.54,
+    "audio": false,
+    "master": "ab2094ebbdeba19a483c8b8102a6e17b9f7ef8ea9f3d3d4be3e37872bb6249a4",
+    "posterAt": 4,
+    "variants": [
+      {
+        "file": "work/ai-gallery/cube.av1.mp4",
+        "bytes": 1644512,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/ai-gallery/cube.mp4",
+        "bytes": 2245880,
+        "type": "video/mp4; codecs=\"avc1.640028\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/ai-gallery/cube.jpg",
+        "bytes": 47692
+      },
+      "avif": {
+        "file": "work/ai-gallery/cube.avif",
+        "bytes": 12253
+      }
+    }
+  },
+  "work/ai-gallery/dancer.jpg": {
+    "kind": "photo",
+    "width": 1132,
+    "height": 634,
+    "master": "d6387873af28f024579205902c352536c05e447f20efe6e87ac7cf6f9b6d4465",
+    "variants": [
+      {
+        "file": "work/ai-gallery/dancer.800.avif",
+        "width": 800,
+        "bytes": 22970,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/dancer.1132.avif",
+        "width": 1132,
+        "bytes": 39042,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/dancer.800.jpg",
+        "width": 800,
+        "bytes": 53343,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/dancer.jpg",
+        "width": 1132,
+        "bytes": 96760,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/dog.jpg": {
+    "kind": "photo",
+    "width": 2080,
+    "height": 1166,
+    "master": "19c2ac9a743b9697e3df3e01dd1b78260524ed78d99170168c49272f0e7614f7",
+    "variants": [
+      {
+        "file": "work/ai-gallery/dog.800.avif",
+        "width": 800,
+        "bytes": 12627,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/dog.1600.avif",
+        "width": 1600,
+        "bytes": 36835,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/dog.2080.avif",
+        "width": 2080,
+        "bytes": 53349,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/dog.800.jpg",
+        "width": 800,
+        "bytes": 33707,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/dog.1600.jpg",
+        "width": 1600,
+        "bytes": 104213,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/dog.jpg",
+        "width": 2080,
+        "bytes": 159503,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/hero.jpg": {
+    "kind": "photo",
+    "width": 2080,
+    "height": 1166,
+    "master": "7e79f68b79bb5f8cae3c36a28b52ba2926d077eab8f4325ae7f595e410ea6a51",
+    "variants": [
+      {
+        "file": "work/ai-gallery/hero.800.avif",
+        "width": 800,
+        "bytes": 26229,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/hero.1600.avif",
+        "width": 1600,
+        "bytes": 67968,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/hero.2080.avif",
+        "width": 2080,
+        "bytes": 97334,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/hero.800.jpg",
+        "width": 800,
+        "bytes": 60231,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/hero.1600.jpg",
+        "width": 1600,
+        "bytes": 176506,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/hero.jpg",
+        "width": 2080,
+        "bytes": 271947,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/horns.jpg": {
+    "kind": "photo",
+    "width": 1134,
+    "height": 636,
+    "master": "b57d7b41c04f17b1abdda18025a9c864dc87d77fdc2d05d1b75438e28af08a8f",
+    "variants": [
+      {
+        "file": "work/ai-gallery/horns.800.avif",
+        "width": 800,
+        "bytes": 16904,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/horns.1134.avif",
+        "width": 1134,
+        "bytes": 26324,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/horns.800.jpg",
+        "width": 800,
+        "bytes": 41430,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/horns.jpg",
+        "width": 1134,
+        "bytes": 70130,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/pulse-board.jpg": {
+    "kind": "photo",
+    "width": 1920,
+    "height": 1554,
+    "master": "d475d4f383f066b576690775fdef3963c953402853c332f5f1baa829b5300881",
+    "variants": [
+      {
+        "file": "work/ai-gallery/pulse-board.800.avif",
+        "width": 800,
+        "bytes": 35376,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-board.1600.avif",
+        "width": 1600,
+        "bytes": 82815,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-board.1920.avif",
+        "width": 1920,
+        "bytes": 109424,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-board.800.jpg",
+        "width": 800,
+        "bytes": 97596,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-board.1600.jpg",
+        "width": 1600,
+        "bytes": 254939,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-board.jpg",
+        "width": 1920,
+        "bytes": 339976,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/pulse-can.jpg": {
+    "kind": "photo",
+    "width": 2080,
+    "height": 1170,
+    "master": "140957a758e4d6fefe3e7e2ac9b7c7b6971e47d892c5a87ad4c928f00c930aba",
+    "variants": [
+      {
+        "file": "work/ai-gallery/pulse-can.800.avif",
+        "width": 800,
+        "bytes": 22718,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-can.1600.avif",
+        "width": 1600,
+        "bytes": 66365,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-can.2080.avif",
+        "width": 2080,
+        "bytes": 92320,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-can.800.jpg",
+        "width": 800,
+        "bytes": 46166,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-can.1600.jpg",
+        "width": 1600,
+        "bytes": 144866,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-can.jpg",
+        "width": 2080,
+        "bytes": 218571,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/pulse-key.jpg": {
+    "kind": "photo",
+    "width": 2080,
+    "height": 1388,
+    "master": "2017f680b4ae79c7c1bd3e3bfe66d202bad2e9c5c97b79d3502077397e4058bb",
+    "variants": [
+      {
+        "file": "work/ai-gallery/pulse-key.800.avif",
+        "width": 800,
+        "bytes": 30289,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-key.1600.avif",
+        "width": 1600,
+        "bytes": 76858,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-key.2080.avif",
+        "width": 2080,
+        "bytes": 108286,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-key.800.jpg",
+        "width": 800,
+        "bytes": 77894,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-key.1600.jpg",
+        "width": 1600,
+        "bytes": 223453,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-key.jpg",
+        "width": 2080,
+        "bytes": 329994,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/pulse-rain.jpg": {
+    "kind": "photo",
+    "width": 1776,
+    "height": 996,
+    "master": "8d2497cf46d1bd998613a9444c5e59416d3be8e5c46f059d27431a1f997329e9",
+    "variants": [
+      {
+        "file": "work/ai-gallery/pulse-rain.800.avif",
+        "width": 800,
+        "bytes": 35357,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-rain.1600.avif",
+        "width": 1600,
+        "bytes": 116380,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-rain.1776.avif",
+        "width": 1776,
+        "bytes": 143007,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-rain.800.jpg",
+        "width": 800,
+        "bytes": 76520,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-rain.1600.jpg",
+        "width": 1600,
+        "bytes": 254699,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-rain.jpg",
+        "width": 1776,
+        "bytes": 314783,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/pulse-takes.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1550,
+    "master": "c7dcfe69ed82683209a266cc4980d771542e52dcaec4989df67c17d7927eff25",
+    "variants": [
+      {
+        "file": "work/ai-gallery/pulse-takes.800.avif",
+        "width": 800,
+        "bytes": 214124,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-takes.1200.avif",
+        "width": 1200,
+        "bytes": 464557,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/pulse-takes.800.jpg",
+        "width": 800,
+        "bytes": 385015,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/pulse-takes.jpg",
+        "width": 1200,
+        "bytes": 614230,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/rose.jpg": {
+    "kind": "photo",
+    "width": 1685,
+    "height": 1004,
+    "master": "6a4081c0c2b5df95df1f3adb79fe0037426e1e60274182bf2d949f097e870941",
+    "variants": [
+      {
+        "file": "work/ai-gallery/rose.800.avif",
+        "width": 800,
+        "bytes": 18609,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/rose.1600.avif",
+        "width": 1600,
+        "bytes": 58215,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/rose.1685.avif",
+        "width": 1685,
+        "bytes": 68185,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/rose.800.jpg",
+        "width": 800,
+        "bytes": 45087,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/rose.1600.jpg",
+        "width": 1600,
+        "bytes": 164403,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/rose.jpg",
+        "width": 1685,
+        "bytes": 204050,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/soldier.jpg": {
+    "kind": "photo",
+    "width": 1134,
+    "height": 636,
+    "master": "7c8e48ffcc5f2b2390c657f7192d33a20775fdd797580e9f64976e55fef89597",
+    "variants": [
+      {
+        "file": "work/ai-gallery/soldier.800.avif",
+        "width": 800,
+        "bytes": 22082,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/soldier.1134.avif",
+        "width": 1134,
+        "bytes": 35439,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/soldier.800.jpg",
+        "width": 800,
+        "bytes": 50205,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/soldier.jpg",
+        "width": 1134,
+        "bytes": 85790,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-1.jpg": {
+    "kind": "photo",
+    "width": 997,
+    "height": 996,
+    "master": "6074a86430ab7d74b381ccd7114027f16875115ed458109980797722bc44272f",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-1.800.avif",
+        "width": 800,
+        "bytes": 22525,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-1.997.avif",
+        "width": 997,
+        "bytes": 27456,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-1.800.jpg",
+        "width": 800,
+        "bytes": 62456,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-1.jpg",
+        "width": 997,
+        "bytes": 83288,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-2.jpg": {
+    "kind": "photo",
+    "width": 997,
+    "height": 996,
+    "master": "e7733f0f2d40dbfc69eabb1e1dfdf58d2310a86f1672f592610de06189862312",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-2.800.avif",
+        "width": 800,
+        "bytes": 31216,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-2.997.avif",
+        "width": 997,
+        "bytes": 38790,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-2.800.jpg",
+        "width": 800,
+        "bytes": 83631,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-2.jpg",
+        "width": 997,
+        "bytes": 112982,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-3.jpg": {
+    "kind": "photo",
+    "width": 997,
+    "height": 996,
+    "master": "3c5fbdf28df9bd6b7f5c113afb6383bfc048f3d9d3ad688760bb9bdd14e28eb1",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-3.800.avif",
+        "width": 800,
+        "bytes": 21221,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-3.997.avif",
+        "width": 997,
+        "bytes": 25281,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-3.800.jpg",
+        "width": 800,
+        "bytes": 60474,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-3.jpg",
+        "width": 997,
+        "bytes": 80689,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-4.jpg": {
+    "kind": "photo",
+    "width": 995,
+    "height": 994,
+    "master": "1d5aea1c963264cb499a4e7a583dce87acbb33667b6d05a0e64ed9e99b0c64f5",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-4.800.avif",
+        "width": 800,
+        "bytes": 27649,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-4.995.avif",
+        "width": 995,
+        "bytes": 35147,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-4.800.jpg",
+        "width": 800,
+        "bytes": 76614,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-4.jpg",
+        "width": 995,
+        "bytes": 104522,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-5.jpg": {
+    "kind": "photo",
+    "width": 995,
+    "height": 994,
+    "master": "fa056dcc31ace55ae754068cdc89a8eee839a9b7bf44c89ddccae1d313d14edd",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-5.800.avif",
+        "width": 800,
+        "bytes": 32034,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-5.995.avif",
+        "width": 995,
+        "bytes": 41799,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-5.800.jpg",
+        "width": 800,
+        "bytes": 83764,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-5.jpg",
+        "width": 995,
+        "bytes": 115855,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-6.jpg": {
+    "kind": "photo",
+    "width": 1200,
+    "height": 1500,
+    "master": "5365bcb62ea13aa5a80313221552e582e108ac94415f6dae6c6277e6eb0ecf96",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-6.800.avif",
+        "width": 800,
+        "bytes": 42295,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-6.1200.avif",
+        "width": 1200,
+        "bytes": 69145,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-6.800.jpg",
+        "width": 800,
+        "bytes": 109882,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-6.jpg",
+        "width": 1200,
+        "bytes": 197178,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-7.jpg": {
+    "kind": "photo",
+    "width": 995,
+    "height": 994,
+    "master": "f54b2ed4f0a86cf336c1d80c048b4d5acc07d104840f998a65284c134cc65be6",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-7.800.avif",
+        "width": 800,
+        "bytes": 26841,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-7.995.avif",
+        "width": 995,
+        "bytes": 33284,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-7.800.jpg",
+        "width": 800,
+        "bytes": 75549,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-7.jpg",
+        "width": 995,
+        "bytes": 101529,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-8.jpg": {
+    "kind": "photo",
+    "width": 995,
+    "height": 994,
+    "master": "23d09b4dbd86bdf42c96b6230a785cff3e3fc587934704170d48e786610b6fc6",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-8.800.avif",
+        "width": 800,
+        "bytes": 30092,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-8.995.avif",
+        "width": 995,
+        "bytes": 37456,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-8.800.jpg",
+        "width": 800,
+        "bytes": 80356,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-8.jpg",
+        "width": 995,
+        "bytes": 107503,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/spartan-9.jpg": {
+    "kind": "photo",
+    "width": 995,
+    "height": 994,
+    "master": "d150488575f0c5af3aa4a86176ed328e8fa73a8bfc1820a978db154ef107d3a9",
+    "variants": [
+      {
+        "file": "work/ai-gallery/spartan-9.800.avif",
+        "width": 800,
+        "bytes": 31864,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-9.995.avif",
+        "width": 995,
+        "bytes": 39514,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/spartan-9.800.jpg",
+        "width": 800,
+        "bytes": 84015,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/spartan-9.jpg",
+        "width": 995,
+        "bytes": 113424,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-01.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "ba7e05f66217bde5cee48a4a7ad045a90d8624f6f36774212d1073c9d24b859a",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-01.800.avif",
+        "width": 800,
+        "bytes": 38516,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-01.1030.avif",
+        "width": 1030,
+        "bytes": 65367,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-01.800.jpg",
+        "width": 800,
+        "bytes": 74656,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-01.jpg",
+        "width": 1030,
+        "bytes": 127715,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-02.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "b66b407b507c58a153c4d6a1dccf7736e3a0c6bdfdfad77035717631b07a448d",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-02.800.avif",
+        "width": 800,
+        "bytes": 22855,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-02.1030.avif",
+        "width": 1030,
+        "bytes": 36641,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-02.800.jpg",
+        "width": 800,
+        "bytes": 51477,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-02.jpg",
+        "width": 1030,
+        "bytes": 83654,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-03.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "35cb1e70fbdd4385c817fb2380d42e8057e402f239a156a9d8bebadad1925e7f",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-03.800.avif",
+        "width": 800,
+        "bytes": 25808,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-03.1030.avif",
+        "width": 1030,
+        "bytes": 48947,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-03.800.jpg",
+        "width": 800,
+        "bytes": 59653,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-03.jpg",
+        "width": 1030,
+        "bytes": 113295,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-04.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "a890fac81e5e7798948a7448c362e9e39b8bbfb15dd8905df4ad3bde66564a01",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-04.800.avif",
+        "width": 800,
+        "bytes": 39929,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-04.1030.avif",
+        "width": 1030,
+        "bytes": 70611,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-04.800.jpg",
+        "width": 800,
+        "bytes": 78809,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-04.jpg",
+        "width": 1030,
+        "bytes": 141949,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-05.jpg": {
+    "kind": "photo",
+    "width": 1028,
+    "height": 550,
+    "master": "e700c1ff2edf1032d549922a406f72fa847efc5f25964f2127db2558d478118e",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-05.800.avif",
+        "width": 800,
+        "bytes": 30760,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-05.1028.avif",
+        "width": 1028,
+        "bytes": 49696,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-05.800.jpg",
+        "width": 800,
+        "bytes": 61155,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-05.jpg",
+        "width": 1028,
+        "bytes": 104220,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-06.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "844fe33e516c9c07385f94dbc9aa84f9fbb7a52f1bc14bd91b20236521463533",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-06.800.avif",
+        "width": 800,
+        "bytes": 30631,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-06.1030.avif",
+        "width": 1030,
+        "bytes": 50221,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-06.800.jpg",
+        "width": 800,
+        "bytes": 66693,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-06.jpg",
+        "width": 1030,
+        "bytes": 112574,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-07.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "f5657e7ca5234cad78fb37109d3c2834cb5ca7fe6d7808d71375533f0726e5e4",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-07.800.avif",
+        "width": 800,
+        "bytes": 53407,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-07.1030.avif",
+        "width": 1030,
+        "bytes": 88988,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-07.800.jpg",
+        "width": 800,
+        "bytes": 101817,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-07.jpg",
+        "width": 1030,
+        "bytes": 173235,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-08.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "b2b45d856b2262b6b37481b7f4a576d858d163fb851a23ff394d9292b263a5d0",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-08.800.avif",
+        "width": 800,
+        "bytes": 23704,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-08.1030.avif",
+        "width": 1030,
+        "bytes": 38637,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-08.800.jpg",
+        "width": 800,
+        "bytes": 51597,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-08.jpg",
+        "width": 1030,
+        "bytes": 87749,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-09.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "69ff9f0e324b0e14857e3f3e67104fc6be83f05408bac8154d01ed39666cbdef",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-09.800.avif",
+        "width": 800,
+        "bytes": 33908,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-09.1030.avif",
+        "width": 1030,
+        "bytes": 55285,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-09.800.jpg",
+        "width": 800,
+        "bytes": 72003,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-09.jpg",
+        "width": 1030,
+        "bytes": 119542,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-10.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "3366ab46ae0a86c9140f405d60d1756760e90ad6697204729023cf406d9417df",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-10.800.avif",
+        "width": 800,
+        "bytes": 23698,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-10.1030.avif",
+        "width": 1030,
+        "bytes": 38022,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-10.800.jpg",
+        "width": 800,
+        "bytes": 53170,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-10.jpg",
+        "width": 1030,
+        "bytes": 89446,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-11.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "512ccd48e3ce89267949c298cbf91683743ebf2e50a1dec4b0ba8973e2f323e3",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-11.800.avif",
+        "width": 800,
+        "bytes": 29430,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-11.1030.avif",
+        "width": 1030,
+        "bytes": 48281,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-11.800.jpg",
+        "width": 800,
+        "bytes": 58763,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-11.jpg",
+        "width": 1030,
+        "bytes": 100181,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/story-12.jpg": {
+    "kind": "photo",
+    "width": 1030,
+    "height": 578,
+    "master": "b365b0261fb3ba37541c22b432acdbe272d79bea9f27c88616fb5b94192d82fa",
+    "variants": [
+      {
+        "file": "work/ai-gallery/story-12.800.avif",
+        "width": 800,
+        "bytes": 34199,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-12.1030.avif",
+        "width": 1030,
+        "bytes": 60074,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/story-12.800.jpg",
+        "width": 800,
+        "bytes": 63433,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/story-12.jpg",
+        "width": 1030,
+        "bytes": 113020,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/wall.jpg": {
+    "kind": "photo",
+    "width": 960,
+    "height": 2240,
+    "master": "c805ca08664ad5d7995e828eef7586a831fef881288a8d4fdc11f7e8b31f6ddf",
+    "variants": [
+      {
+        "file": "work/ai-gallery/wall.800.avif",
+        "width": 800,
+        "bytes": 14520,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/wall.960.avif",
+        "width": 960,
+        "bytes": 20231,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/wall.800.jpg",
+        "width": 800,
+        "bytes": 57635,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/wall.jpg",
+        "width": 960,
+        "bytes": 86265,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/warrior.jpg": {
+    "kind": "photo",
+    "width": 1132,
+    "height": 634,
+    "master": "56a56ca521f70dfe63d721d261f355921496f1bb88f90e98a6049060c6eeb2f3",
+    "variants": [
+      {
+        "file": "work/ai-gallery/warrior.800.avif",
+        "width": 800,
+        "bytes": 25964,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/warrior.1132.avif",
+        "width": 1132,
+        "bytes": 49157,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/ai-gallery/warrior.800.jpg",
+        "width": 800,
+        "bytes": 57977,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/ai-gallery/warrior.jpg",
+        "width": 1132,
+        "bytes": 115866,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/ai-gallery/window.mp4": {
+    "kind": "video",
+    "width": 1376,
+    "height": 864,
+    "duration": 9.68,
+    "audio": false,
+    "master": "0efb52ff51faeba340fa94139a7439918bf60abf73b14de40582a2f056a7941e",
+    "posterAt": 2.5,
+    "variants": [
+      {
+        "file": "work/ai-gallery/window.av1.mp4",
+        "bytes": 901390,
+        "type": "video/mp4; codecs=\"av01.0.08M.08\""
+      },
+      {
+        "file": "work/ai-gallery/window.mp4",
+        "bytes": 2218856,
+        "type": "video/mp4; codecs=\"avc1.640028\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "work/ai-gallery/window.jpg",
+        "bytes": 113696
+      },
+      "avif": {
+        "file": "work/ai-gallery/window.avif",
+        "bytes": 37780
+      }
+    }
+  },
   "work/bilbo/clouds.png": {
     "kind": "photo",
     "width": 800,
@@ -4817,6 +6082,38 @@
         "file": "work/vessel/wall.jpg",
         "width": 1920,
         "bytes": 384568,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/vimeo-1090441541.jpg": {
+    "kind": "photo",
+    "width": 1280,
+    "height": 720,
+    "master": "711ea283f2b9998b20544a4f53eb3f5b2045bdc2615e0ab730bc4eab91c53a24",
+    "variants": [
+      {
+        "file": "work/vimeo-1090441541.800.avif",
+        "width": 800,
+        "bytes": 11274,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vimeo-1090441541.1280.avif",
+        "width": 1280,
+        "bytes": 17841,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/vimeo-1090441541.800.jpg",
+        "width": 800,
+        "bytes": 36098,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/vimeo-1090441541.jpg",
+        "width": 1280,
+        "bytes": 63359,
         "type": "image/jpeg"
       }
     ]

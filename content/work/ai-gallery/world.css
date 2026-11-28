@@ -1,0 +1,219 @@
+/* AI gallery: hold the look.
+   A gallery in rooms. Each room takes the colours of the series it holds: the pale painted wall of the Midjourney series,
+   Pulse Up's own green, the black of the Interstellar frames, the sand of the toy dioramas, the black of WAYLAY's symbol.
+   What never changes is the frame: one centred axis, Bebas Neue for the room titles, JetBrains Mono for every word
+   (the Readymag page's own pair), tight gutters between the works. Spec: world.md. */
+
+@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Gallery Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#ffffff;--ink:#000000;--mk:#666666;--line:#e2e2e2;--bar:rgba(255,255,255,.92); /* the header: a white gallery sign over every room */
+  --mono:"Gallery Mono","JetBrains Mono",ui-monospace,monospace; /* the frame's own mono token: captions, the graph */
+  --bebas:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  /* the rooms, sampled from the works */
+  --wall:#e9ebee;   /* under the painted wash (wall.jpg covers it) */
+  --navy:#14202b;   /* the series' darkest blue (03, 09): ink on the wash, 10:1 on its darkest stroke */
+  --paint:#be3945;  /* the series' one red (03, 04, 07, 09): the title's accent, large only */
+  --slate:#3f505c;  /* labels on the wash */
+  --pulse:#36a431;  /* Pulse Up green: the ground of the can's packshot, exactly (12.png is flat #36a431) */
+  --leaf:#1d5e1a;   /* the Machine lane, on the white card */
+  --sepia:#eadfcf;  /* the light of the Interstellar frames (16, 19): ink on black, 16:1 */
+  --rose:#da4453;   /* the petals, lifted to read on black */
+  --dust:#b8a68f;   /* labels on black, 8.9:1 */
+  --sand:#f3eee9;   /* the dioramas' studio white (28, 29) */
+  --clay:#2b1b14;   /* ink on sand, 14:1 */
+  --crest:#b5361a;  /* the crests' red: accent, 5.2:1 */
+  --umber:#6e5a50;  /* labels on sand, 5.6:1 */
+  --ash:#a6a6a6;    /* labels on black, 8.6:1 */
+  /* the frame that holds */
+  --pad:clamp(16px,5vw,96px);
+  --wrap:clamp(1320px,70vw,1760px); /* the axis widens with big screens, as Readymag's column did */
+  --gut:clamp(6px,.7vw,12px);         /* between works: Readymag's 10 px at 1440 */
+  --space:clamp(96px,12vw,208px);     /* a room's top and bottom */
+  --gap:clamp(32px,4.4vw,72px);       /* between blocks inside a room */
+  --body:clamp(16px,calc(.5vw + 13px),22px);
+  color-scheme:light;
+}
+html,body{background:#ffffff}
+#grain{display:none} /* nothing here was photographed: a clean gallery wall, no film grain */
+::selection{background:var(--navy);color:#ffffff}
+
+/* ---------- the frame: every room is a full-bleed band with one centred 12-column axis ---------- */
+.page{max-width:none;margin:0;padding:0;container-type:inline-size;font-family:var(--mono)}
+.page .mk,.page .hr{display:none} /* the Markdown syntax is hidden: a gallery wall carries no marks */
+.s{--side:max(var(--pad),calc((100cqw - var(--wrap)) / 2));--cw:calc(100cqw - 2 * var(--side));
+  position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);
+  padding:var(--space) var(--side);overflow-x:clip;background:var(--bg);color:var(--ink-r);text-align:center}
+.s > *{grid-column:1/-1;min-width:0;margin:0}
+
+/* ---------- type: Bebas for the room titles, mono for every word ---------- */
+.page h1,.page h2,.page .punch{font-family:var(--bebas);font-weight:400;font-synthesis:none;text-transform:uppercase;letter-spacing:.01em;
+  line-height:.86;color:var(--ink-r);max-width:none;justify-self:center;text-align:center;overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:balance}
+.page :is(h1,h2,.punch) strong{font-weight:400;color:var(--acc)}
+.page .punch mark{background:none;color:inherit}
+.page h1{font-size:min(26vw,120px)}   /* phones: HOLD / THE LOOK. (3.33 em) */
+.page h1 strong{display:block}
+.page h2{font-size:21vw}              /* phones: ONE SYMBOL. (3.99 em) on one line from 360 px */
+@media (min-width:700px){
+  .page h1{font-size:clamp(105px,15vw,264px)} /* one line: 4.78 em, 1262 px at most, inside the 1320 px axis */
+  .page h1 strong{display:inline}
+  .page h2{font-size:clamp(80px,9vw,176px)}
+}
+.page p,.page blockquote{font:400 var(--body)/1.6 var(--mono);letter-spacing:0;color:var(--ink-r);max-width:52ch;justify-self:center;text-align:center;overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:pretty}
+.page h2 + p{margin-top:clamp(20px,2.4vw,36px)}
+.page a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em}
+.page a:hover{color:var(--acc)}
+.s :focus-visible{outline:2px solid var(--ink-r);outline-offset:3px}
+
+/* ---------- works: no frames, square corners; a label only under the pieces that hang alone ---------- */
+.page figure{display:flex;flex-direction:column;position:relative}
+.page figure.narrow{max-width:none}
+.page img,.page figure video{background:transparent}
+.page figcaption{display:none}
+.page figure:is([data-m=pulse-key],[data-m=vimeo-1090441541],[data-m=rose],[data-m=astronaut],[data-m=cube],[data-m=window]) figcaption{
+  display:block;order:2;font-size:0;line-height:0;margin:14px auto 0;max-width:min(640px,100%);padding:0 4px;text-align:center;overflow-wrap:normal}
+.page figcaption .alt{font:400 13px/1.55 var(--mono);color:var(--sub);letter-spacing:0}
+@media (min-width:900px){.page figcaption .alt{font-size:14px}}
+/* full bleed, up to each work's own width (the hero and the rose are never blown up past their file) */
+.page figure:is([data-m=hero],[data-m=rose],[data-m=window]){--bw:min(100cqw,var(--max));width:var(--bw);max-width:none;margin-inline:calc((var(--cw) - var(--bw)) / 2)}
+figure[data-m=hero]{--max:1920px;--sizes:"(min-width:1920px) 1920px, 100vw"}
+figure[data-m=rose]{--max:1685px}
+figure[data-m=window]{--max:1376px}
+
+/* ---------- 1. the intro: the painted series, on its own painted wall ---------- */
+.s[data-s=intro]{--bg:var(--wall);--ink-r:var(--navy);--acc:var(--paint);--sub:var(--slate);padding-top:clamp(56px,8vw,128px)}
+.s[data-s=intro] h1{margin-bottom:.3em}
+.s[data-s=intro] blockquote{font-size:clamp(17px,calc(.55vw + 13px),22px);max-width:46ch;margin-bottom:var(--gap)}
+.s[data-s=intro] figure[data-m=hero] + p{margin-top:var(--gap)}
+.s[data-s=intro] p + p{margin-top:1em}
+.s[data-s=intro] figure:is([data-m=soldier],[data-m=horns],[data-m=warrior],[data-m=dancer],[data-m=dog]){margin-bottom:var(--gut)}
+.s[data-s=intro] figure[data-m=soldier]{margin-top:var(--gap)}
+@media (min-width:900px){
+  .s[data-s=intro] figure:is([data-m=soldier],[data-m=horns],[data-m=warrior],[data-m=dancer]){grid-column:span 6}
+  .s[data-s=intro] figure[data-m=horns]{margin-top:var(--gap)}
+}
+figure[data-m=soldier]{--sizes:"(min-width:2520px) 880px, (min-width:900px) 48vw, 100vw"}
+figure[data-m=horns]{--sizes:"(min-width:2520px) 880px, (min-width:900px) 48vw, 100vw"}
+figure[data-m=warrior]{--sizes:"(min-width:2520px) 880px, (min-width:900px) 48vw, 100vw"}
+figure[data-m=dancer]{--sizes:"(min-width:2520px) 880px, (min-width:900px) 48vw, 100vw"}
+figure[data-m=dog]{--sizes:"(min-width:2520px) 1760px, 94vw"}
+/* the wall: one more frame of the series, washed out, behind the whole room (Readymag's backdrop) */
+.s[data-s=intro] figure[data-m=wall]{position:absolute;inset:0;grid-area:auto;z-index:-1;pointer-events:none;overflow:hidden}
+.s[data-s=intro] figure[data-m=wall] :is(picture,img){width:100%;height:100%}
+.s[data-s=intro] figure[data-m=wall] img{object-fit:cover;object-position:50% 18%}
+figure[data-m=wall]{--sizes:"100vw"}
+
+/* ---------- 2. one brand: Pulse Up's own green ---------- */
+.s[data-s=one-brand]{--bg:var(--pulse);--ink-r:#000000;--acc:#ffffff;--sub:#000000}
+.s[data-s=one-brand] figure[data-m=pulse-key]{margin-top:var(--gap)}
+.s[data-s=one-brand] figure[data-m=pulse-rain]{margin-top:var(--gap)}
+.s[data-s=one-brand] figure[data-m=pulse-can]{width:100cqw;max-width:none;margin:0 0 0 calc(-1 * var(--side))}
+/* the packshot's ground is the room's green: feathered so the can floats in the room */
+.s[data-s=one-brand] figure[data-m=pulse-can] picture{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+.s[data-s=one-brand] figure[data-m=pulse-can] + p{margin-top:var(--gap)}
+.s[data-s=one-brand] figure[data-m=vimeo-1090441541]{margin-top:var(--gap)}
+.s[data-s=one-brand] .embed{background:#0b3d0a}
+.s[data-s=one-brand] .embed .play{background:#000000;color:#ffffff}
+.s[data-s=one-brand] .embed:is(:hover,:focus-visible) .play{background:#ffffff;color:#000000}
+@media (min-width:900px){
+  .s[data-s=one-brand] figure[data-m=pulse-key]{grid-column:2/12}
+  .s[data-s=one-brand] figure[data-m=pulse-rain]{grid-column:1/7;align-self:center}
+  .s[data-s=one-brand] figure[data-m=pulse-can]{grid-column:7/13;align-self:center;width:auto;margin:var(--gap) calc(-1 * var(--side)) 0 0}
+  .s[data-s=one-brand] figure[data-m=vimeo-1090441541]{grid-column:2/12}
+}
+figure[data-m=pulse-key]{--sizes:"(min-width:2520px) 1470px, (min-width:900px) 84vw, 100vw"}
+figure[data-m=pulse-rain]{--sizes:"(min-width:2520px) 880px, (min-width:900px) 50vw, 100vw"}
+figure[data-m=pulse-can]{--sizes:"(min-width:900px) 56vw, 100vw"}
+figure[data-m=vimeo-1090441541]{--sizes:"(min-width:2520px) 1470px, (min-width:900px) 84vw, 100vw"}
+/* the logic graph, pinned on a white card */
+.s[data-s=one-brand] .code.logic{justify-self:center;width:min(100%,640px);margin:var(--gap) 0;padding:clamp(16px,2.4vw,36px);background:#ffffff;text-align:left}
+.s[data-s=one-brand] .code.logic .fence{display:none}
+@media (max-width:599.98px){.s[data-s=one-brand] .code.logic{width:auto;margin-inline:calc(-1 * var(--side) + 6px);padding:14px 10px}} /* phones: the card runs nearly edge to edge so the graph's text stays above 13 px */
+.s[data-s=one-brand] .graph{margin:0;--g-me:#000000;--g-m:var(--leaf);--g-lane:#6e6e6e;--g-w:1.6;
+  --g-a0:var(--pulse);--g-a1:#c9c11f;--g-a2:#c0201e;--g-a3:#82a617;--g-a4:var(--pulse);--g-a5:#000000}
+/* the board and the sheet of takes, side by side at the board's height */
+.s[data-s=one-brand] figure[data-m=pulse-board]{margin-top:var(--gap)}
+.s[data-s=one-brand] figure[data-m=pulse-takes]{margin-top:var(--gut)}
+@media (min-width:900px){
+  .s[data-s=one-brand] figure[data-m=pulse-board]{grid-column:1/8}
+  .s[data-s=one-brand] figure[data-m=pulse-takes]{grid-column:8/13;margin-top:var(--gap);overflow:hidden}
+  .s[data-s=one-brand] figure[data-m=pulse-takes] picture{position:absolute;inset:0}
+  .s[data-s=one-brand] figure[data-m=pulse-takes] img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+}
+figure[data-m=pulse-board]{--sizes:"(min-width:2520px) 1030px, (min-width:900px) 58vw, 100vw"}
+figure[data-m=pulse-takes]{--sizes:"(min-width:2520px) 735px, (min-width:900px) 42vw, 100vw"}
+
+/* ---------- 3. one story: the Interstellar frames, in the dark, read as a storyboard ---------- */
+.s[data-s=one-story]{--bg:#000000;--ink-r:var(--sepia);--acc:var(--rose);--sub:var(--dust);counter-reset:panel}
+.s[data-s=one-story] figure[data-m=rose]{margin:var(--gap) 0}
+.s[data-s=one-story] figure[data-m^=story-]{grid-column:span 6;margin-bottom:var(--gut);counter-increment:panel}
+.s[data-s=one-story] figure[data-m^=story-] img{aspect-ratio:16/9;object-fit:cover}
+.s[data-s=one-story] figure[data-m^=story-]::after{content:counter(panel,decimal-leading-zero);content:counter(panel,decimal-leading-zero) / "";
+  position:absolute;left:8px;bottom:7px;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--sepia);text-shadow:0 0 4px #000,0 0 10px #000;pointer-events:none}
+.s[data-s=one-story] figure[data-m=story-06] + p{margin:calc(var(--gap) - var(--gut)) 0 var(--gap);max-width:40ch;color:var(--sepia)}
+@media (min-width:900px){.s[data-s=one-story] figure[data-m^=story-]{grid-column:span 4}}
+figure[data-m^=story-]{--sizes:"(min-width:2520px) 590px, (min-width:900px) 33vw, 50vw"}
+
+/* ---------- 4. one figure: the dioramas' sand; nine takes as a contact sheet, then one astronaut ---------- */
+.s[data-s=one-figure]{--bg:var(--sand);--ink-r:var(--clay);--acc:var(--crest);--sub:var(--umber);
+  --cell:min(clamp(340px,24vw,440px),calc((var(--cw) - 4 * var(--gut)) / 3));grid-template-columns:minmax(0,1fr) repeat(3,var(--cell)) minmax(0,1fr)}
+.s[data-s=one-figure] figure[data-m^=spartan-]{margin-bottom:var(--gut)}
+.s[data-s=one-figure] figure:is([data-m=spartan-1],[data-m=spartan-4],[data-m=spartan-7]){grid-column:2}
+.s[data-s=one-figure] figure:is([data-m=spartan-2],[data-m=spartan-5],[data-m=spartan-8]){grid-column:3}
+.s[data-s=one-figure] figure:is([data-m=spartan-3],[data-m=spartan-6],[data-m=spartan-9]){grid-column:4}
+.s[data-s=one-figure] figure:is([data-m=spartan-1],[data-m=spartan-2],[data-m=spartan-3]){margin-top:var(--gap)}
+.s[data-s=one-figure] figure[data-m^=spartan-] img{aspect-ratio:4/5;object-fit:cover}
+.s[data-s=one-figure] figure[data-m=spartan-9] + p{margin-top:var(--gap)}
+.s[data-s=one-figure] figure[data-m=astronaut]{justify-self:center;width:min(100%,clamp(640px,34vw,880px));margin-top:var(--gap)}
+figure[data-m^=spartan-]{--sizes:"(min-width:1400px) 440px, 32vw"}
+
+/* ---------- 5. one symbol: black; the cube in a white band, then the symbol alone in the dark ---------- */
+.s[data-s=one-symbol]{--bg:#000000;--ink-r:#ffffff;--acc:#ffffff;--sub:var(--ash);padding-bottom:clamp(48px,6vw,96px)}
+.s[data-s=one-symbol] h2{color:var(--ash)}
+.s[data-s=one-symbol] figure[data-m=cube]{width:100cqw;max-width:none;margin:var(--gap) 0 0 calc(-1 * var(--side));padding:clamp(24px,4vw,64px) var(--pad);background:#ffffff;--sub:#555555}
+.s[data-s=one-symbol] figure[data-m=cube] .frame,.s[data-s=one-symbol] figure[data-m=cube] > video{display:block;width:min(100%,76svh,880px);margin:0 auto}
+.s[data-s=one-symbol] figure[data-m=window]{margin-top:clamp(40px,6vw,96px)}
+.s[data-s=one-symbol] figure[data-m=window] :is(.frame,video){-webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 88%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 88%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.s[data-s=one-symbol] .punch{font-size:15vw;line-height:.88;color:var(--ash);max-width:7.2em;margin:var(--gap) 0 0} /* EVERYTHING CHANGES / BUT THE SHAPE. */
+@media (min-width:700px){.s[data-s=one-symbol] .punch{font-size:clamp(64px,7.4vw,148px)}}
+.s[data-s=one-symbol] .hr{display:block;margin:var(--space) 0 18px;font:400 13px/1 var(--mono);color:#6e6e6e}
+.s[data-s=one-symbol] .hr + p{font-size:13px;line-height:1.6;color:var(--ash)}
+.s[data-s=one-symbol] a{color:#ffffff}
+.s[data-s=one-symbol] a:hover{color:var(--ash)}
+
+/* ---------- status line: on the last room's black ---------- */
+.status{max-width:none;margin:0;padding:8px var(--pad) 72px;justify-content:center;background:#000000;color:#8c8c8c}
+.status b,.status a{color:#ffffff}
+
+/* ---------- motion: the loose prints straighten into the hang; the can turns as it passes ---------- */
+@keyframes straighten{from{transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg))}to{transform:none}}
+@keyframes develop{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes turn{from{transform:translateY(10%) rotate(-9deg)}to{transform:translateY(-6%) rotate(5deg)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .s[data-s=intro] figure:is([data-m=soldier],[data-m=horns],[data-m=warrior],[data-m=dancer],[data-m=dog]),
+    .s[data-s=one-figure] figure[data-m^=spartan-]{animation:straighten linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+    .s[data-s=one-story] figure[data-m^=story-]{animation:develop linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    .s[data-s=one-brand] figure[data-m=pulse-can] picture{animation:turn linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  }
+}
+figure[data-m=soldier]{--x:-7%;--y:12%;--r:-5deg}
+figure[data-m=horns]{--x:6%;--y:18%;--r:4deg}
+figure[data-m=warrior]{--x:-5%;--y:10%;--r:3deg}
+figure[data-m=dancer]{--x:7%;--y:14%;--r:-4deg}
+figure[data-m=dog]{--x:0%;--y:8%;--r:-2deg}
+figure[data-m=spartan-1]{--x:-10%;--y:14%;--r:-6deg}
+figure[data-m=spartan-2]{--x:2%;--y:20%;--r:3deg}
+figure[data-m=spartan-3]{--x:10%;--y:12%;--r:7deg}
+figure[data-m=spartan-4]{--x:-8%;--y:16%;--r:5deg}
+figure[data-m=spartan-5]{--x:0%;--y:10%;--r:-4deg}
+figure[data-m=spartan-6]{--x:9%;--y:18%;--r:-7deg}
+figure[data-m=spartan-7]{--x:-9%;--y:12%;--r:-3deg}
+figure[data-m=spartan-8]{--x:3%;--y:16%;--r:6deg}
+figure[data-m=spartan-9]{--x:8%;--y:10%;--r:-5deg}
+
+/* review fix 1: while a picture loads, its cell shows in the room's own shade, so a slow phone sees the hang's frames, never holes (built capture 390-09) */
+.s[data-s=intro] figure:is([data-m=hero],[data-m=soldier],[data-m=horns],[data-m=warrior],[data-m=dancer],[data-m=dog]) img{background:#d9dde2}
+.s[data-s=one-story] figure:is([data-m=rose],[data-m^=story-]) img{background:#161310}
+.s[data-s=one-figure] figure[data-m^=spartan-] img{background:#e7ded5}
