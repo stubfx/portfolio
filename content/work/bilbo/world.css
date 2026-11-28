@@ -232,3 +232,11 @@ figure:is([data-m=key-visual],[data-m=clouds],[data-m=need],[data-m=concept],[da
 .page .punch{font-size:min(clamp(44px,7.4vw,140px),calc((100vw - 2 * var(--g)) / 7.6))}
 /* 2. the screen rows are drawn 150 to 330vw wide: their pictures ask for that much, so the browser loads a file that stays sharp */
 figure[data-m^=screens-]{--sizes:"(min-width:1700px) 150vw, (min-width:900px) 172vw, (min-width:600px) 230vw, 330vw"}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix 1: the wireframes keep their place while they load. On desktop the figure centres its picture, so the picture shrank to
+   its content and the image's width:100% resolved against nothing: the sheet sat at 0 px until its file arrived, then the page grew
+   by about 940 px at 1440 (8974 to 9644) and everything below it jumped. Full column width is what it settles at anyway */
+@media (min-width:900px){
+  .s[data-s=wireframes-first] figure[data-m=wireframes] picture{width:100%}
+}

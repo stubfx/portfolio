@@ -293,3 +293,14 @@ figure:is([data-m^=bay-],[data-m^=exam-]) .alt::before{content:counter(step,deci
 @media (prefers-reduced-motion:no-preference){
   .s:is([data-s=the-bay],[data-s=the-exam]){--rowh:clamp(40px,calc((100svh - var(--barh) - 96px) / 9),52px)}
 }}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix 1: the Layers panel lets go in one piece, with its canvas. Each row's margin-bottom is what makes all the sticky
+   rows end on the stage's bottom line, but the shared stage rule ".s:is(…) figure:not([data-m=desk]) > *{margin:var(--o,0px) 0 0}"
+   (0,3,1) beat the row's own margin-bottom (0,1,2) and set it to 0. So at the end of the bay and the exam the canvas scrolled away
+   while the rows stayed pinned and piled onto one line, 03 over 04, 01 and 02 under them, and row 09 hung alone under the header
+   after the picture had gone (1440 and up, every desktop width) */
+@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
+@media (prefers-reduced-motion:no-preference) and (min-width:900px){
+  .s:is([data-s=the-bay],[data-s=the-exam]) figure:is([data-m^=bay-],[data-m^=exam-]) figcaption{margin-bottom:calc(var(--stageh) - var(--o) - var(--rowh))}
+}}

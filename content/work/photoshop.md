@@ -58,7 +58,7 @@ A wreck in a bay, in nine steps.
 
 ## The exam
 
-The exam was one Photoshop file, 2560 by 1440 pixels. It is built from a photo of a book on a desk.
+The exam was one Photoshop file, 2560 by 1440 pixels. It was built from a photo of a book on a desk.
 
 ![An empty backdrop.](photoshop/exam-1.jpg)
 
@@ -78,7 +78,7 @@ The exam was one Photoshop file, 2560 by 1440 pixels. It is built from a photo o
 
 ![Rings around the sun. The city is finished.](photoshop/exam-9.jpg)
 
-One of its layers is called bacon. It is 30 by 16 pixels.
+Every layer is still in the file, down to one called bacon: 30 by 16 pixels.
 
 ![The finished city on a monitor in a dark room, in a mock-up.](photoshop/desk.jpg)
 

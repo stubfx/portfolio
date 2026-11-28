@@ -255,3 +255,19 @@ html,body{background:var(--nave)}
 .s[data-s=accogliere-risplendere-aiutare] .punch,
 .s[data-s=accogliere-risplendere-aiutare] figure[data-m=shine] figcaption{background:var(--gold)}
 .s[data-s=accogliere-risplendere-aiutare] figure[data-m=shine] figcaption{margin-top:0;padding-top:12px}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix 1: the lockup's name is whole by the time the lockup is fully on screen. The settle ran from entry 35% to cover 48%,
+   so a stop with the lockup in the lower half of the screen left the name at a third of its ink on phones (about three quarters at 1440)
+   and the grid half drawn. Same order as before, the grid draws, then the lockup settles, both done at entry 100% */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .s[data-s=the-arch] figure[data-m=grid] img{animation-range:entry 0% entry 60%}
+  .s[data-s=the-arch] figure[data-m=lockup] img{animation-range:entry 50% entry 100%}
+}}
+/* sweep fix 2: the plate and the facade keep their shape while they load. "aspect-ratio:auto" dropped the ratio their width and
+   height give them, so on desktop each sat at 0 px tall until its file arrived and then pushed the page down (the page grows
+   from 10892 to 12237 px at 1440) */
+@media (min-width:900px){
+  .s[data-s=on-the-door] figure img{aspect-ratio:auto 1630/904}
+  .s[data-s=out-into-rome] figure[data-m=facade] img{aspect-ratio:auto 2400/908}
+}

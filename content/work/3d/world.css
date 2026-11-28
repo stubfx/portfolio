@@ -201,3 +201,18 @@ html,body{background:#000}
 @keyframes light-up{0%,30%{filter:brightness(.1)}100%{filter:brightness(1)}}
 /* review fix 2: the lives' lit floor ends in a faint line (#0a0a0a on #000): dissolve its top and bottom into the room */
 .s[data-s=light] figure[data-m=lives]{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 78%,transparent)}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix 1: "Light." is lit by the time it is fully on screen. Its glow ran from entry 20% to cover 45%, so for about 300 px of
+   scroll (1440 and phones) the heading sat fully on screen in dark grey, rgb(80,80,80) when it first came whole into view, about
+   2.6:1 on the black, and stayed that way wherever the scroll stopped. "Colour." had the same range: it stopped half-turned, in a
+   pink between clay and red. Both now turn while they come in and are done at entry 100% */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .s:is([data-s=colour],[data-s=light]) h2{animation-range:entry 0% entry 100%}
+}}
+/* sweep fix 2 (judgement call, pictures not text): the tiles finish turning to colour and coming out of the dark once they are fully
+   on screen, instead of at cover 50%. A gap tile at 1440 was at a quarter of its brightness when it first sat whole on screen.
+   The grey and the dark still hold for the first part of the entry (the keyframes' 40% and 30% holds are unchanged) */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .s:is([data-s=colour],[data-s=light]) figure{animation-range:entry 0% entry 100%}
+}}

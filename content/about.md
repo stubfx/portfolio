@@ -4,7 +4,7 @@
 
 Storytelling, video games and music brought me here. I blend 3D, design and art direction into things you play with, not just look at.
 
-Behind it, more than ten years of writing software. I know how the web works under the page, so what I direct can ship.
+Behind it, more than ten years of writing software, since my first game mod in 2015. I know how the web works under the page, so what I direct can ship.
 
 ## Tools
 

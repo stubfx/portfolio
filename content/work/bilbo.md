@@ -14,7 +14,7 @@ We started from the market: the main players, and the competitors already well e
 
 ## The listeners
 
-Then we asked people. Surveys and interviews gave us three personas, and the personas gave us the need, the goals and the idea.
+Then we asked people. Surveys and interviews gave us three personas, and the personas gave us the need, the concept and the idea.
 
 ![A glass shard with bubbles inside.](bilbo/need.png)
 

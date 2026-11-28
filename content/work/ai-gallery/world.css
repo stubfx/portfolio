@@ -217,3 +217,18 @@ figure[data-m=spartan-9]{--x:8%;--y:10%;--r:-5deg}
 .s[data-s=intro] figure:is([data-m=hero],[data-m=soldier],[data-m=horns],[data-m=warrior],[data-m=dancer],[data-m=dog]) img{background:#d9dde2}
 .s[data-s=one-story] figure:is([data-m=rose],[data-m^=story-]) img{background:#161310}
 .s[data-s=one-figure] figure[data-m^=spartan-] img{background:#e7ded5}
+
+/* sweep review fixes, 2026-11-28 */
+/* sweep fix 1: the rose hangs centred and full bleed, up to its own 1685 px, like the hero and the window.
+   ".s[data-s=one-story] figure[data-m=rose]{margin:var(--gap) 0}" reset its negative side margins, so it started at the side
+   padding and ran off the right edge: 72 px of it cut at 1440, 53 px at 1920, and its caption cut mid-word on phones */
+.s[data-s=one-story] figure[data-m=rose]{margin-inline:calc((var(--cw) - var(--bw)) / 2)}
+/* sweep fix 2: the prints land flush by the time they are fully on screen (they ended at cover 42%), so stopping the scroll
+   never leaves a whole frame askew and lying over its neighbour; they still arrive loose as they come in */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .s[data-s=intro] figure:is([data-m=soldier],[data-m=horns],[data-m=warrior],[data-m=dancer],[data-m=dog]),
+  .s[data-s=one-figure] figure[data-m^=spartan-]{animation-range:entry 0% entry 100%}
+}}
+/* sweep fix 3 (goes with the new closing line, content/work/ai-gallery.md line 124): the white half takes its own line at
+   every width, so phones never break between "CHANGES." and "THE" (THE WORLD / CHANGES. / THE LOOK HOLDS.) */
+.s[data-s=one-symbol] .punch strong{display:block}

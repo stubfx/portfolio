@@ -89,7 +89,7 @@ The watch is a father's promise to his daughter, carried across time.
 
 ## One **figure.**
 
-Nine takes of one toy Spartan: the same crested helmet, the same cape, the same soft studio light. The pose and the weapon change.
+Nine takes of one toy Spartan: the same crested helmet, the same soft studio light. The pose, the weapon and the colours change.
 
 ![The Spartan with a spear, on a sandstone base.](ai-gallery/spartan-1.jpg)
 
@@ -121,7 +121,7 @@ The life symbol from [WAYLAY](waylay.md), our Black Mirror brief. We kept the s
 
 ![The symbol stays put while the world around it changes: a city at night, a lake, a green field, a storm of cards, a desert eye.](ai-gallery/window.mp4)
 
-==Everything changes but **the shape.**==
+==The world changes. **The look holds.**==
 
 ---
 
