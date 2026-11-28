@@ -195,3 +195,17 @@ html,body{background:#000}
     .s:is([data-s$=-cooper],[data-s$=-murph],[data-s$=-brand]) h2{animation:credit linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
   }
 }
+
+/* review fix 1: the projector cut. Each frame holds longer, a black frame line runs above each, and the incoming
+   frame stays dark until it lands, so a cut reads as the next frame arriving, never as two frames torn together.
+   A sticky element's view timeline runs on through the whole hold, so the range is counted from entry: the frame is
+   fully in at entry 100%, and sticks (H − h + 63px) / 2 later (h, the frame's height: --fw · 9/16). It lights 12px before.
+   Only where the frame fits the window (desktop, or a phone held upright); elsewhere the frames stay lit, as before. */
+.s[data-s=storyboard] figure[data-m^=shot-]{margin-bottom:62svh;box-shadow:0 calc(-1 * clamp(20px,4svh,40px)) 0 #000}
+@media (max-width:899.98px){.s[data-s=storyboard] figure[data-m^=shot-]{margin-bottom:48svh}}
+.s[data-s=storyboard] figure[data-m^=shot-]:last-of-type{margin-bottom:0}
+@keyframes land{0%,98%{filter:brightness(.22)}100%{filter:none}}
+@media (prefers-reduced-motion:no-preference) and (min-width:900px),(prefers-reduced-motion:no-preference) and (orientation:portrait){@supports (animation-timeline:view()){
+  .s[data-s=storyboard] figure[data-m^=shot-] picture{animation:land linear both;animation-timeline:view();
+    animation-range:entry 0% entry calc(100% + (100svh - var(--fw) * 9 / 16 + 63px) / 2 - 12px)}
+}}
