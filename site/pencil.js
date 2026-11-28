@@ -59,7 +59,7 @@ if (!root.classList.contains('world') && matchMedia('(hover: hover) and (pointer
         const p = s[Math.min(b, s.length - 1)];
         const life = 1 - (now - s[a].t) / LIFE;
         if (life <= 0) continue;
-        ctx.globalAlpha = life ** 1.5;
+        ctx.globalAlpha = life ** 1.5 * p.a; // its age, and how hard the hand pressed
         ctx.lineWidth = p.w;
         ctx.beginPath();
         ctx.moveTo(...mid(a - 1));
@@ -80,14 +80,16 @@ if (!root.classList.contains('world') && matchMedia('(hover: hover) and (pointer
     // a jump or a pause starts a new line instead of a straight connector (a wheel jumps further than a hand)
     if (!prev || raw.t - prev.t > (scrolled ? 400 : 90) || Math.hypot(raw.x - prev.x, raw.y - prev.y) > (scrolled ? 900 : 160)) {
       pen = { ...raw };
-      strokes.push([{ ...pen, w: 4 }]);
+      strokes.push([{ ...pen, w: 4, a: 0.85 }]);
       return;
     }
     const k = scrolled ? 1 : STEADY; // a scrolled line is straight already: it lands right under the resting mouse
     pen.x += (raw.x - pen.x) * k;
     pen.y += (raw.y - pen.y) * k;
     const speed = Math.hypot(pen.x - prev.x, pen.y - prev.y) / Math.max(1, raw.t - prev.t);
-    s.push({ x: pen.x, y: pen.y, t: raw.t, w: prev.w + (Math.min(5.2, Math.max(2.2, 5.2 - speed)) - prev.w) * 0.35 }); // quick is thinner; the width eases
+    const ease = (v, to) => v + (to - v) * 0.35;
+    // quick is thinner and lighter (Luca: "the faster i move, the lighter the touch!"); both ease
+    s.push({ x: pen.x, y: pen.y, t: raw.t, w: ease(prev.w, Math.min(5.2, Math.max(2.2, 5.2 - speed))), a: ease(prev.a, Math.min(1, Math.max(0.25, 1.1 - 0.3 * speed))) });
   };
   const kick = () => { if (!frame) frame = requestAnimationFrame(draw); };
   addEventListener('pointermove', (e) => {

@@ -442,9 +442,29 @@ def graph(r):
 PENCIL_INK = """(() => { const c = document.querySelector('canvas.pencil'); if (!c) return null;
   const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 3; i < d.length; i += 16) s += d[i]; return s; })()"""
 
+# how hard the pencil pressed in a box: the 95th percentile of the graphite's opacity, so a thin line's soft edges don't count
+PENCIL_TOUCH = """([x0, y0, x1, y1]) => { const c = document.querySelector('canvas.pencil'); const k = c.width / innerWidth;
+  const d = c.getContext('2d').getImageData(x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k).data; const a = [];
+  for (let i = 3; i < d.length; i += 4) if (d[i]) a.push(d[i]); a.sort((m, n) => m - n); return a.length ? a[Math.floor(a.length * 0.95)] : 0; }"""
+
 
 @check
 def pencil(r):
+    # the faster the hand, the lighter the touch (Luca: "the faster i move, the lighter the touch!")
+    ctx, pg = r.page(1440, 900)
+    pg.goto(r.dist + '/', wait_until='networkidle')
+    pg.mouse.move(300, 300)
+    for k in range(40):  # slow: a few pixels every frame or so
+        pg.mouse.move(300 + k * 3, 300 + (k % 5) * 2)
+        pg.wait_for_timeout(14)
+    slow = pg.evaluate(PENCIL_TOUCH, [340, 280, 420, 330])  # past the start, where the touch has settled
+    pg.wait_for_timeout(6500)  # let it fade
+    pg.mouse.move(300, 600)
+    pg.mouse.move(1275, 610, steps=20)  # quick: about 50 px a move, a move every 20-30 ms here: about 2 px/ms, a brisk hand
+    quick = pg.evaluate(PENCIL_TOUCH, [600, 580, 1260, 630])
+    ctx.close()
+    if not slow or not quick or quick > 0.75 * slow:
+        r.fail('pencil', f'a quick stroke should press lighter than a slow one: slow {slow}, quick {quick}')
     ctx, pg = r.page(1440, 900)
     pg.goto(r.dist + '/', wait_until='networkidle')
     pg.mouse.move(700, 400)
