@@ -1380,6 +1380,454 @@
       }
     }
   },
+  "work/pieux-etablissements/construction.png": {
+    "kind": "photo",
+    "width": 1236,
+    "height": 586,
+    "master": "246d8e0c6bc7f5acc5e11604baa0d114c8ad503c7c996365f2eca8c3be3fab79",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/construction.800.webp",
+        "width": 800,
+        "bytes": 48868,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/construction.1236.webp",
+        "width": 1236,
+        "bytes": 21328,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/construction.png",
+        "width": 1236,
+        "bytes": 50517,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/pieux-etablissements/facade.jpg": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 908,
+    "master": "d0ba3e46311e6ed1b6adda3024fa67c6f8d2b4a01ecddb0ce54e2ad8cd8ee128",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/facade.800.avif",
+        "width": 800,
+        "bytes": 27032,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/facade.1600.avif",
+        "width": 1600,
+        "bytes": 97861,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/facade.2400.avif",
+        "width": 2400,
+        "bytes": 238699,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/facade.800.jpg",
+        "width": 800,
+        "bytes": 72602,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/facade.1600.jpg",
+        "width": 1600,
+        "bytes": 273758,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/facade.jpg",
+        "width": 2400,
+        "bytes": 611542,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/grid.png": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1196,
+    "master": "20eaede56643fe11984ce5aa7795a109bd4245b1153568d2f30ec52245c9fb78",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/grid.800.webp",
+        "width": 800,
+        "bytes": 72666,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/grid.1600.webp",
+        "width": 1600,
+        "bytes": 159264,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/grid.2400.webp",
+        "width": 2400,
+        "bytes": 127892,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/grid.png",
+        "width": 2400,
+        "bytes": 132935,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/pieux-etablissements/help.jpg": {
+    "kind": "photo",
+    "width": 400,
+    "height": 600,
+    "master": "2c874da7fac1f56b2a0f5453077530ad52f6601b1d0df55fd43cb23b9ddc7891",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/help.400.avif",
+        "width": 400,
+        "bytes": 3007,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/help.jpg",
+        "width": 400,
+        "bytes": 13682,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/letterpress.jpg": {
+    "kind": "photo",
+    "width": 1024,
+    "height": 1024,
+    "master": "db586e963dffaf56e5dd6f4ca663f72553422ab54df93c8b0f1976e6a7eebc8a",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/letterpress.800.avif",
+        "width": 800,
+        "bytes": 39975,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/letterpress.1024.avif",
+        "width": 1024,
+        "bytes": 110749,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/letterpress.800.jpg",
+        "width": 800,
+        "bytes": 137692,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/letterpress.jpg",
+        "width": 1024,
+        "bytes": 265360,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/lettre.jpg": {
+    "kind": "photo",
+    "width": 1023,
+    "height": 672,
+    "master": "99231af580ed75effc23fa7375713da3fc356c57f626f84745d0b6ff25dd2cbe",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/lettre.800.avif",
+        "width": 800,
+        "bytes": 53455,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/lettre.1023.avif",
+        "width": 1023,
+        "bytes": 80403,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/lettre.800.jpg",
+        "width": 800,
+        "bytes": 105900,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/lettre.jpg",
+        "width": 1023,
+        "bytes": 168098,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/lockup.png": {
+    "kind": "photo",
+    "width": 2400,
+    "height": 1196,
+    "master": "cc380dde25c177736dfe474ca6a2079360116aab4bc0220ca858b09028e2dc52",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/lockup.800.webp",
+        "width": 800,
+        "bytes": 31762,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/lockup.1600.webp",
+        "width": 1600,
+        "bytes": 65302,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/lockup.2400.webp",
+        "width": 2400,
+        "bytes": 88754,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/lockup.png",
+        "width": 2400,
+        "bytes": 197917,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/pieux-etablissements/nave.jpg": {
+    "kind": "photo",
+    "width": 2048,
+    "height": 2048,
+    "master": "2c42e11797ce62f1d0f53513319fe0f8e2bfedd86950104f139ac5229bb413f8",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/nave.800.avif",
+        "width": 800,
+        "bytes": 70953,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/nave.1600.avif",
+        "width": 1600,
+        "bytes": 195074,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/nave.2048.avif",
+        "width": 2048,
+        "bytes": 302017,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/nave.800.jpg",
+        "width": 800,
+        "bytes": 151754,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/nave.1600.jpg",
+        "width": 1600,
+        "bytes": 456549,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/nave.jpg",
+        "width": 2048,
+        "bytes": 560773,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/partners.png": {
+    "kind": "photo",
+    "width": 1080,
+    "height": 186,
+    "master": "f3b28a8832c57db9790d61dc9ec3daa09605d519c96b082d83ac438906abbe78",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/partners.800.webp",
+        "width": 800,
+        "bytes": 25746,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/partners.1080.webp",
+        "width": 1080,
+        "bytes": 26354,
+        "type": "image/webp"
+      },
+      {
+        "file": "work/pieux-etablissements/partners.png",
+        "width": 1080,
+        "bytes": 62921,
+        "type": "image/png"
+      }
+    ]
+  },
+  "work/pieux-etablissements/plate.jpg": {
+    "kind": "photo",
+    "width": 1630,
+    "height": 904,
+    "master": "353107230dc666262f3bd33cab5fd158e7db9460a89be4aa72df5d27b0907b53",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/plate.800.avif",
+        "width": 800,
+        "bytes": 21598,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/plate.1600.avif",
+        "width": 1600,
+        "bytes": 68900,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/plate.1630.avif",
+        "width": 1630,
+        "bytes": 75156,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/plate.800.jpg",
+        "width": 800,
+        "bytes": 69586,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/plate.1600.jpg",
+        "width": 1600,
+        "bytes": 221761,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/plate.jpg",
+        "width": 1630,
+        "bytes": 234088,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/scaffold.jpg": {
+    "kind": "photo",
+    "width": 1629,
+    "height": 912,
+    "master": "a4ede7e138b8b1d9d15b2ce9043eaa4ed4177f68d4177b429dc892e468e60bb5",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/scaffold.800.avif",
+        "width": 800,
+        "bytes": 26540,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/scaffold.1600.avif",
+        "width": 1600,
+        "bytes": 84915,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/scaffold.1629.avif",
+        "width": 1629,
+        "bytes": 87797,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/scaffold.800.jpg",
+        "width": 800,
+        "bytes": 75175,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/scaffold.1600.jpg",
+        "width": 1600,
+        "bytes": 251133,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/scaffold.jpg",
+        "width": 1629,
+        "bytes": 260746,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/shine.jpg": {
+    "kind": "photo",
+    "width": 399,
+    "height": 596,
+    "master": "366a304a1fdf91ac357e89a08e0a3425beef2ba34dc21ea26f7c3886cda56c50",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/shine.399.avif",
+        "width": 399,
+        "bytes": 2843,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/shine.jpg",
+        "width": 399,
+        "bytes": 14049,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/shirt.jpg": {
+    "kind": "photo",
+    "width": 808,
+    "height": 672,
+    "master": "53a06aa1f2c9cfe1c9047d885cee7589b11b86792175dacb8f09e4e200147c88",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/shirt.800.avif",
+        "width": 800,
+        "bytes": 71823,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/shirt.808.avif",
+        "width": 808,
+        "bytes": 77616,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/shirt.800.jpg",
+        "width": 800,
+        "bytes": 147991,
+        "type": "image/jpeg"
+      },
+      {
+        "file": "work/pieux-etablissements/shirt.jpg",
+        "width": 808,
+        "bytes": 154620,
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  "work/pieux-etablissements/welcome.jpg": {
+    "kind": "photo",
+    "width": 399,
+    "height": 596,
+    "master": "c481699d7eab97a068658fcd8572b7192e9cf2f1f5adf7c8e026c9002841db95",
+    "variants": [
+      {
+        "file": "work/pieux-etablissements/welcome.399.avif",
+        "width": 399,
+        "bytes": 5179,
+        "type": "image/avif"
+      },
+      {
+        "file": "work/pieux-etablissements/welcome.jpg",
+        "width": 399,
+        "bytes": 20816,
+        "type": "image/jpeg"
+      }
+    ]
+  },
   "work/vessel/awards.jpg": {
     "kind": "photo",
     "width": 1720,

@@ -1,0 +1,257 @@
+/* PIEUX ÉTABLISSEMENTS: a nave, a door of light, and one axis.
+   The page is built like the lockup: everything left of a central axis is set flush right against it, like the name;
+   everything right of it starts from it, like the arch. Ink is the nave, gold is the light, paper is the manual.
+   Source Sans 3 is the wordmark's open cousin; EB Garamond is the institution's five centuries. Spec: world.md. */
+
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:400 650;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3 fallback";src:local("Arial"),local("Liberation Sans"),local("Arimo");size-adjust:98.82%;ascent-override:103.62%;descent-override:40.48%;line-gap-override:0.00%}
+@font-face{font-family:"EB Garamond fallback";src:local("Times New Roman"),local("Liberation Serif"),local("Tinos");size-adjust:95.58%;ascent-override:105.35%;descent-override:31.18%;line-gap-override:0.00%}
+
+:root{
+  /* the header's colours: it sits on the nave */
+  --paper:#15191d;--ink:#f2ede4;--mk:#8d8880;--line:#2c3137;--bar:rgba(21,25,29,.86);
+  --nave:#15191d;   /* the identity's black: the hero, the construction, the city */
+  --sheet:#f5f1e8;  /* the manual's paper, warmed toward travertine */
+  --gold:#ffd566;   /* the identity's gold: the light, the altar band, the construction lines */
+  --lit:#efe9df;    /* text on the nave */
+  --dim:#aaa59c;    /* captions on the nave (7.2:1) */
+  --soot:#15191d;   /* text on paper and gold */
+  --ash:#4d5157;    /* captions on paper (7.1:1) */
+  --umber:#4a3d18;  /* captions on gold (7.6:1) */
+  --sans:"Source Sans 3","Source Sans 3 fallback",Arial,sans-serif;
+  --serif:"EB Garamond","EB Garamond fallback","Times New Roman",serif;
+  --pad:clamp(16px,6vw,160px);
+  --gap:clamp(16px,2.4vw,56px);        /* the lockup's gap between name and arch, scaled to the page: the axis */
+  --colw:calc(50vw - var(--pad) - var(--gap) / 2);
+  --space:clamp(96px,11vw,200px);
+  --body:clamp(20px,calc(.5vw + 15px),27px);
+  --cap:clamp(14px,calc(.18vw + 12.5px),17px);
+  --h1:min(calc((100vw - 2 * var(--pad)) / 4.12),120px);
+  --h2:clamp(40px,12.2vw,64px);
+  color-scheme:dark;
+}
+@media (min-width:900px){:root{
+  --h1:min(calc(var(--colw) / 4.12),240px);
+  --h2:min(calc(var(--colw) / 6.9),128px);
+}}
+
+html,body{background:var(--nave)}
+#grain{opacity:.05;mix-blend-mode:overlay}
+::selection{background:var(--gold);color:var(--soot)}
+
+/* ---------- the page: every section is a band on one grid; the syntax is hidden ---------- */
+.page{max-width:none;margin:0;padding:0;font-family:var(--serif);color:var(--lit)}
+.page .mk,.page .hr{display:none}
+.s{position:relative;display:grid;align-content:start;padding:var(--space) 0;
+  grid-template-columns:[full-start] var(--pad) [l-start r-start] minmax(0,1fr) [l-end r-end] var(--pad) [full-end]}
+.s > *{grid-column:l-start/r-end;min-width:0;position:relative;z-index:1}
+@media (min-width:900px){
+  .s{grid-template-columns:[full-start] var(--pad) [l-start] minmax(0,1fr) [l-end] var(--gap) [r-start] minmax(0,1fr) [r-end] var(--pad) [full-end]}
+  /* the axis: one hairline down the middle of the gap, behind the pictures */
+  .s::before{content:"";position:absolute;z-index:0;left:calc(50% - .5px);top:0;bottom:0;width:1px;background:var(--axis);pointer-events:none}
+}
+.s{--axis:rgba(255,213,102,.38)}
+.s:is([data-s=since-the-fifteenth-century],[data-s=the-arch],[data-s=down-to-two-centimetres]){background:var(--sheet);color:var(--soot);--axis:rgba(176,132,32,.45);color-scheme:light}
+.s[data-s=accogliere-risplendere-aiutare]{background:var(--gold);color:var(--soot);--axis:rgba(21,25,29,.28);color-scheme:light}
+
+/* ---------- type: headings set like the wordmark, flush right against the axis ---------- */
+.page h1,.page h2,.page .punch{font-family:var(--sans);font-weight:600;font-synthesis:none;letter-spacing:-.012em;margin:0;max-width:none;
+  overflow-wrap:normal;word-break:normal;hyphens:manual;color:inherit}
+.page h1{font-size:var(--h1);line-height:.92;text-align:right;justify-self:end;max-width:4.12em;color:var(--lit)} /* always Eighteen / doors, / one arch. (3.70, 2.66, 3.88 em; "doors, one" is 4.43) */
+.page h1 strong{font-weight:inherit;color:var(--gold)}
+.page h2{grid-column:l-start/l-end;justify-self:end;text-align:right;font-size:var(--h2);line-height:.96;margin:0 0 .5em}
+.page p,.page li{font-family:var(--serif);font-size:var(--body);line-height:1.42;letter-spacing:0;max-width:30em;margin:0 0 .8em;overflow-wrap:normal;hyphens:manual}
+.page p{grid-column:r-start/r-end}
+.page blockquote{font-family:var(--serif);letter-spacing:0;overflow-wrap:normal;hyphens:manual}
+.page strong{font-weight:inherit}
+.page a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+.page a:hover{color:var(--gold)}
+.page mark{background:none;color:inherit}
+@media (min-width:900px){
+  .page h2{margin:0}
+  .s > h2 + p{grid-row:1;align-self:end;margin-bottom:.1em} /* the last line of the first paragraph sits on the heading's last line */
+  .s > h2 + p + p{margin-top:.8em}
+}
+
+/* ---------- media: the alt text is the caption, set like a label in the manual ---------- */
+.page figure{margin:0;display:flex;flex-direction:column}
+.page figure.narrow{max-width:none}
+.page img{background:#22272d}
+.page figcaption{order:2;font-size:0;line-height:0;margin:14px 0 0;max-width:none;color:var(--dim)}
+.page figcaption .alt{font:400 var(--cap)/1.38 var(--sans);letter-spacing:.005em;color:inherit;display:block;max-width:44ch}
+.s:is([data-s=since-the-fifteenth-century],[data-s=the-arch],[data-s=down-to-two-centimetres]) figcaption{color:var(--ash)}
+.s:is([data-s=since-the-fifteenth-century],[data-s=the-arch],[data-s=down-to-two-centimetres]) img{background:#e4ded2}
+.page .s figure.cutout img{background:none} /* transparent PNGs: the band shows through */
+
+/* ---------- intro: the lockup, made of the page. The title is the name, the nave in an arch is the mark ---------- */
+.s[data-s=intro]{--aw:min(58vw,calc((100svh - 49px) * .31));padding-top:clamp(20px,4vw,40px);padding-bottom:var(--space);overflow:clip}
+.s[data-s=intro]::before{top:clamp(20px,4vw,40px)}
+.s[data-s=intro] figure{order:-1;justify-self:end;width:var(--aw);margin:calc(var(--aw) * .1 + 4px) calc(var(--aw) * .1) clamp(20px,5vw,32px) 0} /* the ring's edge lines up with the title's */
+.s[data-s=intro] figure picture{position:relative;z-index:1}
+.s[data-s=intro] figure img{aspect-ratio:.62;object-fit:cover;object-position:54% 50%;border-radius:999px 999px 0 0;background:#0d1012}
+.s[data-s=intro] figcaption{display:none}
+/* the mark's rings, in gold hairline, one band out */
+.s[data-s=intro] figure::before{content:"";position:absolute;z-index:0;inset:calc(var(--aw) * -.1);border:1.5px solid var(--gold);border-radius:999px 999px 0 0;opacity:.9}
+/* construction lines through the arch: verticals at its bands */
+.s[data-s=intro] figure::after{content:"";position:absolute;z-index:2;pointer-events:none;
+  left:calc(var(--aw) * -.1);right:calc(var(--aw) * -.1);top:calc(var(--aw) * -.32);bottom:calc(var(--aw) * -.42);
+  --g:rgba(255,213,102,.55);
+  background:
+    linear-gradient(var(--g),var(--g)) 0 62% / 1px 72% no-repeat,
+    linear-gradient(var(--g),var(--g)) 8.33% 30% / 1px 88% no-repeat,
+    linear-gradient(var(--g),var(--g)) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--g),var(--g)) 91.67% 40% / 1px 84% no-repeat,
+    linear-gradient(var(--g),var(--g)) 100% 70% / 1px 64% no-repeat}
+/* construction lines through the title: one at every baseline, out to the page's edge and through the arch */
+.s[data-s=intro] h1{position:relative;z-index:3}
+.s[data-s=intro] h1::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;
+  left:calc(-1 * var(--pad) - 4vw);right:calc(-1 * var(--pad));
+  background:repeating-linear-gradient(to bottom,transparent 0 .77em,rgba(255,213,102,.5) .77em calc(.77em + 1px),transparent calc(.77em + 1px) .92em);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}
+.s[data-s=intro] blockquote{font-size:clamp(21px,calc(.85vw + 13px),32px);line-height:1.3;color:#d8d1c5;max-width:22em;margin:clamp(28px,6vw,48px) 0 0}
+@media (min-width:900px){
+  .s[data-s=intro]{--aw:min(27vw,calc((100svh - 320px) * .62));min-height:calc(100svh - 49px);grid-template-rows:auto auto 1fr;
+    padding-top:clamp(40px,6vh,88px);padding-bottom:clamp(48px,8vh,112px)}
+  .s[data-s=intro] figure{grid-column:r-start/r-end;grid-row:1/3;justify-self:start;margin:calc(var(--aw) * .1) 0 0 calc(var(--aw) * .1)}
+  .s[data-s=intro] h1{grid-column:l-start/l-end;grid-row:2;align-self:end;margin-bottom:-.06em}
+  .s[data-s=intro] h1::before{right:calc(-1 * (var(--gap) + var(--aw) * 1.3))}
+  .s[data-s=intro] figure::after{bottom:calc(var(--aw) * -.13)} /* the verticals stop just past the ring, above the intro line */
+  .s[data-s=intro] blockquote{grid-column:r-start/r-end;grid-row:3;margin-top:clamp(56px,8vh,96px)}
+}
+
+/* ---------- the three verbs: an altarpiece on gold ---------- */
+.s[data-s=accogliere-risplendere-aiutare]{--cw:min(62vw,340px);row-gap:0}
+.s[data-s=accogliere-risplendere-aiutare] h2{max-width:6.4em}
+.s[data-s=accogliere-risplendere-aiutare] figure{justify-self:center;width:var(--cw);margin-top:clamp(40px,10vw,64px)}
+.s[data-s=accogliere-risplendere-aiutare] figure img{aspect-ratio:2/3;object-fit:cover;border:calc(var(--cw) * .045) solid var(--soot);border-radius:999px 999px 0 0;background:var(--soot)}
+.s[data-s=accogliere-risplendere-aiutare] figcaption{color:var(--umber);text-align:center;margin-top:12px}
+.s[data-s=accogliere-risplendere-aiutare] figcaption .alt{margin:0 auto;max-width:30ch}
+.s[data-s=accogliere-risplendere-aiutare] figure[data-m=shine]{--cw:min(72vw,380px)}
+.s[data-s=accogliere-risplendere-aiutare] .punch{grid-column:l-start/r-end;font-size:clamp(46px,9vw,164px);line-height:.92;text-align:center;justify-self:center;max-width:6.6em;margin-top:clamp(64px,9vw,152px)}
+@media (min-width:600px){
+  .s[data-s=accogliere-risplendere-aiutare]{--cw:clamp(150px,21vw,400px);--sw:calc(var(--cw) * .8);--tg:clamp(14px,2vw,40px);
+    grid-template-columns:[full-start] var(--pad) [l-start] minmax(0,1fr) [t1] var(--sw) [t1e] var(--tg) [t2] calc(var(--cw) / 2 - var(--gap) / 2) [l-end] var(--gap) [r-start] calc(var(--cw) / 2 - var(--gap) / 2) [t2e] var(--tg) [t3] var(--sw) [t3e] minmax(0,1fr) [r-end] var(--pad) [full-end]}
+  .s[data-s=accogliere-risplendere-aiutare] figure{grid-row:3;align-self:start;width:100%;margin-top:clamp(56px,7vw,120px)}
+  .s[data-s=accogliere-risplendere-aiutare] figure[data-m=welcome]{grid-column:t1/t1e;margin-top:calc(clamp(56px,7vw,120px) + var(--cw) * .3)}
+  .s[data-s=accogliere-risplendere-aiutare] figure[data-m=shine]{grid-column:t2/t2e;--cw:inherit}
+  .s[data-s=accogliere-risplendere-aiutare] figure[data-m=help]{grid-column:t3/t3e;margin-top:calc(clamp(56px,7vw,120px) + var(--cw) * .3)}
+  .s[data-s=accogliere-risplendere-aiutare] figure img{border-width:calc(var(--cw) * .04)}
+  .s[data-s=accogliere-risplendere-aiutare] .punch{grid-row:4}
+}
+@media (min-width:600px) and (max-width:899.98px){
+  .s[data-s=accogliere-risplendere-aiutare] :is(h2,h2 + p){grid-column:l-start/r-end}
+  .s[data-s=accogliere-risplendere-aiutare] h2 + p{grid-row:2}
+}
+
+/* ---------- the arch: the lockup, its gap on the axis ---------- */
+.s[data-s=the-arch]{--lw:min(100%,1300px)}
+.s[data-s=the-arch] figure:is([data-m=grid],[data-m=lockup]){grid-row:3;align-self:start;margin-top:clamp(56px,9vw,140px)}
+.s[data-s=the-arch] figure[data-m=grid]{z-index:1}
+.s[data-s=the-arch] figure[data-m=grid] figcaption{display:none}
+.s[data-s=the-arch] figure[data-m=lockup]{z-index:2}
+.s[data-s=the-arch] figure[data-m=lockup] + p{grid-row:4;margin-top:clamp(28px,4vw,56px)}
+.s[data-s=the-arch] figure[data-m=letterpress]{grid-column:full-start/full-end;grid-row:5;margin-top:clamp(72px,10vw,160px)}
+.s[data-s=the-arch] figure[data-m=letterpress] img{aspect-ratio:1;object-fit:cover}
+.s[data-s=the-arch] figure[data-m=letterpress] figcaption{padding:0 var(--pad)}
+@media (min-width:900px){
+  .s[data-s=the-arch]{--lw:min(75.5%,1300px)}
+  .s[data-s=the-arch] figure:is([data-m=grid],[data-m=lockup]){grid-column:l-start/r-end;justify-self:start;width:var(--lw);margin-left:calc(50% - .6623 * var(--lw))}
+  .s[data-s=the-arch] figure[data-m=lockup] figcaption{padding-left:calc(.6914 * 100%)}
+  /* the master is 1024 px: shown at its own size, centred on the axis, never stretched */
+  .s[data-s=the-arch] figure[data-m=letterpress]{grid-column:l-start/r-end;justify-self:center;width:min(100%,1024px)}
+  .s[data-s=the-arch] figure[data-m=letterpress] img{aspect-ratio:16/9;object-position:50% 42%}
+  .s[data-s=the-arch] figure[data-m=letterpress] figcaption{padding-left:calc(50% + var(--gap) / 2)}
+}
+
+/* ---------- one centre: the construction on the nave, its gap on the axis ---------- */
+.s[data-s=one-centre] figure{grid-row:2;margin-top:clamp(48px,7vw,112px)}
+.s[data-s=one-centre] figure + p{margin-top:clamp(28px,4vw,56px)}
+@media (min-width:900px){
+  .s[data-s=one-centre] h2{grid-row:1}
+  .s[data-s=one-centre]{--cw:min(76%,1236px)}
+  .s[data-s=one-centre] figure{justify-self:start;width:var(--cw);margin-left:calc(50% - .6311 * var(--cw))}
+  .s[data-s=one-centre] figure figcaption{padding-left:calc(.6448 * 100%)}
+}
+
+/* ---------- down to two centimetres: four lockups shrinking down the axis, in real centimetres ---------- */
+.s[data-s=down-to-two-centimetres] figure[data-m=lockup]{--w:5cm;justify-self:start;width:var(--w);margin:clamp(40px,5vw,72px) 0 0 calc(50% - .6623 * var(--w))}
+.s[data-s=down-to-two-centimetres] figure[data-m=lockup]:nth-of-type(2){--w:4cm;margin-top:clamp(28px,3vw,44px)}
+.s[data-s=down-to-two-centimetres] figure[data-m=lockup]:nth-of-type(3){--w:3cm;margin-top:clamp(28px,3vw,44px)}
+.s[data-s=down-to-two-centimetres] figure[data-m=lockup]:nth-of-type(4){--w:2cm;margin-top:clamp(28px,3vw,44px)}
+.s[data-s=down-to-two-centimetres] figure[data-m=lockup] figcaption{margin-left:69.14%;width:max-content;max-width:calc(50vw - var(--pad));margin-top:8px}
+.s[data-s=down-to-two-centimetres] figure[data-m=lockup] figcaption .alt{white-space:normal}
+.s[data-s=down-to-two-centimetres] figure[data-m=lockup] + p{margin-top:clamp(72px,9vw,140px)}
+.s[data-s=down-to-two-centimetres] figure[data-m=partners]{margin-top:clamp(28px,4vw,48px)}
+@media (min-width:900px){
+  .s[data-s=down-to-two-centimetres]{--pw:min(1080px,calc(50% / .7884))}
+  .s[data-s=down-to-two-centimetres] figure[data-m=partners]{justify-self:start;width:var(--pw);margin-left:calc(50% - .2116 * var(--pw))}
+  .s[data-s=down-to-two-centimetres] figure[data-m=partners] figcaption{padding-left:calc(.2116 * 100% + var(--gap) / 2)}
+}
+
+/* ---------- on the door: the plate, edge to edge ---------- */
+.s[data-s=on-the-door] figure{grid-column:full-start/full-end;margin-top:clamp(48px,7vw,112px)}
+.s[data-s=on-the-door] figure img{aspect-ratio:4/3;object-fit:cover;object-position:50% 50%;max-width:1800px;margin:0 auto} /* the master is 1630 px */
+.s[data-s=on-the-door] figure figcaption{padding:0 var(--pad)}
+.s[data-s=on-the-door] figure + p{margin-top:clamp(28px,4vw,56px)}
+@media (min-width:900px){
+  .s[data-s=on-the-door] figure + p{grid-row:1;align-self:end;margin:0 0 .1em} /* the line sits beside the heading, the plate below */
+  .s[data-s=on-the-door] figure img{aspect-ratio:auto}
+  .s[data-s=on-the-door] figure figcaption{padding:0 var(--pad) 0 calc(50% + var(--gap) / 2)}
+}
+
+/* ---------- out into Rome: inside the church, then the street, then the sky ---------- */
+.s[data-s=out-into-rome] figure[data-m=scaffold]{margin-top:clamp(48px,7vw,112px);justify-self:center;width:min(100%,1630px)}
+.s[data-s=out-into-rome] figure[data-m=scaffold] + p{margin-top:clamp(40px,6vw,96px)}
+.s[data-s=out-into-rome] figure:is([data-m=lettre],[data-m=shirt]){margin-top:clamp(28px,4vw,56px)}
+.s[data-s=out-into-rome] figure:is([data-m=lettre],[data-m=shirt]) img{aspect-ratio:5/4;object-fit:cover}
+.s[data-s=out-into-rome] figure[data-m=facade]{grid-column:full-start/full-end;margin-top:clamp(72px,10vw,176px)}
+.s[data-s=out-into-rome] figure[data-m=facade] img{aspect-ratio:4/3;object-fit:cover;object-position:52% 42%}
+.s[data-s=out-into-rome] figure[data-m=facade] figcaption{padding:0 var(--pad)}
+.s[data-s=out-into-rome] .hr + p{font:400 15px/1.5 var(--sans);color:var(--dim);margin:clamp(64px,8vw,120px) 0 0}
+@media (min-width:900px){
+  .s[data-s=out-into-rome] figure:is([data-m=lettre],[data-m=shirt]){grid-row:4}
+  .s[data-s=out-into-rome] figure[data-m=lettre]{grid-column:l-start/l-end;justify-self:end;width:min(100%,960px)}
+  .s[data-s=out-into-rome] figure[data-m=lettre] figcaption{padding:0;text-align:right;align-self:end}
+  .s[data-s=out-into-rome] figure[data-m=lettre] figcaption .alt{margin-left:auto}
+  .s[data-s=out-into-rome] figure[data-m=shirt]{grid-column:r-start/r-end;justify-self:start;width:min(100%,960px)}
+  .s[data-s=out-into-rome] figure[data-m=shirt] figcaption{padding:0}
+  .s[data-s=out-into-rome] figure[data-m=scaffold] figcaption{padding-left:calc(50% + var(--gap) / 2)}
+  .s[data-s=out-into-rome] figure[data-m=facade] img{aspect-ratio:auto}
+  .s[data-s=out-into-rome] figure[data-m=facade] figcaption{padding:0 var(--pad) 0 calc(50% + var(--gap) / 2)}
+}
+
+/* ---------- status line ---------- */
+.status{max-width:none;margin:0;padding:24px var(--pad) 72px;font-family:var(--sans);font-size:13px;color:var(--dim)}
+@media (min-width:900px){.status{padding-left:calc(50% + var(--gap) / 2)}}
+.status b,.status a{color:var(--lit)}
+
+/* ---------- motion: the arch lights up and its construction draws; the verbs' pictures come up from the dark ---------- */
+@keyframes draw-x{from{transform:scaleX(0)}}
+@keyframes draw-y{from{transform:scaleY(0)}}
+@keyframes ring{from{opacity:0}}
+@keyframes light{from{opacity:0;filter:brightness(.2)}}
+@media (prefers-reduced-motion:no-preference){
+  .s[data-s=intro] h1::before{transform-origin:100% 50%;animation:draw-x .75s cubic-bezier(.2,.75,.15,1) .15s both}
+  .s[data-s=intro] figure::after{transform-origin:50% 45%;animation:draw-y .6s cubic-bezier(.2,.75,.15,1) .3s both}
+  .s[data-s=intro] figure::before{animation:ring .5s ease-out .65s both}
+  .s[data-s=intro] figure img{animation:light 1.3s cubic-bezier(.3,.6,.2,1) .35s both}
+}
+@keyframes lamp{from{filter:brightness(.32) saturate(.55)}to{filter:none}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{opacity:0}to{opacity:1}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .s[data-s=accogliere-risplendere-aiutare] figure img{animation:lamp linear both;animation-timeline:view();animation-range:entry 15% cover 45%}
+    .s[data-s=accogliere-risplendere-aiutare] figure[data-m=shine] img{animation-range:entry 30% cover 52%}
+    .s[data-s=accogliere-risplendere-aiutare] figure[data-m=help] img{animation-range:entry 45% cover 58%}
+    .s[data-s=the-arch] figure[data-m=grid] img{animation:sweep linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    .s[data-s=the-arch] figure[data-m=lockup] img{animation:settle linear both;animation-timeline:view();animation-range:entry 35% cover 48%}
+  }
+}
+
+/* review fix 1: the axis stops behind the two lines of text that sit on it, the centre caption and the punch line,
+   instead of running through their letters. The band's own gold knocks it out; the caption's gap becomes padding so no sliver shows */
+.s[data-s=accogliere-risplendere-aiutare] .punch,
+.s[data-s=accogliere-risplendere-aiutare] figure[data-m=shine] figcaption{background:var(--gold)}
+.s[data-s=accogliere-risplendere-aiutare] figure[data-m=shine] figcaption{margin-top:0;padding-top:12px}
