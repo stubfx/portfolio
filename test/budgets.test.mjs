@@ -64,7 +64,7 @@ test('JS under 3 KB gzipped on pages without video or embeds', () => {
     const world = fs.readFileSync(path.join(out, p), 'utf8').includes('class="world"');
     const tags = fs.readFileSync(path.join(out, p), 'utf8').includes('class="tags"');
     const peek = fs.readFileSync(path.join(out, p), 'utf8').includes('data-cover=');
-    assert.deepEqual(scripts, ['main.js', ...(world ? [] : ['pencil.js', 'here.js']), ...(peek ? ['peek.js'] : []), ...(row ? ['rows.js'] : []), ...(graph ? ['graph.js'] : []), ...(tags ? ['tags.js'] : [])], p); // the pencil, rows, graphs and a world's script have budgets of their own
+    assert.deepEqual(scripts, ['main.js', 'heads.js', ...(world ? [] : ['pencil.js', 'here.js']), ...(peek ? ['peek.js'] : []), ...(row ? ['rows.js'] : []), ...(graph ? ['graph.js'] : []), ...(tags ? ['tags.js'] : [])], p); // the pencil, rows, graphs and a world's script have budgets of their own
   }
 });
 
@@ -113,4 +113,9 @@ test('structured data under 3 KB per page', () => {
     const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(out, page), 'utf8'))?.[1] ?? '';
     assert.ok(Buffer.byteLength(ld) < 3 * KB, `${page}: ${Buffer.byteLength(ld)} bytes`);
   }
+});
+
+test('heads.js, the widows-and-orphans fix for headings, under 1 KB gzipped', () => {
+  const gz = zlib.gzipSync(fs.readFileSync(path.join(out, 'assets/heads.js'))).length;
+  assert.ok(gz < 1 * KB, `${gz} bytes`);
 });

@@ -176,6 +176,8 @@ Port, don't rewrite. From this repo's history at commit `5ed1192`: `src/client/g
 | Lighthouse (mobile) | 95+ in all four categories, checked by hand before launch |
 | Privacy | no trackers, no analytics, no request to another site before a visitor presses play |
 
+The published `assets/style.css` (the fonts' rules, then `site/style.css`) has its comments stripped, like a world's `world.css`: the source keeps every reason, and every page downloads about 4 KB less.
+
 ## 13. Tests
 
 Run locally before every merge; CI doesn't run them.

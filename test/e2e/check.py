@@ -24,6 +24,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
             breaking at a hyphen, dash or slash is fine
   gallery   /projects/: 3, 2, 1 columns; a tag shows only its cards, #all restores; the homepage links to it; without
             JavaScript no bar and every card
+  orphans   no text block that wraps ends on one word alone (widows and orphans), every page, 360 to 1920 px
   punch     the frame look's punch line breaks between its sentences and leaves no word alone (Luca: "not break the phrase
             in a weird way"), at 360 to 2560 px
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
@@ -450,6 +451,58 @@ def gallery(r):
     ctx.close()
     if st != ['none', total]:
         r.fail('gallery', f'without JavaScript: no bar, every card ({st})')
+
+
+
+# widows and orphans: a block that wraps must not end on one word alone (Luca: "a pass to avoid widows and orphans, it's
+# very very important"; the fix breaks lines earlier, it never changes the measure or the type, and the raw Markdown stays as written)
+LONE_WORDS = """(() => {
+  const out = [];
+  const BLOCK = /^(block|flex|grid|table|list-item|flow-root)$/;
+  for (const el of document.querySelectorAll('main :is(p, li:not(.card), blockquote, figcaption, h1, h2, h3, td, .card .title, .card .note)')) {
+    if (!el.offsetParent || el.closest('pre, code, .tags, .chips, .graph')) continue;
+    // a line a design breaks off on purpose (a block child, like a credit's name above its role) is its own block: check only what follows it
+    const blocks = [...el.querySelectorAll('*')].filter((c) => BLOCK.test(getComputedStyle(c).display));
+    const after = blocks.at(-1);
+    const words = []; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; let joined = false;
+    while ((n = tw.nextNode())) {
+      if (n.parentElement.closest('.mk, .vh, [aria-hidden="true"]')) { joined = false; continue; }
+      if (after && !(after.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING && !after.contains(n))) { joined = false; continue; }
+      const re = /[^\\s\\u00a0]+(?:\\u00a0[^\\s\\u00a0]+)*/g; let x;
+      while ((x = re.exec(n.data))) { const r = document.createRange(); r.setStart(n, x.index); r.setEnd(n, x.index + x[0].length);
+        const b = r.getClientRects(); if (!b.length) continue;
+        const w = { t: x[0], y: b[b.length - 1].top, h: b[b.length - 1].height, wd: r.getBoundingClientRect().width, glued: x[0].includes('\\u00a0') };
+        if (x.index === 0 && joined && words.length) { const p = words.at(-1); p.t += w.t; p.y = w.y; p.wd += w.wd; p.glued = p.glued || w.glued; }  // one word split by markup: Ro**m**a
+        else words.push(w);
+      }
+      joined = n.data.length > 0 && !/[\\s\\u00a0]$/.test(n.data);
+    }
+    if (words.length < 3) continue;
+    const lines = []; for (const w of words) { const l = lines.at(-1); if (l && Math.abs(l.y - w.y) < Math.max(4, w.h / 2)) l.w.push(w); else lines.push({ y: w.y, w: [w] }); }
+    const last = lines.at(-1);
+    if (lines.length > 1 && last.w.length === 1 && !last.w[0].glued) {
+      // only a lone word a moved break could fix: the word before it and it, with a space, fit the line (never change the type to fix one)
+      const cs = getComputedStyle(el), room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const prev = lines.at(-2).w.at(-1), pair = prev.wd + last.w[0].wd + parseFloat(cs.fontSize) * 0.3;
+      if (pair <= room) out.push(el.tagName.toLowerCase() + ': ...' + last.w[0].t);
+    }
+  }
+  return out;
+})()"""
+
+
+@check
+def orphans(r):
+    for w in (360, 390, 768, 1024, 1440, 1920):
+        for url in r.dist_pages:
+            ctx, pg = r.page(w, 900)
+            pg.goto(url, wait_until='load')
+            pg.evaluate('document.fonts.ready.then(() => 0)')
+            pg.wait_for_timeout(120)
+            lone = pg.evaluate(LONE_WORDS)
+            ctx.close()
+            if lone:
+                r.fail('orphans', f'{url.replace(r.dist, "")} at {w}: {len(lone)} lone last words: {", ".join(lone[:5])}')
 
 
 GRAPH_STATE = """(() => { const g = document.querySelector('svg.graph'); if (!g) return null;

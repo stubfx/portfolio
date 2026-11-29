@@ -43,18 +43,18 @@ test('slug', () => {
 });
 
 test('quote, paragraph, punch', () => {
-  assert.equal(r('> A **b**.\n'), '<blockquote><span class="mk hang" aria-hidden="true">&gt;</span>A <strong>b</strong>.</blockquote>');
-  assert.equal(r('Text [now](now.md).\n'), '<p>Text <a href="now/">now</a>.</p>');
+  assert.equal(r('> A **b**.\n'), '<blockquote><span class="mk hang" aria-hidden="true">&gt;</span>A\u00a0<strong>b</strong>.</blockquote>');
+  assert.equal(r('Text [now](now.md).\n'), '<p>Text\u00a0<a href="now/">now</a>.</p>');
   assert.equal(r('==Big.==\n'), '<p class="punch"><span class="mk" aria-hidden="true">==</span><mark>Big.</mark><span class="mk" aria-hidden="true">==</span></p>');
 });
 
 test('a punch line of several sentences: each sentence in its own span, so the line can break between them', () => {
   const mark = (s) => /<mark>(.*)<\/mark>/.exec(r(s))[1];
-  assert.equal(mark("==The how is cheap now. The why isn't.==\n"), "<span>The how is cheap now.</span> <span>The why isn&#39;t.</span>");
-  assert.equal(mark('==The world changes. **The look holds.**==\n'), '<span>The world changes.</span> <span><strong>The look holds.</strong></span>');
-  assert.equal(mark('==**Play all day.** **Jam all night.**==\n'), '<span><strong>Play all day.</strong></span> <span><strong>Jam all night.</strong></span>');
-  assert.equal(mark('==What if he had shot **Interstellar** instead?==\n'), 'What if he had shot <strong>Interstellar</strong> instead?');
-  assert.equal(mark('==Rome, a fraction of eternity.==\n'), 'Rome, a fraction of eternity.');
+  assert.equal(mark("==The how is cheap now. The why isn't.==\n"), "<span>The how is cheap\u00a0now.</span> <span>The why\u00a0isn&#39;t.</span>"); // each sentence ends glued (display type: no binding)
+  assert.equal(mark('==The world changes. **The look holds.**==\n'), '<span>The world\u00a0changes.</span> <span><strong>The look\u00a0holds.</strong></span>');
+  assert.equal(mark('==**Play all day.** **Jam all night.**==\n'), '<span><strong>Play all\u00a0day.</strong></span> <span><strong>Jam all\u00a0night.</strong></span>');
+  assert.equal(mark('==What if he had shot **Interstellar** instead?==\n'), 'What if he had shot <strong>Interstellar</strong>\u00a0instead?');
+  assert.equal(mark('==Rome, a fraction of eternity.==\n'), 'Rome, a fraction of\u00a0eternity.');
 });
 
 test('lists with hanging markers', () => {
@@ -87,7 +87,7 @@ test('code blocks: fences visible; a logic diagram becomes a timed graph, yaml a
 
 test('rule and comment', () => {
   assert.equal(r('---\n'), '<div class="hr" aria-hidden="true">---</div>');
-  assert.equal(r('<!-- a <b> -->\n'), '<p class="comment">&lt;!-- a &lt;b&gt; --&gt;</p>');
+  assert.equal(r('<!-- a <b> -->\n'), '<p class="comment">&lt;!-- a &lt;b&gt;\u00a0--&gt;</p>'); // the closing --> stays with the last word
 });
 
 test('photo: picture with avif and jpg srcsets, caption shows the line', () => {
@@ -140,11 +140,11 @@ test('special characters are escaped in text and attributes', () => {
   const alt = `"<&>' 🙂`;
   const html = media('p.jpg', alt);
   assert.match(html, /alt="&quot;&lt;&amp;&gt;&#39; 🙂"/);
-  assert.match(html, /<span class="alt">&quot;&lt;&amp;&gt;&#39; 🙂<\/span>/);
+  assert.match(html, /<span class="alt">&quot;&lt;&amp;&gt;&#39;\u00a0🙂<\/span>/);
   const embed = media('https://youtu.be/abc', alt);
   assert.match(embed, /data-title="&quot;&lt;&amp;&gt;&#39; 🙂"/);
   assert.match(embed, /aria-label="Play: &quot;&lt;&amp;&gt;&#39; 🙂 \(YouTube\)"/);
-  assert.match(r('- [<A&>](a.md): "Q" & <R>. (2026)\n'), /<a href="a\/">&lt;A&amp;&gt;<\/a><\/td><td class="c2">&quot;Q&quot; &amp; &lt;R&gt;\.<\/td>/);
+  assert.match(r('- [<A&>](a.md): "Q" & <R>. (2026)\n'), /<a href="a\/">&lt;A&amp;&gt;<\/a><\/td><td class="c2">&quot;Q&quot; &amp;\u00a0&lt;R&gt;\.<\/td>/);
 });
 
 test('heading ids never collide with the page shell', () => {
@@ -156,16 +156,16 @@ const rt = (md) => renderBlocks(parse(md).blocks, cardCtx);
 
 test('timeline: each ### YEAR: Title is an entry, the year beside it, closed before the next entry or section', () => {
   const html = rt('## Timeline\n\n### 2017: Hired at IBM.\n\nMods got me in.\n\n### 2015–: Mods.\n\nPocket money.\n\n## Now\n\nNow.\n');
-  assert.match(html, /<section class="entry"><p class="when" aria-hidden="true">2017<\/p><h3 id="2017-hired-at-ibm"><span class="mk hang" aria-hidden="true">###<\/span><span class="vh">2017: <\/span>Hired at IBM\.<\/h3><p>Mods got me in\.<\/p><\/section>/);
-  assert.match(html, /<section class="entry"><p class="when" aria-hidden="true">2015–<\/p><h3 id="2015-mods">.*?Mods\.<\/h3><p>Pocket money\.<\/p><\/section><h2 id="now">/);
+  assert.match(html, /<section class="entry"><p class="when" aria-hidden="true">2017<\/p><h3 id="2017-hired-at-ibm"><span class="mk hang" aria-hidden="true">###<\/span><span class="vh">2017: <\/span>Hired at IBM\.<\/h3><p>Mods got me\u00a0in\.<\/p><\/section>/);
+  assert.match(html, /<section class="entry"><p class="when" aria-hidden="true">2015–<\/p><h3 id="2015-mods">.*?Mods\.<\/h3><p>Pocket\u00a0money\.<\/p><\/section><h2 id="now">/);
 });
 
 test('timeline: a file list is a row of cards; the cover comes from the linked page; planned and cover-less cards are text', () => {
   const html = rt('## Timeline\n\n### 2022–2025: AANT.\n\n- [X](work/x.md): The idea.\n- [Y](work/y.md): No media.\n- Z: Not written yet.\n');
   assert.match(html, /<div class="row"><ul class="cards">/);
-  assert.match(html, /<li class="card"><a href="work\/x\/"><span class="cover"><picture><source type="image\/avif" srcset="[^"]+" sizes="\(min-width: 720px\) 22rem, 72vw"><img src="\/cov\.jpg"[^>]* alt=""[^>]* loading="lazy"[^>]*><\/picture><\/span><span class="file">x\.md<\/span><span class="title">X<\/span><span class="note">The idea\.<\/span><\/a><\/li>/);
+  assert.match(html, /<li class="card"><a href="work\/x\/"><span class="cover"><picture><source type="image\/avif" srcset="[^"]+" sizes="\(min-width: 720px\) 22rem, 72vw"><img src="\/cov\.jpg"[^>]* alt=""[^>]* loading="lazy"[^>]*><\/picture><\/span><span class="file">x\.md<\/span><span class="title">X<\/span><span class="note">The\u00a0idea\.<\/span><\/a><\/li>/);
   assert.match(html, /<li class="card"><a href="work\/y\/"><span class="cover"><\/span><span class="file">y\.md<\/span><span class="title">Y<\/span>/);
-  assert.match(html, /<li class="card planned"><span class="cover"><\/span><span class="title">Z<\/span><span class="note">Not written yet\.<\/span><\/li>/);
+  assert.match(html, /<li class="card planned"><span class="cover"><\/span><span class="title">Z<\/span><span class="note">Not written\u00a0yet\.<\/span><\/li>/);
   assert.match(html, /<\/ul><button class="row-btn prev" type="button" aria-label="Scroll left">◀<\/button><button class="row-btn next" type="button" aria-label="Scroll right">▶<\/button><\/div><\/section>$/);
   assert.doesNotMatch(html, /tbl index/);
 });
@@ -228,4 +228,30 @@ test('world pages: a figure the world draws wider than the screen asks for its o
   const html = renderBlocks(parse('# T\n\n> d\n\n![C](p.jpg)\n\n![C](q.jpg)\n').blocks, ctx, { world: true, sizes: (name) => (name === 'q' ? '(min-width:900px) 172vw, 330vw' : null) });
   assert.match(html, /<figure data-m="p">.*?<img [^>]*sizes="100vw"/);
   assert.match(html, /<figure data-m="q">.*?<img [^>]*sizes="\(min-width:900px\) 172vw, 330vw"/);
+});
+
+test('no lone last word: a text block\'s last two words are glued with a no-break space at render time; the Markdown stays as written (Luca: "avoid widows and orphans")', () => {
+  const NB = ' ';
+  assert.equal(r('Text one two three.\n'), `<p>Text one two${NB}three.</p>`);
+  assert.match(r('- an item here\n- two words\n'), new RegExp(`item${NB}here.*two${NB}words`));
+  assert.equal(r('See [the projects](p.md).\n'), `<p>See <a href="p/">the${NB}projects</a>.</p>`); // already ending on a bound pair: two words is enough
+  assert.equal(r('Hello.\n'), '<p>Hello.</p>');
+  assert.match(r('> A short quote here.\n'), new RegExp(`quote${NB}here\\.`));
+  assert.match(r('Run `node build.mjs`\n'), new RegExp(`Run${NB}<code>node build\\.mjs</code>`)); // never inside code
+  assert.ok(!r('# A title of words\n').includes(NB), 'headings balance with CSS: glue could make a pair too wide for display type');
+});
+
+test('short words travel with the next word: "I", "a", articles and short prepositions never end a line (Luca: "I / work across [...] it should be an entire phrase")', () => {
+  const NB = ' ';
+  assert.equal(r('Done. I work across real-time 3D and art direction.\n'), `<p>Done. I${NB}work across real-time 3D and art${NB}direction.</p>`);
+  assert.equal(r('Made for a client of the brand in Rome today.\n'), `<p>Made for a${NB}client of the${NB}brand in${NB}Rome${NB}today.</p>`);
+  assert.equal(r('Part of [the projects](p.md) list here.\n'), `<p>Part of${NB}<a href="p/">the${NB}projects</a> list${NB}here.</p>`);
+  assert.equal(r('Inside `a to b` code it stays.\n'), `<p>Inside <code>a to b</code> code it${NB}stays.</p>`);
+  assert.ok(!r('# I am a title\n').includes(NB), 'headings balance with CSS instead');
+});
+
+test('glued units stay small: no chains of short words, and a block already ending on a bound pair is not glued again', () => {
+  const NB = '\u00a0';
+  assert.equal(r('We printed a prototype.\n'), `<p>We printed a${NB}prototype.</p>`);
+  assert.equal(r('Made of the stone.\n'), `<p>Made of the${NB}stone.</p>`);
 });

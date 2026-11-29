@@ -48,7 +48,9 @@ export async function build({ contentDir = 'content', siteDir = 'site', staticDi
   write(path.join(outDir, '.nojekyll'), '');
 
   const assets = path.join(outDir, 'assets');
-  write(path.join(assets, 'style.css'), `${fs.readFileSync(path.join(siteDir, 'fonts/fonts.css'), 'utf8')}\n${fs.readFileSync(path.join(siteDir, 'style.css'), 'utf8')}`);
+  // published without comments (the source keeps them, with their reasons): every page downloads this file
+  const css = `${fs.readFileSync(path.join(siteDir, 'fonts/fonts.css'), 'utf8')}\n${fs.readFileSync(path.join(siteDir, 'style.css'), 'utf8')}`;
+  write(path.join(assets, 'style.css'), `${css.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map((l) => l.trimEnd()).filter((l) => l.trim()).join('\n')}\n`);
   for (const f of fs.readdirSync(siteDir)) if (/\.m?js$/.test(f)) write(path.join(assets, f), fs.readFileSync(path.join(siteDir, f)));
   for (const f of fs.readdirSync(path.join(siteDir, 'fonts'))) if (/\.(woff2|txt)$/.test(f)) write(path.join(assets, 'fonts', f), fs.readFileSync(path.join(siteDir, 'fonts', f)));
   for (const e of Object.values(site.manifest)) {
