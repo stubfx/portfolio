@@ -8,9 +8,11 @@ whose texts ship next to the fonts. Writes the woff2 subsets, fonts.css (faces p
 fallbacks, so the swap doesn't move the page) and coverage.json (what each subset can render, for the
 glyph coverage test). Adapted from the previous site's scripts/fonts.py (commit 5ed1192).
 """
+import collections
 import hashlib
 import io
 import json
+import re
 import sys
 import tempfile
 import urllib.parse
@@ -40,15 +42,16 @@ FONTS = [
     ('jetbrains-mono.woff2', 'jetbrainsmono', 'JetBrainsMono[wght].ttf', {'wght': 400}, 'OFL-JetBrainsMono.txt', 'JetBrains Mono', '400', 'mono', None),
 ]
 # The instance a regular fallback is measured at, where it isn't the default. DM Sans has an optical-size axis and the
-# browser sets opsz to the font size, so its default (opsz 9) is wider than the body text: 108.3% of Arial against 107.0%
-# at 19 px, the body on a phone. The homepage intro wrapped one line more in the fallback than in DM Sans, and the page
-# jumped 0.063 when the font arrived (the budget is 0.05). Measured at the phone's body size, where a line flips soonest.
+# browser sets opsz to the font size, so its default (opsz 9) is wider than the body text, which is 19 px on a phone.
+# Measured there: a phone's narrow column is where a line flips soonest (the homepage intro once wrapped one line more in
+# the fallback and the page jumped 0.063 when DM Sans arrived; the budget is 0.05).
 METRICS_AT = {'dm-sans.woff2': {'opsz': 19, 'wght': 400}}
-# Published metrics of the local fonts the fallbacks map onto (as used by capsize and next/font).
+# The local fonts the fallbacks map onto. Arial is measured from Arimo (its metric-compatible twin, OFL) when the script
+# runs, with the same weights as the web fonts: a published average (capsize's 904 for Arial) is weighted another way,
+# and left the fallback about 3% wider than DM Sans on the site's text. Courier New is monospaced: any weighting gives 1229.
 FALLBACK = {
-    'sans': {'local': ['Arial', 'Liberation Sans', 'Arimo'], 'upm': 2048, 'x_width_avg': 904},
+    'sans': {'local': ['Arial', 'Liberation Sans', 'Arimo'], 'measure': ('arimo', 'Arimo[wght].ttf', {'wght': 400})},
     'mono': {'local': ['Courier New', 'Liberation Mono', 'Cousine'], 'upm': 2048, 'x_width_avg': 1229},
-    # Arial Bold: measured from Arimo (its metric-compatible twin, OFL) at weight 700 when the script runs
     'sans-bold': {'local': ['Arial Bold', 'Arial-BoldMT', 'Liberation Sans Bold', 'Arimo Bold'], 'measure': ('arimo', 'Arimo[wght].ttf', {'wght': 700})},
 }
 # Basic Latin and Latin-1 always, so new copy in any Western European language still renders.
@@ -57,10 +60,6 @@ TYPOGRAPHY = {0x2018, 0x2019, 0x201C, 0x201D, 0x2013, 0x2014, 0x2026, 0x00B7, 0x
               0x2190, 0x2191, 0x2192, 0x2193}
 # The logic diagrams: box drawing and the four solid triangles; the embed's play mark is one of them.
 MONO_EXTRA = set(range(0x2500, 0x2580)) | {0x25B2, 0x25B6, 0x25BC, 0x25C0}
-# Letter frequencies (English, %), plus the space: the weighted average width that size-adjust matches.
-FREQ = {'a': 8.2, 'b': 1.5, 'c': 2.8, 'd': 4.3, 'e': 12.7, 'f': 2.2, 'g': 2.0, 'h': 6.1, 'i': 7.0, 'j': 0.15,
-        'k': 0.77, 'l': 4.0, 'm': 2.4, 'n': 6.7, 'o': 7.5, 'p': 1.9, 'q': 0.095, 'r': 6.0, 's': 6.3, 't': 9.1,
-        'u': 2.8, 'v': 0.98, 'w': 2.4, 'x': 0.15, 'y': 2.0, 'z': 0.074, ' ': 18.0}
 
 
 def fetch(family, name, into):
@@ -79,10 +78,29 @@ def content_chars():
     return {c for c in chars if c >= 0x20}
 
 
+def text_weights():
+    """How often each character appears in the site's own text, as the text faces set it: the average width size-adjust
+    matches. (An English letter table has no capitals, digits or punctuation, where these faces differ most.)"""
+    out = collections.Counter()
+    for f in sorted(CONTENT.rglob('*.md')):
+        s = f.read_text(encoding='utf-8')
+        s = re.sub(r'```.*?```', ' ', s, flags=re.S)                            # code fences: mono
+        s = re.sub(r'`[^`]*`', ' ', s)                                          # inline code: mono
+        s = re.sub(r'!\[[^\]]*\]\([^)]*\)', ' ', s)                              # media lines: captions are mono
+        s = re.sub(r'\]\([^)]*\)', ']', s)                                      # link targets aren't shown
+        s = re.sub(r'^\s*(#{1,6}|>|-|\d+\.|\||---)\s*', '', s, flags=re.M)        # block markers: the margin, in mono
+        s = re.sub(r'[*_=\[\]|]', '', s)                                         # inline markers are hidden
+        out.update(c for c in re.sub(r'\s+', ' ', s) if c >= ' ')
+    return out
+
+
+WEIGHTS = text_weights()
+
+
 def x_width_avg(font):
     cmap, hmtx = font.getBestCmap(), font['hmtx']
-    total = sum(FREQ.values())
-    return sum(hmtx[cmap[ord(c)]][0] * w for c, w in FREQ.items() if ord(c) in cmap) / total
+    have = {c: n for c, n in WEIGHTS.items() if ord(c) in cmap}
+    return sum(hmtx[cmap[ord(c)]][0] * n for c, n in have.items()) / sum(have.values())
 
 
 def fallback_face(css_family, font, kind, weight=None):
@@ -97,7 +115,7 @@ def fallback_face(css_family, font, kind, weight=None):
 
 
 def measure_fallbacks(scratch):
-    """Fill in the fallbacks measured at run time (Arial Bold, from Arimo)."""
+    """Fill in the fallbacks measured at run time (Arial and Arial Bold, from Arimo)."""
     for fb in FALLBACK.values():
         if 'measure' in fb:
             family, name, limits = fb['measure']
@@ -139,8 +157,10 @@ def build(scratch):
             fr.FeatureTag in ('liga', 'calt', 'dlig') for fr in saved['GSUB'].table.FeatureList.FeatureRecord)
         coverage[out] = {'sha256': hashlib.sha256(data).hexdigest(), 'codepoints': sorted(saved.getBestCmap()),
                          'ligatures': has_ligatures}
+        # optional, not swap: the fonts are preloaded, so they are there in time on almost every visit; when they aren't, the
+        # page keeps the matched fallback rather than jump when they arrive (the layout shift budget, docs/BUILD.md section 12)
         css.append(f'@font-face{{font-family:"{css_family}";src:url(fonts/{out}) format("woff2");'
-                   f'font-weight:{weight};font-style:normal;font-display:swap}}')
+                   f'font-weight:{weight};font-style:normal;font-display:optional}}')
         css.append(fallback_face(css_family, metrics_font, kind))
         if bold_face:
             css.append(bold_face)

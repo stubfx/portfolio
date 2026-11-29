@@ -75,3 +75,10 @@ test('fonts.css declares the three faces and their fallbacks', () => {
     assert.match(css, new RegExp(`font-family:\\s*"${family}";[^}]*size-adjust:\\s*[\\d.]+%;[^}]*ascent-override`), family);
   for (const lic of ['OFL-ArchivoBlack.txt', 'OFL-DMSans.txt', 'OFL-JetBrainsMono.txt']) assert.ok(fs.existsSync(path.join(DIR, lic)), lic);
 });
+
+test('the frame fonts never swap in late: font-display optional, so a page keeps its matched fallback instead of jumping (layout shift budget)', () => {
+  const css = fs.readFileSync(path.join(DIR, 'fonts.css'), 'utf8');
+  const faces = [...css.matchAll(/@font-face\{font-family:"(Archivo Black|DM Sans|JetBrains Mono)";[^}]*\}/g)];
+  assert.equal(faces.length, 3);
+  for (const [face, family] of faces) assert.match(face, /font-display:optional/, family);
+});

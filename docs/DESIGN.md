@@ -55,7 +55,7 @@ Other accessibility rules: one H1 per page; real headings, lists, tables and fig
 | Text (body, lists, blockquote, table) | DM Sans (OFL), variable | Optical sizing on; bold 700 for `**strong**` |
 | Mono (syntax markers, captions, code, file bar, status line) | JetBrains Mono (OFL), weight 400 | Self-hosted. Covers the box-drawing lines and the `▲ ▶ ▼ ◀` triangles of the logic diagrams; IBM Plex Mono lacks the triangles |
 
-All fonts self-hosted as subset woff2 with their OFL files, preloaded, with metric-matched fallback faces so the swap doesn't move the page. No Google Fonts or other external requests.
+All fonts self-hosted as subset woff2 with their OFL files, preloaded, with `font-display: optional`: they are there in time on almost every visit, and when they aren't the page keeps its fallback face instead of jumping when they arrive. The fallback faces are matched to the fonts on the site's own text (`scripts/fonts.py`: Arial measured from Arimo with the same character weights, DM Sans at the optical size of body text on a phone), so a page that keeps them still looks close. No Google Fonts or other external requests.
 
 **Scale** (fluid)
 
