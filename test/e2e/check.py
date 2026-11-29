@@ -27,6 +27,8 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   orphans   no text block that wraps ends on one word alone (widows and orphans), every page, 360 to 1920 px
   punch     the frame look's punch line breaks between its sentences and leaves no word alone (Luca: "not break the phrase
             in a weird way"), at 360 to 2560 px
+  blog      the fixture's /blog/: the door, current; posts newest first; each date beside its title at 1440, above it on a
+            phone; the bar still fits at 360; /feed.xml served as XML
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
@@ -709,7 +711,8 @@ def header(r):
     # the doors never move from page to page, whatever the file path's length (Luca: "the menu should not move when the page changes")
     for w in (1440, 1024, 390):
         xs = {}
-        for path in ('/', '/work/pieux-etablissements/', '/cv/', '/projects/'):
+        posts = [u.replace(r.dist, '') for u in r.dist_pages if '/blog/' in u][:2]  # the posts page and a post, once there is a blog
+        for path in ('/', '/work/pieux-etablissements/', '/cv/', '/projects/', *posts):
             ctx, pg = r.page(w, 900)
             pg.goto(r.dist + path, wait_until='networkidle')
             xs[path] = pg.evaluate("Math.round(document.querySelector('.bar .tabs').getBoundingClientRect().left)")
@@ -744,6 +747,47 @@ def header(r):
         if not on_top:
             r.fail('header', f'{w}: the world page covers the header')
 
+
+
+BLOG_PROBE = """(() => {
+  const items = [...document.querySelectorAll('ol.posts > li')].map((li) => {
+    const t = li.querySelector('time').getBoundingClientRect(), h = li.querySelector('h3').getBoundingClientRect();
+    return { date: li.querySelector('time').getAttribute('datetime'), beside: t.right <= h.left + 1 && t.top < h.bottom && h.top < t.bottom, above: t.bottom <= h.top + 1 };
+  });
+  const tabs = document.querySelector('.bar .tabs').getBoundingClientRect(), right = document.querySelector('.bar .right').getBoundingClientRect();
+  return { doors: [...document.querySelectorAll('.bar .tabs a')].map((a) => a.textContent),
+    current: document.querySelector('.bar .tabs [aria-current="page"]')?.textContent ?? null,
+    items, clash: tabs.right > right.left + 0.5 || tabs.bottom > right.top + right.height * 2, wide: document.documentElement.scrollWidth > innerWidth };
+})()"""
+
+
+@check
+def blog(r):
+    for w, h in ((1440, 900), (390, 844), (360, 740)):
+        ctx, pg = r.page(w, h)
+        res = pg.goto(r.fix + '/blog/', wait_until='networkidle')
+        if res.status != 200:
+            ctx.close()
+            r.fail('blog', f'{w}: the fixture has no /blog/ ({res.status})')
+            return
+        s = pg.evaluate(BLOG_PROBE)
+        ctx.close()
+        if s['doors'] != ['home', 'work', 'blog', 'about', 'cv'] or s['current'] != 'blog':
+            r.fail('blog', f'{w}: the doors are {s["doors"]}, current {s["current"]}')
+        dates = [i['date'] for i in s['items']]
+        if len(dates) < 2 or dates != sorted(dates, reverse=True):
+            r.fail('blog', f'{w}: the posts should be newest first: {dates}')
+        side = 'beside' if w >= 1100 else 'above'
+        if not all(i[side] for i in s['items']):
+            r.fail('blog', f'{w}: each date should sit {side} its title: {s["items"]}')
+        if s['clash'] or s['wide']:
+            r.fail('blog', f'{w}: the bar no longer fits with the blog door (clash {s["clash"]}, page wider than the screen {s["wide"]})')
+    ctx, pg = r.page()
+    feed = ctx.request.get(r.fix + '/feed.xml')
+    status, kind, body = feed.status, feed.headers.get('content-type', ''), feed.text()
+    ctx.close()
+    if status != 200 or 'xml' not in kind or not body.startswith('<?xml'):
+        r.fail('blog', f'/feed.xml: {status} {kind}')
 
 def main(names):
     unknown = [n for n in names if n not in CHECKS]
