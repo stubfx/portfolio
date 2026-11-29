@@ -279,6 +279,8 @@ Format each line as `hash  message  date` (two or more spaces between parts). On
 
 From the master CV in the private career repo (stubfx/career, `profile.md`; the source of truth, see `cv.md` above for what may be used): modder since 2015; engineer since 2017 (IBM Client Innovation Center, web then Android developer, May 2017 to Dec 2021; then Accenture Song from Dec 2021: Senior Business Analyst · Real-time 3D, then Business Architecture Sr Analyst · Real-time 3D & AI from Nov 2024); real-time 3D for global luxury fashion and automotive brands; BA in Art Direction & Visual Communication, AANT Rome, 2022 to 2025, 110/110 cum laude, earned alongside the day job; GenAI trainer for Palestre Digitali (classes of about 50); leads "AI Way of Work" sessions; ten years of transverse flute; Blender, Linux, FOSS. Email info@lucamolluso.com, LinkedIn linkedin.com/in/luca-molluso, Rome, open to remote.
 
+The in-house 3D framework is called **agentic** wherever it is named (Luca, 2026-11-29: "specify \"agentic\" whenever possible"): it is built for developers and their coding agents, and ships agent skills that build a configurator from an idea; the site names it, never its client work.
+
 Accenture is named as **Accenture Song** (Luca, 2026-11-29: "whenever you say \"Accenture, in Accenture Song\" you can write just Accenture Song. easier on the eyes"). Where a page first names it, a line can say what it is: the Accenture branch focused on delivering innovation. This replaces the earlier "Accenture, in Accenture Song" rule of 2026-11-28.
 
 ## 10. Case slots

@@ -27,7 +27,7 @@ Before AI, a person who covered both the art and the engineering of a project wa
 
 ### 2021–: Real-time 3D and AI, Accenture Song.
 
-Accenture Song is the Accenture branch focused on delivering innovation. Real-time 3D for global luxury fashion and automotive brands, and the in-house framework behind it. I lead AI adoption for an internal group and teach GenAI to classes of about 50.
+Accenture Song is the Accenture branch focused on delivering innovation. Real-time 3D for global luxury fashion and automotive brands, and the in-house agentic framework behind it. I lead AI adoption for an internal group and teach GenAI to classes of about 50.
 
 ### 2022–2025: BA in Art Direction, AANT.
 

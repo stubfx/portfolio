@@ -10,7 +10,7 @@ Then writing the code stopped being enough. I wanted to decide how things should
 
 ## Three places
 
-Real-time 3D for global luxury fashion and automotive brands, and an in-house framework, because building the same thing twice by hand bores me. The part I care about most is the moment a material finally looks right.
+Real-time 3D for global luxury fashion and automotive brands, and an in-house agentic 3D framework, because building the same thing twice by hand bores me. The part I care about most is the moment a material finally looks right.
 
 Agentic AI: workflows where agents do the heavy lifting and a human eye makes the call. I lead AI adoption for a group inside Accenture and teach GenAI to classes of about 50. AI is a tool, not a goal. It makes me faster. It doesn't get to decide what's good.
 
