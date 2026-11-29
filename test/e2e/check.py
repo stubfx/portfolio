@@ -699,6 +699,13 @@ HEADER_PROBE = """(() => {
 
 @check
 def header(r):
+    for w in (390, 1440):  # the copy button never changes width when its label changes (Luca: "it should stay fixed")
+        ctx, pg = r.page(w, 900)
+        pg.goto(r.dist + '/', wait_until='networkidle')
+        widths = pg.evaluate("(() => { const b = document.getElementById('copy'); return ['copy.md', 'copied', 'selected'].map((t) => { b.textContent = t; return Math.round(b.getBoundingClientRect().width * 10) / 10; }); })()")
+        ctx.close()
+        if len(set(widths)) != 1:
+            r.fail('header', f'{w}: the copy button changes width with its label: {widths}')
     # the doors never move from page to page, whatever the file path's length (Luca: "the menu should not move when the page changes")
     for w in (1440, 1024, 390):
         xs = {}

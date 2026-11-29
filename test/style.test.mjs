@@ -171,3 +171,9 @@ test('a list under a ## Skills heading sets in a grid: three columns from 900 px
   assert.match(src, /html:not\(\.world\) h2#skills \+ ul\{[^}]*display:grid/);
   assert.match(src, /@media \(min-width:900px\)\{html:not\(\.world\) h2#skills \+ ul\{grid-template-columns:repeat\(3,1fr\)\}\}/);
 });
+
+test('the copy button keeps one width whatever it says (copy.md, copied, selected), on a phone too (Luca: "it should stay fixed")', () => {
+  const src = fs.readFileSync('site/style.css', 'utf8');
+  const frame = src.slice(src.indexOf('@layer frame{'));
+  assert.match(frame, /\.bar #copy\{min-width:calc\(8ch \+ 20px\)\}/);
+});

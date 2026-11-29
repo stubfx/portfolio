@@ -290,6 +290,7 @@ html.world #themeseg{display:none}
 .btn.pencil-switch:hover{background:var(--ink);color:var(--paper)} /* a world sets its own colours: day and night are the frame's */
 @media (max-width:720px){
   .btn{min-width:0}
+  .bar #copy{min-width:calc(8ch + 20px)} /* one width for copy.md, copied and selected (8 characters, plus padding and border): it never jumps (Luca) */
   #viewseg{display:none}
 }
 /* on a phone the path keeps its end, the file name, and lets the domain go (sweep review: "lucamolluso.com/n…" lost the page) */
