@@ -12,7 +12,7 @@ Then writing the code stopped being enough. I wanted to decide how things should
 
 Real-time 3D for global brands in luxury fashion, automotive, and aerospace and defense, and an in-house agentic 3D framework, because building the same thing twice by hand bores me. The part I care about most is the moment a material finally looks right.
 
-Agentic AI: workflows where agents do the heavy lifting and a human eye makes the call. I lead AI adoption for a group inside Accenture and teach GenAI to classes of about 50. AI is a tool, not a goal. It makes me faster. It doesn't get to decide what's good.
+Agentic AI: workflows where agents do the heavy lifting and a human eye makes the call. GenAI of every kind, from code generation to image and video generation and LoRA training, much of it in ComfyUI. I lead AI adoption for a group inside Accenture and teach GenAI to classes of about 50. AI is a tool, not a goal. It makes me faster. It doesn't get to decide what's good.
 
 Art direction: concept, mood, type, colour, and knowing when to say no.
 
@@ -21,7 +21,7 @@ Art direction: concept, mood, type, colour, and knowing when to say no.
 | For | I use |
 | --- | --- |
 | 3D and real time | Blender, Unreal Engine, Unity, Babylon.js |
-| AI | Claude Code, ComfyUI, local models, Midjourney |
+| AI | GenAI of every kind: code generation, image and video generation, LoRA training, ControlNet, upscaling; ComfyUI workflows and agents (Claude Code, Midjourney and the like are examples) |
 | Design | Figma, Adobe Creative Cloud |
 | Code | JavaScript, Vue 3, Kotlin |
 

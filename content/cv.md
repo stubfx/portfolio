@@ -12,13 +12,13 @@ Technical artist with an engineer's backbone. Nine years shipping software at IB
 - Unreal Engine, Unity, Enfusion
 - Blender: Geometry Nodes, shader nodes
 - Look-dev and PBR materials
-- Agentic AI: Claude Code, MCP servers
-- Local LLMs, diffusion models, ComfyUI
+- Agentic AI and code generation, local LLMs
+- Image and video generation in ComfyUI
+- LoRA training, ControlNet, upscaling
 - Art direction and visual storytelling
 - Brand identity and typography
 - UX/UI and design systems in Figma
-- JavaScript, Vue 3, Node.js
-- Kotlin, Java, Android SDK
+- JavaScript, Vue 3, Node.js, Kotlin, Android
 - Linux, OBS, multiplayer game servers
 
 ## Timeline
@@ -27,7 +27,7 @@ Technical artist with an engineer's backbone. Nine years shipping software at IB
 
 Business Architecture Sr Analyst · Real-time 3D and AI, since Nov 2024. Accenture Song is the Accenture branch focused on delivering innovation.
 
-- Lead AI adoption in an internal group: weekly "AI Way of Work" sessions and live demos of agentic workflows with Claude Code, MCP and local models.
+- Lead AI adoption in an internal group: weekly "AI Way of Work" sessions and live demos of GenAI and agentic workflows, from code generation to image and video generation (Claude Code, MCP, ComfyUI and local models among the tools).
 - GenAI trainer for Palestre Digitali, Accenture Italia's training program for humanities graduates, teaching classes of about 50 since Nov 2026.
 - Design and build e-commerce experiences for global brands, from UI to front-end.
 - Designed and built interactive digital brochures for a global aerospace and defense group.
