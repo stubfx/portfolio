@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nib, START } from '../site/pencil.js';
+import { nib, START, joins, steady } from '../site/pencil.js';
 
 // a stroke as the nib sees it: one speed (px/ms) per point
 const run = (speeds) => speeds.reduce((pts, v) => [...pts, nib(pts.at(-1), v)], [START]);
@@ -24,4 +24,25 @@ test('slow is full and dark, quick is thin and light', () => {
   const quick = run(Array(30).fill(4)).at(-1);
   assert.ok(slow.w > 4.9 && slow.a > 0.99, JSON.stringify(slow));
   assert.ok(quick.w < 2.3 && quick.a < 0.27, JSON.stringify(quick));
+});
+
+// Luca: "on slow pc's the fast movement breaks the pencil strokes, we need to patch it with a line"
+const at = (x, y, t) => ({ x, y, t });
+test('a quick hand on a slow computer keeps one line: a far, late event still joins it', () => {
+  assert.equal(joins(at(0, 0, 0), at(300, 40, 120), false, false), true);
+  assert.equal(joins(at(0, 0, 0), at(900, 0, 400), false, false), true);
+});
+
+test('the pencil lifts only when the mouse comes back into the window, after a long rest, or when a scroll jumps far', () => {
+  assert.equal(joins(null, at(0, 0, 0), false, false), false);
+  assert.equal(joins(at(0, 0, 0), at(10, 0, 50), false, true), false);
+  assert.equal(joins(at(0, 0, 0), at(10, 0, 2000), false, false), false);
+  assert.equal(joins(at(0, 0, 0), at(0, 1200, 50), true, false), false);
+  assert.equal(joins(at(0, 0, 0), at(0, 300, 50), true, false), true);
+});
+
+test('steadying goes by time, not by event: a late event pulls the tip almost all the way, so it never lags behind', () => {
+  assert.ok(Math.abs(steady(8) - 0.4) < 0.001, String(steady(8)));
+  assert.ok(steady(48) > 0.9, String(steady(48)));
+  assert.ok(steady(2) < 0.2, String(steady(2)));
 });

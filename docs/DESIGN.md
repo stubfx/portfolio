@@ -145,7 +145,8 @@ On the frame pages the mouse draws (Luca: "make the mouse cursor draw like a pen
 - **On the page:** marks are kept in page coordinates, so a line drawn on a spot scrolls with it.
 - **Scrolling draws too** (Luca: "the pencil should draw even when i scroll"): the pencil rests under the mouse and the paper slides beneath it, so a scroll leaves a straight line from where the mouse rests. A wheel jumps further than a hand, so scroll points allow longer jumps and pauses before a new line starts.
 - **The switch** (Luca: "an accessibility button on the bottom right corner [...] i should be able to disable the pencil"): a `pencil on` / `pencil off` button in the header's button style, fixed 16 px from the bottom right corner, `aria-pressed`, remembered in `localStorage` under `pencil`. It exists only where the pencil does; off clears the drawing and hides the canvas.
-- **Fades** from its oldest end; a mark lasts 6 s (Luca: "pencil ttl should be 2x"). A jump or a pause starts a new line rather than a straight connector.
+- **Fades** from its oldest end; a mark lasts 6 s (Luca: "pencil ttl should be 2x").
+- **Stays down** (Luca: "on slow pc's the fast movement breaks the pencil strokes, we need to patch it with a line"): a slow computer delivers a quick hand's moves late and far apart, and the curve bridges them instead of lifting. The pencil lifts only when the mouse comes back into the window, after a rest of 1.5 s, or when a scroll jumps more than 900 px. The tip is steadied by time, not per event (0.4 every 8 ms), so sparse events never leave it behind the cursor. `test/pencil.test.mjs` holds both.
 - **Where:** frame pages only (a world has its own look), with a mouse only (hover and a fine pointer); never on touch, never with reduced motion, never printed. Decorative, `aria-hidden`, never in the way of a click.
 
 ### The margin label

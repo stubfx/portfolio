@@ -4,10 +4,14 @@ const LIFE = 6000;   // ms a mark lasts (Luca: "2x")
 const STEADY = 0.4;  // how far each sample moves the tip toward the mouse (1: no steadying)
 const root = globalThis.document?.documentElement; // absent when a test imports the nib
 
-// The nib: from the last point and the hand's speed (px/ms) to the next point's width and touch. Quick is thinner and
-// lighter (Luca: "the faster i move, the lighter the touch!"). A quick hand's events land unevenly in time, so its
-// measured speed jitters: the speed is steadied first, then width and touch ease, so neither leaves bumps (Luca).
+// The nib: speed (px/ms) to width and touch; quick is thinner and lighter. Speed steadied, then both eased: no bumps.
+// Rationale and Luca's words: docs/DESIGN.md, "The pencil".
 export const START = { w: 4, a: 0.85, v: 0 };
+// The pencil stays down across late, far events (a slow computer); it lifts on re-entry, a long rest, a far scroll.
+export const joins = (prev, raw, scrolled, fresh) => Boolean(prev) && !fresh && raw.t - prev.t < (scrolled ? 400 : 1500)
+  && (!scrolled || Math.hypot(raw.x - prev.x, raw.y - prev.y) <= 900);
+// steadying by time, not by event
+export const steady = (dt) => 1 - (1 - STEADY) ** (Math.max(1, dt) / 8);
 export function nib(prev, speed) {
   const v = prev.v + (speed - prev.v) * 0.5;
   const ease = (x, to) => x + (to - x) * 0.3;
@@ -83,17 +87,16 @@ if (root && !root.classList.contains('world') && matchMedia('(hover: hover) and 
   let mouse = null; // where the mouse rests in the window (client coordinates), or null when it's outside
   let on = true;
   // a point under the pencil: from the mouse moving, or from the page scrolling under a resting mouse
-  const add = (cx, cy, scrolled) => {
+  const add = (cx, cy, scrolled, fresh = false) => {
     const raw = { x: cx + scrollX, y: cy + scrollY, t: performance.now() };
     const s = strokes.at(-1);
     const prev = s?.at(-1);
-    // a jump or a pause starts a new line instead of a straight connector (a wheel jumps further than a hand)
-    if (!prev || raw.t - prev.t > (scrolled ? 400 : 90) || Math.hypot(raw.x - prev.x, raw.y - prev.y) > (scrolled ? 900 : 160)) {
+    if (!joins(prev, raw, scrolled, fresh)) {
       pen = { ...raw };
       strokes.push([{ ...pen, ...START }]);
       return;
     }
-    const k = scrolled ? 1 : STEADY; // a scrolled line is straight already: it lands right under the resting mouse
+    const k = scrolled ? 1 : steady(raw.t - prev.t); // a scrolled line lands right under the resting mouse
     pen.x += (raw.x - pen.x) * k;
     pen.y += (raw.y - pen.y) * k;
     const speed = Math.hypot(pen.x - prev.x, pen.y - prev.y) / Math.max(1, raw.t - prev.t);
@@ -103,16 +106,17 @@ if (root && !root.classList.contains('world') && matchMedia('(hover: hover) and 
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     for (const ev of e.getCoalescedEvents?.() ?? [e]) {
+      const fresh = !mouse; // back in the window: a new line
       mouse = { x: ev.clientX, y: ev.clientY };
-      if (on) add(ev.clientX, ev.clientY, false);
+      if (on) add(ev.clientX, ev.clientY, false, fresh);
     }
     kick();
   }, { passive: true });
   root.addEventListener('pointerleave', () => { mouse = null; });
-  // the paper slides under a resting pencil: scrolling draws too (Luca: "the pencil should draw even when i scroll")
+  // the paper slides under a resting pencil: scrolling draws too
   addEventListener('scroll', () => { if (on && mouse) add(mouse.x, mouse.y, true); if (strokes.some((s) => s.length)) kick(); }, { passive: true });
 
-  // the opt-out (Luca: "an accessibility button on the bottom right corner [...] disable the pencil"), remembered
+  // the opt-out, remembered
   const btn = document.createElement('button');
   btn.className = 'btn pencil-switch';
   btn.type = 'button';
