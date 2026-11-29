@@ -151,7 +151,6 @@ figure video{display:block;width:100%;height:auto;background:none} /* no placeho
 .card.planned .cover{background:none;border:1px dashed var(--line)}
 .peek{position:fixed;left:0;top:0;width:min(320px,26vw);aspect-ratio:4/3;object-fit:cover;z-index:35;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 10px 30px rgb(0 0 0 / .18)} /* a project's cover, under the pointer (site/peek.js) */
 .peek.on{opacity:1}
-mark.ul{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.11em;text-underline-offset:.17em;text-decoration-skip-ink:none} /* ==words==: red marks an idea, an inspiration, an innovation, three at most per page (Luca) */
 html:not(.world) h1 + blockquote + blockquote{font:14px/1.5 var(--mono);color:var(--mk);max-width:none;margin-top:-.4em} /* a small note under the description: "Looking for my cv.md?" */
 html:not(.world) h1 + blockquote + blockquote a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.peek{transition:none}}

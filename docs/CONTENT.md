@@ -34,8 +34,7 @@ Anything not on this list fails the build, so content can't drift. The build rep
 | `### Sub` | Small heading | Use sparingly. `####` and deeper fail |
 | `### YYYY: Title` inside `## Timeline` | A timeline entry | YYYY, YYYY–YYYY or YYYY– (an en dash). Every `###` inside the Timeline must be one; the year sits in its own column |
 | A paragraph | Body text | Short. Lines join with a space: no hard line breaks |
-| `==One line.==` alone in a paragraph | The punch line, large, in Maroon | **At most one per page** |
-| `==words==` inside a sentence | A red underline under ink text | Red is the accent for an idea, an inspiration, an innovation (Luca, 2026-11-29: "used sparingly to avoid ai slop mimic"): **three at most per page**, plain words only (no bold, link or code inside) |
+| `==One line.==` alone in a paragraph | The punch line, large, in Maroon | **At most one per page.** Not allowed inside a sentence |
 | `- item` / `1. item` | Lists | One level, no nesting. `*` and `+` bullets fail. No "**Label:** text" bullets: they read like a chat answer |
 | A file list (below) | The index, a row of cards, or a gallery | Inside `## Timeline`: a row of cards; with tags: a gallery; anywhere else: the index table |
 | A table | A table in the index's look | Every row has the header's number of columns |

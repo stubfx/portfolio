@@ -6,7 +6,7 @@
 
 ## About
 
-Technical artist with an engineer's backbone. Nine years shipping software at IBM and Accenture Song, with a BA in Art Direction earned alongside the day job. I build ==the tools I wish existed==, such as an in-house 3D framework for product configurators. I work across real-time 3D, agentic AI pipelines and art direction. AI is a tool, not a goal: it speeds up the work, and the eye decides.
+Technical artist with an engineer's backbone. Nine years shipping software at IBM and Accenture Song, with a BA in Art Direction earned alongside the day job. I build the tools I wish existed, such as an in-house 3D framework for product configurators. I work across real-time 3D, agentic AI pipelines and art direction. AI is a tool, not a goal: it speeds up the work, and the eye decides.
 
 ## Skills
 
@@ -21,7 +21,7 @@ Technical artist with an engineer's backbone. Nine years shipping software at IB
 
 ### 2021–: Real-time 3D and AI, Accenture Song. Rome.
 
-Accenture Song is the Accenture branch focused on delivering ==innovation==. Business Architecture Sr Analyst, Real-time 3D and AI, since Nov 2024. Senior Business Analyst, Real-time 3D, Dec 2021 to Dec 2024.
+Accenture Song is the Accenture branch focused on delivering innovation. Business Architecture Sr Analyst, Real-time 3D and AI, since Nov 2024. Senior Business Analyst, Real-time 3D, Dec 2021 to Dec 2024.
 
 - Led the development of 5+ interactive 3D product configurators for global luxury fashion and automotive brands, with Babylon.js, Vue 3, Unreal Engine and Blender.
 - Built an in-house 3D framework for creating configurators, turning one-off builds into a repeatable pipeline for a handful of top-tier luxury brands.

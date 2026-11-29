@@ -17,7 +17,6 @@ const RULES = [
   ['H1 not first', 'Text.\n\n# A\n\n> d\n', 1, 'first block'],
   ['no description', '# A\n\nText.\n', 3, 'blockquote'],
   ['two punch lines', '# A\n\n> d\n\n==x==\n\n==y==\n', 7, 'one punch'],
-  ['four red underlines', '# A\n\n> d\n\n==a== ==b== ==c==\n\nAnd ==d==.\n', 7, 'three at most'],
   ['empty alt', '# A\n\n> d\n\n![](p.jpg)\n', 5, 'alt'],
   ['.glb', '# A\n\n> d\n\n![m](m.glb)\n', 5, 'not a supported'],
   ['media not in manifest', '# A\n\n> d\n\n![p](p.jpg)\n', 5, 'media\\.mjs'],

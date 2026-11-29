@@ -160,12 +160,6 @@ test('a generic table in the frame look: its label column never splits a word; o
   assert.match(phone, /html:not\(\.world\) \.tbl:not\(\.index\) td\{display:block/);
   assert.match(phone, /html:not\(\.world\) \.tbl:not\(\.index\) thead\{display:none\}/);
 });
-
-test('the red underline: the words stay ink, a red line under them; red is the accent for an idea, an inspiration, an innovation', () => {
-  assert.match(rule('mark.ul'), /background:none/);
-  assert.match(rule('mark.ul'), /text-decoration-color:var\(--red\)/);
-});
-
 test('the doors never move: the path has a column of its own, wide enough for the longest page name (Luca: "reserve enough space for the page names")', () => {
   const src = fs.readFileSync('site/style.css', 'utf8');
   const frame = src.slice(src.indexOf('@layer frame{'));
