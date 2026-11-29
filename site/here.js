@@ -2,7 +2,7 @@
 // Markdown ("## Timeline"; the page's "# Title" above the first section). A new name sweeps in along the line as the old
 // one sweeps out. Frame pages only; decorative (the headings themselves are the real navigation).
 const heads = [...document.querySelectorAll('main h1, main h2')];
-if (heads.length > 1 && !document.documentElement.classList.contains('world')) {
+if (heads.length && !document.documentElement.classList.contains('world')) { // a page with only its title says so too
   const box = document.createElement('div');
   box.className = 'here';
   box.setAttribute('aria-hidden', 'true');

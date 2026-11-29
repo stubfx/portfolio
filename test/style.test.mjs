@@ -131,3 +131,24 @@ test('the gallery: one column, two from 600 px, three from 900 px; tag buttons i
   assert.match(rule('.grid .card[hidden]'), /display:none/);
   assert.match(rule('.card .chips'), /font:12px\/1\.4 var\(--mono\)/);
 });
+
+test('the three doors sit in the file bar, the current one underlined; on a phone they take the path\'s place', () => {
+  const src = fs.readFileSync('site/style.css', 'utf8');
+  const frame = src.slice(src.indexOf('@layer frame{'));
+  assert.match(frame, /\.bar \.tabs a\[aria-current="page"\]\{[^}]*text-decoration:underline/);
+  assert.match(frame, /@media \(max-width:720px\)\{\.bar \.path\{display:none\}/);
+});
+
+test('the hover cover floats under the pointer, never in its way, and is never printed', () => {
+  assert.match(rule('.peek'), /position:fixed/);
+  assert.match(rule('.peek'), /pointer-events:none/);
+  assert.match(fs.readFileSync('site/style.css', 'utf8'), /@media print\{[^}]*\.peek/);
+});
+
+test('a second blockquote right under the description is a small note in mono (the homepage: "Looking for my cv.md?")', () => {
+  assert.match(rule('html:not(.world) h1 + blockquote + blockquote'), /font:[^;]*var\(--mono\)/);
+});
+
+test('day only, for now: the theme switch is hidden (Luca: "you can remove the day night selector [...] this is paper after all")', () => {
+  assert.match(rule('#themeseg'), /display:none/);
+});

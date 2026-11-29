@@ -91,7 +91,8 @@ class Run:
 def shots(r):
     SHOTS.mkdir(parents=True, exist_ok=True)
     # the frame look in both themes; a case page is a world, seen as presented: no theme switch (DESIGN.md section 10)
-    for path, name, themes in (('/', 'home', ('day', 'night')), ('/about/', 'about', ('day', 'night')), ('/work/frammenti/', 'case', ('world',))):
+    # day only for now (Luca: "this is paper after all"); the night look waits in the CSS
+    for path, name, themes in (('/', 'home', ('day',)), ('/about/', 'about', ('day',)), ('/work/frammenti/', 'case', ('world',))):
         for w, h in VIEWS:
             for theme in themes:
                 ctx, pg = r.page(w, h, reduced_motion='reduce')
@@ -591,6 +592,13 @@ def here(r):
     if not b or b['text'] != want:
         r.fail('here', f'past the first heading it should read {want!r}: {b and b["text"]!r}')
     ctx.close()
+    ctx, pg = r.page(1440, 900)  # a page whose only heading is its title still says where you are (Luca: "even if it's only one")
+    pg.goto(r.dist + '/projects/', wait_until='networkidle')
+    pg.wait_for_timeout(600)
+    c = pg.evaluate(HERE)
+    ctx.close()
+    if not c or not c['shown'] or c['text'] != '# Projects':
+        r.fail('here', f'/projects/ has only its title, and the label should read "# Projects": {c}')
     for name, w, path in [('1000 px', 1000, '/')] + [('a world', 1440, u.replace(r.dist, '')) for u in r.dist_pages if '/work/frammenti/' in u]:
         ctx, pg = r.page(w, 900)
         pg.goto(r.dist + path, wait_until='networkidle')
@@ -638,6 +646,13 @@ HEADER_PROBE = """(() => {
 
 @check
 def header(r):
+    ctx = r.browser.new_context(viewport={'width': 1440, 'height': 900})
+    ctx.add_init_script("try { localStorage.setItem('theme', 'night') } catch (e) {}")
+    pg = ctx.new_page()
+    pg.goto(r.dist + '/', wait_until='networkidle')
+    if pg.evaluate('document.documentElement.dataset.theme') != 'day':
+        r.fail('header', 'a stored night theme should be ignored: the switch is hidden, so the page is day')
+    ctx.close()
     for w, h in VIEWS:
         ctx, pg = r.page(w, h)
         pg.goto(r.fix + '/', wait_until='networkidle')
@@ -651,7 +666,8 @@ def header(r):
         ctx.close()
         if world.pop('theme') != 'none':
             r.fail('header', f'{w}: the theme switch shows on a world page')
-        home.pop('theme')
+        if home.pop('theme') != 'none':
+            r.fail('header', f'{w}: the theme switch should be hidden for now (day only)')
         diff = {k: (home[k], world[k]) for k in home if home[k] != world[k]}
         if diff:
             r.fail('header', f'{w}: the world page moved the header: {diff}')

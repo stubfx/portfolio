@@ -264,3 +264,35 @@ test('the tag filter script: on a page whose gallery has a tag bar, nowhere else
   assert.match(read(p, 'projects/index.html'), /<script type="module" src="\/assets\/tags\.js"><\/script>/);
   assert.doesNotMatch(read(p, 'index.html'), /tags\.js/);
 });
+
+test('the file bar holds the site\'s doors on every page, worlds too, the current one marked (Luca: "home/my work/aboutme", and the cv for recruiters)', async () => {
+  const p = fixture({ 'work/a/world.css': ':root{--paper:#000000}\n', 'cv.md': PAGE('Luca Molluso.') });
+  assert.equal((await run(p)).ok, true);
+  const nav = (rel) => /<nav class="tabs" aria-label="Site">(.*?)<\/nav>/.exec(read(p, rel))?.[1];
+  assert.equal(nav('index.html'), '<a href="/" aria-current="page">home</a><a href="/projects/">work</a><a href="/about/">about</a><a href="/cv/">cv</a>');
+  assert.match(nav('cv/index.html'), /<a href="\/cv\/" aria-current="page">cv<\/a>/);
+  assert.match(nav('work/a/index.html'), /<a href="\/projects\/" aria-current="page">work<\/a>/);
+  assert.doesNotMatch(nav('now/index.html'), /aria-current/);
+});
+
+test('a link to a project carries its cover on frame pages, and the hover script comes with it; never on a world', async () => {
+  const p = fixture({ 'extra.md': PAGE('Extra', '[See A](work/a.md).') });
+  assert.equal((await run(p)).ok, true);
+  assert.match(read(p, 'extra/index.html'), /<a href="\/work\/a\/" data-cover="\/work\/a\/p\.[^"]+">See A<\/a>/);
+  assert.match(read(p, 'extra/index.html'), /<script type="module" src="\/assets\/peek\.js"><\/script>/);
+  const w = fixture({ 'work/a/world.css': ':root{--paper:#000000}\n', 'projects.md': PAGE('Projects', '- [A](work/a.md): Idea. #3d') });
+  assert.equal((await run(w)).ok, true);
+  assert.doesNotMatch(read(w, 'work/a/index.html'), /peek\.js|data-cover/);
+  assert.doesNotMatch(read(w, 'projects/index.html'), /peek\.js|data-cover/); // Luca: "in the projects page, no image on hover"
+});
+
+test('a page titled with the name itself (the CV) is named by its file in the tab', async () => {
+  const p = fixture({ 'cv.md': PAGE('Luca Molluso.') });
+  assert.equal((await run(p)).ok, true);
+  assert.match(read(p, 'cv/index.html'), /<title>CV · Luca Molluso<\/title>/);
+});
+
+test('the head script paints day, whatever an old visit stored (the switch is hidden for now)', () => {
+  assert.doesNotMatch(HEAD_SCRIPT, /localStorage/);
+  assert.match(HEAD_SCRIPT, /dataset\.theme="day"/);
+});
