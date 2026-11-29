@@ -3,7 +3,7 @@
 Local only, never in CI. Builds dist/ and the fixture site (test/fixtures/e2e: an embed and a clip with sound,
 which the real content doesn't have yet), serves both with build.mjs's server (Range support for video), and runs:
 
-  shots     home and about in day and night, and a case (a world) as presented, 1440x900 and 390x844, into test/e2e/shots/
+  shots     home and about (day only for now), and a case (a world) as presented, 1440x900 and 390x844, into test/e2e/shots/
   reference the same views of prototype/index.html (restore it from commit 8a73210), into test/e2e/shots/reference/
   console   no console errors or page errors
   offsite   no request to another origin while loading and scrolling every page
