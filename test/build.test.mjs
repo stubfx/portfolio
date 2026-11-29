@@ -101,6 +101,8 @@ test('sitemap and robots', () => {
   assert.match(map, /<loc>https:\/\/lucamolluso\.com\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   assert.ok(!map.includes('404'));
   assert.match(read(root, 'robots.txt'), /Sitemap: https:\/\/lucamolluso\.com\/sitemap\.xml/);
+  assert.match(map, /<urlset [^>]*xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
+  assert.match(map, /<loc>https:\/\/lucamolluso\.com\/work\/a\/<\/loc>.*?<image:image><image:loc>https:\/\/lucamolluso\.com\/work\/a\/p\.[^<]+<\/image:loc><\/image:image>/); // a page's pictures, for image search
 });
 
 test('every page has the CSP and the hash matches HEAD_SCRIPT', () => {
@@ -144,23 +146,23 @@ test('status line: edits, sample, uncommitted', () => {
 
 test('head: title, description, canonical, alternate, Open Graph', () => {
   const a = read(root, 'work/a/index.html');
-  assert.match(a, /<title>A · Luca Molluso<\/title>/);
+  assert.match(a, /<title>A · Luca Molluso, Technical Artist<\/title>/);
   assert.match(a, /<meta name="description" content="d">/);
   assert.match(a, /<link rel="canonical" href="https:\/\/lucamolluso\.com\/work\/a\/">/);
   assert.match(a, /<link rel="alternate" type="text\/markdown" href="\/work\/a\.md">/);
   assert.match(a, /<meta property="og:image" content="https:\/\/lucamolluso\.com\/work\/a\/p\.jpg">/);
-  assert.match(read(root, 'index.html'), /<title>Luca Molluso<\/title>[\s\S]*og:image" content="https:\/\/lucamolluso\.com\/work\/a\/clip\.jpg"/);
+  assert.match(read(root, 'index.html'), /<title>Luca Molluso · Technical Artist<\/title>[\s\S]*og:image" content="https:\/\/lucamolluso\.com\/work\/a\/clip\.jpg"/);
   assert.match(read(root, 'now/index.html'), /og:image" content="https:\/\/lucamolluso\.com\/og\.jpg"/);
   assert.match(a, /<a class="btn rawlink" href="\/work\/a\.md">raw<\/a>/);
   assert.match(a, /<div class="path" id="path"><a href="\/">lucamolluso\.com<\/a>\/work\/<b>a\.md<\/b><\/div>/);
 });
 
-test('media.js only where needed; JSON-LD only on home', () => {
+test('media.js only where needed; the full profile in JSON-LD on the homepage, none on Now', () => {
   assert.match(read(root, 'index.html'), /<script type="module" src="\/assets\/media\.js"><\/script>/);
   assert.ok(!read(root, 'now/index.html').includes('media.js'));
   assert.ok(!read(root, 'work/a/index.html').includes('media.js'));
   const ld = /<script type="application\/ld\+json">([^<]+)<\/script>/.exec(read(root, 'index.html'));
-  assert.equal(JSON.parse(ld[1]).jobTitle, 'Technical Artist');
+  assert.equal(JSON.parse(ld[1])['@graph'].find((x) => x['@type'] === 'Person').jobTitle, 'Technical Artist');
   assert.ok(!read(root, 'now/index.html').includes('ld+json'));
   for (const p of pages) assert.match(read(root, p), /<script type="module" src="\/assets\/main\.js"><\/script>/);
 });
@@ -289,10 +291,39 @@ test('a link to a project carries its cover on frame pages, and the hover script
 test('a page titled with the name itself (the CV) is named by its file in the tab', async () => {
   const p = fixture({ 'cv.md': PAGE('Luca Molluso.') });
   assert.equal((await run(p)).ok, true);
-  assert.match(read(p, 'cv/index.html'), /<title>CV · Luca Molluso<\/title>/);
+  assert.match(read(p, 'cv/index.html'), /<title>CV · Luca Molluso, Technical Artist<\/title>/);
 });
 
 test('the head script paints day, whatever an old visit stored (the switch is hidden for now)', () => {
   assert.doesNotMatch(HEAD_SCRIPT, /localStorage/);
   assert.match(HEAD_SCRIPT, /dataset\.theme="day"/);
+});
+
+// search engines: who Luca is and what each page is, in their own formats (Luca: "make sure this portfolio is literally
+// a SEO spammer without altering the words in it"), and nothing that could read as spam
+const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap((m) => { const j = JSON.parse(m[1]); return j['@graph'] ?? [j]; });
+test('structured data: the homepage says who Luca is; a project is a creative work with its breadcrumbs; About and the CV are his profile; /projects/ is a list', async () => {
+  const p = fixture({ 'projects.md': PAGE('Projects', '- [A](work/a.md): Idea. #3d'), 'cv.md': PAGE('Luca Molluso.'), 'about.md': PAGE('About me.') });
+  assert.equal((await run(p)).ok, true);
+  const home = ld(read(p, 'index.html'));
+  const person = home.find((x) => x['@type'] === 'Person');
+  assert.equal(person.jobTitle, 'Technical Artist');
+  assert.equal(person.worksFor.name, 'Accenture Song');
+  assert.ok(person.alumniOf.some((o) => /AANT/.test(o.name)));
+  assert.ok(person.knowsAbout.includes('Real-time 3D'));
+  assert.ok(person.sameAs.includes('https://www.linkedin.com/in/luca-molluso'));
+  assert.ok(home.some((x) => x['@type'] === 'WebSite' && x.url === 'https://lucamolluso.com/'));
+  const work = ld(read(p, 'work/a/index.html'));
+  const cw = work.find((x) => x['@type'] === 'CreativeWork');
+  assert.equal(cw.name, 'A');
+  assert.equal(cw.author['@id'], 'https://lucamolluso.com/#luca');
+  assert.match(cw.image, /^https:\/\/lucamolluso\.com\/work\/a\/p\./);
+  assert.deepEqual(work.find((x) => x['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name), ['Luca Molluso', 'Projects', 'A']);
+  for (const f of ['about/index.html', 'cv/index.html']) assert.equal(ld(read(p, f)).find((x) => x['@type'] === 'ProfilePage').mainEntity['@id'], 'https://lucamolluso.com/#luca', f);
+  const list = ld(read(p, 'projects/index.html')).find((x) => x['@type'] === 'CollectionPage');
+  assert.deepEqual(list.mainEntity.itemListElement.map((i) => i.url), ['https://lucamolluso.com/work/a/']);
+});
+
+test('every page lets search engines show large previews of its images', async () => {
+  for (const f of pages) assert.match(read(root, f), /<meta name="robots" content="index, follow, max-image-preview:large">/, f);
 });

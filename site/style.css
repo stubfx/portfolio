@@ -254,20 +254,21 @@ pre .m,pre .k{color:var(--grey)}
 .wip{background:var(--ink);color:var(--paper);font:12px/1.45 var(--fmono);letter-spacing:.02em;text-transform:none;padding:9px var(--fpad);font-variant-ligatures:none}
 .wip b{font-weight:700}
 .wip a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
-.bar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--fpad);
+.bar{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:minmax(0,46ch) auto 1fr;align-items:center;gap:16px;padding:10px var(--fpad);
   font:12px/1.2 var(--fmono);letter-spacing:0;word-spacing:0;text-transform:none;text-align:left;text-shadow:none;font-variant-ligatures:none;
   background:var(--bar);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .bar :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .bar .path{color:var(--mk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bar .path a{color:var(--mk);text-decoration:none}
 .bar .path b{color:var(--ink);font-weight:400}
-.bar .right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.bar .path{grid-column:1} /* its own column, 46 characters: the longest page name fits, and the doors never move (Luca) */
+.bar .right{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px;flex-shrink:0}
 #themeseg{display:none} /* day only for now (Luca: "you can remove the day night selector [...] this is paper after all") */
-.bar .tabs{display:flex;gap:clamp(14px,2vw,28px);margin-right:auto;margin-left:clamp(12px,3vw,48px)} /* home, work, about */
+.bar .tabs{grid-column:2;display:flex;gap:clamp(14px,2vw,28px);margin-left:clamp(0px,2vw,32px)} /* home, work, about, cv */
 .bar .tabs a{color:var(--mk);text-decoration:none}
 .bar .tabs a:hover{color:var(--ink)}
 .bar .tabs a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-@media (max-width:720px){.bar .path{display:none}.bar .tabs{margin-left:0}}
+@media (max-width:720px){.bar{grid-template-columns:auto 1fr}.bar .path{display:none}.bar .tabs{grid-column:1;margin-left:0}.bar .right{grid-column:2}}
 .btn,.seg{display:inline-flex;border:1px solid var(--ink)}
 .btn{background:none;padding:6px 9px;font:inherit;letter-spacing:inherit;text-transform:inherit;word-spacing:inherit;text-shadow:inherit;color:var(--ink);cursor:pointer;min-width:7.2em;justify-content:center;text-decoration:none}
 .btn:hover{background:var(--ink);color:var(--paper)}

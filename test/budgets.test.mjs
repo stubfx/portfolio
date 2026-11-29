@@ -27,8 +27,9 @@ const worldOf = (page) => /<link rel="stylesheet" href="\/([^"]+\/world\.css)">/
 test('HTML + CSS under 40 KB per page, plus up to 20 KB for a world', () => {
   for (const page of html()) {
     const world = worldOf(page);
-    // "excluding media": the <picture> and <video> markup that points at the files (srcset lists) counts with the media
-    const html = fs.readFileSync(path.join(out, page), 'utf8').replace(/<picture>[\s\S]*?<\/picture>|<video\b[\s\S]*?<\/video>/g, '');
+    // "excluding media": the <picture> and <video> markup that points at the files (srcset lists) counts with the media;
+    // the structured data is for crawlers, not for drawing the page, and has its own budget below
+    const html = fs.readFileSync(path.join(out, page), 'utf8').replace(/<picture>[\s\S]*?<\/picture>|<video\b[\s\S]*?<\/video>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
     const total = Buffer.byteLength(html) + size('assets/style.css') + (world ? size(world) : 0);
     assert.ok(total < (world ? 60 : 40) * KB, `${page}: ${total} bytes`);
     if (world) assert.ok(size(world) < 20 * KB, `${world}: ${size(world)} bytes`);
@@ -105,4 +106,11 @@ test('tags.js, the gallery filter, under 1 KB gzipped', () => {
 test('peek.js, the hover cover, under 1 KB gzipped', () => {
   const gz = zlib.gzipSync(fs.readFileSync(path.join(out, 'assets/peek.js'))).length;
   assert.ok(gz < 1 * KB, `${gz} bytes`);
+});
+
+test('structured data under 3 KB per page', () => {
+  for (const page of html()) {
+    const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(out, page), 'utf8'))?.[1] ?? '';
+    assert.ok(Buffer.byteLength(ld) < 3 * KB, `${page}: ${Buffer.byteLength(ld)} bytes`);
+  }
 });

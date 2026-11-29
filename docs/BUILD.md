@@ -241,3 +241,14 @@ object-src 'none'; base-uri 'none'; form-action 'none'
 ```
 
 `data:` images are the grain's noise tile, drawn in the page. Markup has no inline `style` attributes and no inline scripts besides the theme script and the JSON-LD data block.
+
+## 16. Search engines
+
+Luca, 2026-11-29: "make sure this portfolio is literally a SEO spammer without altering the words in it." So the build tells search engines, in their own formats, exactly who Luca is and what each page is, and changes no word of the copy. Nothing that reads as spam to them: no hidden text, no keyword lists (they penalise both); the rest is the content and the links people make to it.
+
+- **Titles:** the homepage is "Luca Molluso · Technical Artist"; every other page "<title> · Luca Molluso, Technical Artist" (the CV: "CV · Luca Molluso, Technical Artist").
+- **Structured data** (`lib/seo.mjs`, one schema.org JSON-LD `@graph` per page): the homepage is a `WebSite` plus the full `Person` (Technical Artist, works for Accenture Song, alumnus of AANT, ITIS M. Faraday and the Santa Cecilia conservatory, the skills of the CV as `knowsAbout`, Italian and English, LinkedIn and GitHub as `sameAs`); About and the CV are `ProfilePage`s with the person; /projects/ is a `CollectionPage` listing every project; a project page is a `CreativeWork` (its title, description, cover, Luca as author) with a `BreadcrumbList` (Luca Molluso > Projects > the page). The person's facts are the CV's: change them together. Structured data has its own budget, 3 KB per page, outside the page budget.
+- **`sitemap.xml`:** every page with its last edit (from git) and its pictures (each photo, each clip's and embed's poster) for image search; `robots.txt` points to it.
+- **Every page:** `<meta name="robots" content="index, follow, max-image-preview:large">` (large image previews in results), `og:site_name`, the canonical URL, the description, Open Graph and the social image (the page's first media).
+- **Left to Luca** (they need his accounts): verify the site in Google Search Console and Bing Webmaster Tools and submit the sitemap there; link the site from LinkedIn and the GitHub profile; an ArtStation mirror (where game studios look).
+

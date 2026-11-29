@@ -646,6 +646,16 @@ HEADER_PROBE = """(() => {
 
 @check
 def header(r):
+    # the doors never move from page to page, whatever the file path's length (Luca: "the menu should not move when the page changes")
+    for w in (1440, 1024, 390):
+        xs = {}
+        for path in ('/', '/work/pieux-etablissements/', '/cv/', '/projects/'):
+            ctx, pg = r.page(w, 900)
+            pg.goto(r.dist + path, wait_until='networkidle')
+            xs[path] = pg.evaluate("Math.round(document.querySelector('.bar .tabs').getBoundingClientRect().left)")
+            ctx.close()
+        if len(set(xs.values())) != 1:
+            r.fail('header', f'{w}: the doors move from page to page: {xs}')
     ctx = r.browser.new_context(viewport={'width': 1440, 'height': 900})
     ctx.add_init_script("try { localStorage.setItem('theme', 'night') } catch (e) {}")
     pg = ctx.new_page()

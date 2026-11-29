@@ -136,7 +136,7 @@ test('the three doors sit in the file bar, the current one underlined; on a phon
   const src = fs.readFileSync('site/style.css', 'utf8');
   const frame = src.slice(src.indexOf('@layer frame{'));
   assert.match(frame, /\.bar \.tabs a\[aria-current="page"\]\{[^}]*text-decoration:underline/);
-  assert.match(frame, /@media \(max-width:720px\)\{\.bar \.path\{display:none\}/);
+  assert.match(frame, /@media \(max-width:720px\)\{\.bar\{grid-template-columns:auto 1fr\}\.bar \.path\{display:none\}/);
 });
 
 test('the hover cover floats under the pointer, never in its way, and is never printed', () => {
@@ -164,4 +164,10 @@ test('a generic table in the frame look: its label column never splits a word; o
 test('the red underline: the words stay ink, a red line under them; red is the accent for an idea, an inspiration, an innovation', () => {
   assert.match(rule('mark.ul'), /background:none/);
   assert.match(rule('mark.ul'), /text-decoration-color:var\(--red\)/);
+});
+
+test('the doors never move: the path has a column of its own, wide enough for the longest page name (Luca: "reserve enough space for the page names")', () => {
+  const src = fs.readFileSync('site/style.css', 'utf8');
+  const frame = src.slice(src.indexOf('@layer frame{'));
+  assert.match(frame, /\.bar\{[^}]*display:grid;grid-template-columns:minmax\(0,46ch\) auto 1fr/);
 });
