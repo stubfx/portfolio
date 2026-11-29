@@ -137,7 +137,7 @@ The site's build and tests call `git` directly (Luca's exemption from the machin
 
 - `/llms.txt` is `content/index.md`, byte for byte. Its Work and Contact sections are link lists, so they parse as llms.txt file lists.
 - `/llms-full.txt` and raw `.md` for every page, linked with `rel="alternate"`.
-- **copy .md** (`copy.js`): copies the page's Markdown with `navigator.clipboard.writeText` (the raw text is fetched from the `.md` URL); on failure it shows the raw view and selects it. The label reads "copied" for 1.6 s.
+- **copy.md** (`copy.js`): copies the page's Markdown with `navigator.clipboard.writeText` (the raw text is fetched from the `.md` URL); on failure it shows the raw view and selects it. The label reads "copied" for 1.6 s.
 - Clean semantic HTML, `lang="en"`.
 
 ## 9. Theme switch and raw view

@@ -1,4 +1,4 @@
-// copy .md (the page's Markdown, for a reader's own AI) and the rendered/raw switch. Both fetch the raw .md once.
+// copy.md (the page's Markdown, for a reader's own AI) and the rendered/raw switch. Both fetch the raw .md once.
 const $ = (id) => document.getElementById(id);
 let source = null;
 
@@ -21,7 +21,7 @@ async function setRaw(on) {
 function flash(text) {
   const b = $('copy');
   b.textContent = text;
-  setTimeout(() => { b.textContent = 'copy .md'; }, 1600);
+  setTimeout(() => { b.textContent = 'copy.md'; }, 1600);
 }
 
 export function initCopy() {

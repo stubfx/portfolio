@@ -98,7 +98,7 @@ History: v1 handwritten marks (dropped: I work digitally). v2 dense review layer
 - **Video.** `![alt](clip.mp4)` is a silent loop that plays while on screen (pausable, still when reduced motion is on); a longer clip gets controls. `![alt](https://youtu.be/…)` shows my poster and loads YouTube or Vimeo only when pressed.
 - **Logic as text.** Monospace diagrams in code blocks: the Me lane in ink, the Machine lane in grey.
 - **History.** An editor-style status line under each page: file name, number of edits, last edit, link to its history in the repo (stubfx/portfolio). Redirects appear as a `log` block of real commits to the direction file. All built from git at deploy time; the draft's numbers are samples.
-- **File bar.** Path, a **copy .md** button (copies the page as Markdown so a reader can paste it into their AI), the day/night switch, and the raw view.
+- **File bar.** Path, a **copy.md** button (copies the page as Markdown so a reader can paste it into their AI), the day/night switch, and the raw view.
 - **WIP banner** above the file bar, automatically, until three real cases are live.
 
 **Homepage = the llms.txt.** H1 name, a one-line summary in a blockquote, then H2 sections; Work and Contact are link lists, so they parse as llms.txt file lists. The same file is served at `/`, `/index.md` and `/llms.txt`. The "How I work" section was cut: the cases show it.
@@ -136,7 +136,7 @@ Launch with three real cases. Mods and servers appear as supporting proof (links
 - `/work/<case>.md`: each case page, the same file people read.
 - `/cv.md`: the master CV, from the same source as the profile doc.
 - JSON-LD `Person` schema in the rendered page head.
-- **copy .md** on every page for readers who bring their own AI.
+- **copy.md** on every page for readers who bring their own AI.
 
 Context: llms.txt reach is still low (Ahrefs, May 2026: 97% of published files got zero requests), but coding agents do fetch it, and Chrome Lighthouse checks for it in its experimental Agentic Browsing audits. Here it costs nothing: the homepage already is one.
 

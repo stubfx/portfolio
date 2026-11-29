@@ -11,7 +11,7 @@ const DIR = 'site/fonts';
 const FILES = { display: 'archivo-black.woff2', text: 'dm-sans.woff2', mono: 'jetbrains-mono.woff2' };
 // Text the site itself prints in the mono (file bar, status line, banner, media tags).
 const UI_MONO = 'WIP · This site is being rebuilt in the open, on GitHub. Sample content and numbers for now. lucamolluso.com/ '
-  + 'copy .md copied selected day night rendered raw edits last edit history sample data not committed yet '
+  + 'copy.md copied selected day night rendered raw edits last edit history sample data not committed yet '
   + '# case idea year pause play ▶ YouTube · loads on play Vimeo · loads on play ## > - 1. | ``` --- == ![ ]( )';
 
 const coverage = () => JSON.parse(fs.readFileSync(path.join(DIR, 'coverage.json'), 'utf8'));
