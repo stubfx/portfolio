@@ -37,6 +37,10 @@ const run = (root) => build({ contentDir: path.join(root, 'content'), outDir: pa
 const read = (root, rel) => fs.readFileSync(path.join(root, 'dist', rel), 'utf8');
 const pages = ['index.html', 'now/index.html', 'work/a/index.html', '404.html', 'extra/index.html'];
 
+test('every frame page preloads its three fonts: with font-display optional, a font found late is skipped for the page (the bar would show in the fallback)', () => {
+  for (const p of pages) for (const f of ['archivo-black', 'dm-sans', 'jetbrains-mono']) assert.match(read(root, p), new RegExp(`<link rel="preload" href="/assets/fonts/${f}\\.woff2" as="font" type="font/woff2" crossorigin>`), `${p} ${f}`);
+});
+
 test('every page names its author', () => {
   for (const p of pages) assert.match(read(root, p), /<meta name="author" content="Luca Molluso">/, p);
 });
@@ -214,6 +218,7 @@ test('a page with a world: its stylesheet in the world layer, its fonts preloade
   assert.match(html, /<link rel="stylesheet" href="\/assets\/style\.css">\n<link rel="stylesheet" href="\/work\/a\/world\.css">/);
   assert.match(html, /<link rel="preload" href="\/work\/a\/fonts\/w\.woff2" as="font" type="font\/woff2" crossorigin>/);
   assert.doesNotMatch(html, /archivo-black\.woff2|dm-sans\.woff2/);
+  assert.match(html, /<link rel="preload" href="\/assets\/fonts\/jetbrains-mono\.woff2" as="font" type="font\/woff2" crossorigin>/); // the shared bar's mono, on worlds too
   assert.match(html, /<meta name="theme-color" content="#0a0a0a">/);
   assert.match(html, /<script type="module" src="\/work\/a\/world\.js"><\/script>/);
   assert.match(html, /<main class="page" id="page"><header class="s" data-s="intro"><h1 id="a">/);

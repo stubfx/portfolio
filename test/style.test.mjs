@@ -175,7 +175,7 @@ test('a list under a ## Skills heading sets in a grid: three columns from 900 px
 test('the copy button keeps one width whatever it says (copy.md, copied, selected), on a phone too (Luca: "it should stay fixed")', () => {
   const src = fs.readFileSync('site/style.css', 'utf8');
   const frame = src.slice(src.indexOf('@layer frame{'));
-  assert.match(frame, /\.bar #copy\{min-width:calc\(8ch \+ 20px\)\}/);
+  assert.match(frame, /\.bar #copy\{min-width:calc\(8ch \+ 22px\)\}/); // 2 px over the longest label, so the fallback face's rounding can't widen it either
 });
 
 test('the posts list is a list of timeline entries: no bullets, no indent (the date column sits where a year does)', () => {
