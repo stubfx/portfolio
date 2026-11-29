@@ -177,3 +177,8 @@ test('the copy button keeps one width whatever it says (copy.md, copied, selecte
   const frame = src.slice(src.indexOf('@layer frame{'));
   assert.match(frame, /\.bar #copy\{min-width:calc\(8ch \+ 20px\)\}/);
 });
+
+test('the posts list is a list of timeline entries: no bullets, no indent (the date column sits where a year does)', () => {
+  assert.match(rule('.posts'), /list-style:none/);
+  assert.match(rule('.posts'), /padding:0/);
+});

@@ -255,3 +255,12 @@ test('glued units stay small: no chains of short words, and a block already endi
   assert.equal(r('We printed a prototype.\n'), `<p>We printed a${NB}prototype.</p>`);
   assert.equal(r('Made of the stone.\n'), `<p>Made of the${NB}stone.</p>`);
 });
+
+test('the posts page: each post an entry, its date in the year column, its title a link, its description under it (docs/CONTENT.md, "The blog")', () => {
+  const items = [
+    { title: 'How this site is built.', href: 'blog/2026-11-29-this-site.md', note: 'Markdown pages, **zero** dependencies.', date: '2026-11-29' },
+    { title: 'Older.', href: 'blog/2026-10-02-older.md', note: 'Before.', date: '2026-10-02' },
+  ];
+  const html = renderBlocks([{ type: 'posts', line: 9, items }], { link: (href) => ({ href: `/${href.replace(/\.md$/, '/')}`, external: false }), media: () => null });
+  assert.match(html, /^<ol class="posts"><li class="entry"><p class="when"><time datetime="2026-11-29">2026-11-29<\/time><\/p><h3><span class="mk hang" aria-hidden="true">-<\/span><a href="\/blog\/2026-11-29-this-site\/">How this site is built\.<\/a><\/h3><p>Markdown pages, <strong>zero<\/strong>\u00a0dependencies\.<\/p><\/li><li class="entry">.*2026-10-02.*<\/li><\/ol>$/);
+});

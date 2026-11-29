@@ -278,6 +278,39 @@ test('the file bar holds the site\'s doors on every page, worlds too, the curren
   assert.doesNotMatch(nav('now/index.html'), /aria-current/);
 });
 
+const BLOG = { 'blog.md': '# Blog.\n\n> Notes from the work.\n\nFollow it in a feed reader: [feed.xml](feed.xml).\n\n## Posts\n\n<!-- posts -->\n', 'blog/2026-11-29-x.md': PAGE('A post.', 'Body.') };
+test('the blog: a door between work and about once there is a posts page, current on the page and on its posts', async () => {
+  const p = fixture({ ...BLOG, 'cv.md': PAGE('Luca Molluso.') });
+  const res = await run(p);
+  assert.equal(res.ok, true, JSON.stringify(res.problems));
+  const nav = (rel) => /<nav class="tabs" aria-label="Site">(.*?)<\/nav>/.exec(read(p, rel))?.[1];
+  assert.equal(nav('index.html'), '<a href="/" aria-current="page">home</a><a href="/projects/">work</a><a href="/blog/">blog</a><a href="/about/">about</a><a href="/cv/">cv</a>');
+  for (const f of ['blog/index.html', 'blog/2026-11-29-x/index.html']) assert.match(nav(f), /<a href="\/blog\/" aria-current="page">blog<\/a>/, f);
+});
+
+test('the blog: the posts page lists its posts, in the page and in its published Markdown; a post says when it was published', async () => {
+  const p = fixture(BLOG);
+  assert.equal((await run(p)).ok, true);
+  assert.match(read(p, 'blog/index.html'), /<ol class="posts"><li class="entry"><p class="when"><time datetime="2026-11-29">2026-11-29<\/time><\/p><h3>.*?<a href="\/blog\/2026-11-29-x\/">A post\.<\/a>/);
+  assert.match(read(p, 'blog/index.html'), /<a href="\/feed\.xml">feed\.xml<\/a>/);
+  assert.match(read(p, 'blog.md'), /## Posts\n\n- \[A post\.\]\(blog\/2026-11-29-x\.md\): d\n/);
+  assert.match(read(p, 'llms-full.txt'), /- \[A post\.\]\(blog\/2026-11-29-x\.md\): d/);
+  assert.match(read(p, 'blog/2026-11-29-x/index.html'), /<footer class="status" id="status"><span><b>2026-11-29-x\.md<\/b><\/span><span>published Nov 29, 2026<\/span><span>1 edit<\/span>/);
+});
+
+test('the blog: a post is an article to link previews; every page points feed readers at the feed, and nothing changes without a blog', async () => {
+  const p = fixture(BLOG);
+  assert.equal((await run(p)).ok, true);
+  const post = read(p, 'blog/2026-11-29-x/index.html');
+  assert.match(post, /<meta property="og:type" content="article">/);
+  assert.match(post, /<meta property="article:published_time" content="2026-11-29">/);
+  for (const f of ['index.html', 'now/index.html', 'blog/index.html', 'blog/2026-11-29-x/index.html']) {
+    assert.match(read(p, f), /<link rel="alternate" type="application\/atom\+xml" title="Blog · Luca Molluso" href="\/feed\.xml">/, f);
+  }
+  assert.match(read(p, 'blog/index.html'), /<meta property="og:type" content="website">/);
+  for (const f of pages) assert.doesNotMatch(read(root, f), /atom\+xml|article:|blog/, f);
+});
+
 test('a link to a project carries its cover on frame pages, and the hover script comes with it; never on a world', async () => {
   const p = fixture({ 'extra.md': PAGE('Extra', '[See A](work/a.md).') });
   assert.equal((await run(p)).ok, true);
