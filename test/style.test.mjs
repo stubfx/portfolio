@@ -178,7 +178,7 @@ test('the copy button keeps one width whatever it says (copy.md, copied, selecte
   assert.match(frame, /\.bar #copy\{min-width:calc\(8ch \+ 22px\)\}/); // 2 px over the longest label, so the fallback face's rounding can't widen it either
 });
 
-test('the posts list is a list of timeline entries: no bullets, no indent (the date column sits where a year does)', () => {
-  assert.match(rule('.posts'), /list-style:none/);
-  assert.match(rule('.posts'), /padding:0/);
+test('the notes list is a list of timeline entries: no bullets, no indent (the date column sits where a year does)', () => {
+  assert.match(rule('.notes'), /list-style:none/);
+  assert.match(rule('.notes'), /padding:0/);
 });

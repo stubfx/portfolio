@@ -10,7 +10,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   embed     no iframe before a click; after one, a single youtube-nocookie iframe (the player itself is stubbed)
   loops     play when on screen, pause off screen, Space toggles with the tag shown, reduced motion keeps controls
   nojs      readable without JavaScript: text, raw link, videos paused with controls, no JS-only buttons
-  cls       layout shift under 0.05 while fonts load (fonts delayed 800 ms), 1440 and 390 wide: home, about, cv, a world, a post
+  cls       layout shift under 0.05 while fonts load (fonts delayed 800 ms), 1440 and 390 wide: home, about, cv, a world, a note
   overflow  no horizontal scrolling at 360 px
   focus     every Tab stop shows an outline of at least 2 px
   graph     logic graphs: hidden until in view, then drawn in full; finished at once with reduced motion or without JavaScript
@@ -27,7 +27,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   orphans   no text block that wraps ends on one word alone (widows and orphans), every page, 360 to 1920 px
   punch     the frame look's punch line breaks between its sentences and leaves no word alone (Luca: "not break the phrase
             in a weird way"), at 360 to 2560 px
-  blog      the fixture's /blog/: the door, current; posts newest first; each date beside its title at 1440, above it on a
+  notes      the fixture's /notes/: the door, current; notes newest first; each date beside its title at 1440, above it on a
             phone; the bar still fits at 360; /feed.xml served as XML
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
@@ -241,9 +241,9 @@ def nojs(r):
 @check
 def cls(r):
     for w, h in VIEWS:
-        # the frame's text pages (the fallback faces must wrap as the fonts do) and a world; a post once there is one
-        post = [u for u in r.dist_pages if '/blog/20' in u][:1]
-        for url in (r.dist + '/', r.dist + '/about/', r.dist + '/cv/', r.dist + '/work/frammenti/', *post):
+        # the frame's text pages (the fallback faces must wrap as the fonts do) and a world; a note once there is one
+        note = [u for u in r.dist_pages if '/notes/20' in u][:1]
+        for url in (r.dist + '/', r.dist + '/about/', r.dist + '/cv/', r.dist + '/work/frammenti/', *note):
             ctx, pg = r.page(w, h)
             pg.route('**/*.woff2', lambda route: (time.sleep(0.8), route.continue_()))
             pg.goto(url, wait_until='load')
@@ -713,8 +713,8 @@ def header(r):
     # the doors never move from page to page, whatever the file path's length (Luca: "the menu should not move when the page changes")
     for w in (1440, 1024, 390):
         xs = {}
-        posts = [u.replace(r.dist, '') for u in r.dist_pages if '/blog/' in u][:2]  # the posts page and a post, once there is a blog
-        for path in ('/', '/work/pieux-etablissements/', '/cv/', '/projects/', *posts):
+        note_pages = [u.replace(r.dist, '') for u in r.dist_pages if '/notes/' in u][:2]  # the notes page and a note, once there are notes
+        for path in ('/', '/work/pieux-etablissements/', '/cv/', '/projects/', *note_pages):
             ctx, pg = r.page(w, 900)
             pg.goto(r.dist + path, wait_until='networkidle')
             xs[path] = pg.evaluate("Math.round(document.querySelector('.bar .tabs').getBoundingClientRect().left)")
@@ -751,8 +751,8 @@ def header(r):
 
 
 
-BLOG_PROBE = """(() => {
-  const items = [...document.querySelectorAll('ol.posts > li')].map((li) => {
+NOTES_PROBE = """(() => {
+  const items = [...document.querySelectorAll('ol.notes > li')].map((li) => {
     const t = li.querySelector('time').getBoundingClientRect(), h = li.querySelector('h3').getBoundingClientRect();
     return { date: li.querySelector('time').getAttribute('datetime'), beside: t.right <= h.left + 1 && t.top < h.bottom && h.top < t.bottom, above: t.bottom <= h.top + 1 };
   });
@@ -764,32 +764,32 @@ BLOG_PROBE = """(() => {
 
 
 @check
-def blog(r):
+def notes(r):
     for w, h in ((1440, 900), (390, 844), (360, 740)):
         ctx, pg = r.page(w, h)
-        res = pg.goto(r.fix + '/blog/', wait_until='networkidle')
+        res = pg.goto(r.fix + '/notes/', wait_until='networkidle')
         if res.status != 200:
             ctx.close()
-            r.fail('blog', f'{w}: the fixture has no /blog/ ({res.status})')
+            r.fail('notes', f'{w}: the fixture has no /notes/ ({res.status})')
             return
-        s = pg.evaluate(BLOG_PROBE)
+        s = pg.evaluate(NOTES_PROBE)
         ctx.close()
-        if s['doors'] != ['home', 'work', 'blog', 'about', 'cv'] or s['current'] != 'blog':
-            r.fail('blog', f'{w}: the doors are {s["doors"]}, current {s["current"]}')
+        if s['doors'] != ['home', 'work', 'notes', 'about', 'cv'] or s['current'] != 'notes':
+            r.fail('notes', f'{w}: the doors are {s["doors"]}, current {s["current"]}')
         dates = [i['date'] for i in s['items']]
         if len(dates) < 2 or dates != sorted(dates, reverse=True):
-            r.fail('blog', f'{w}: the posts should be newest first: {dates}')
+            r.fail('notes', f'{w}: the notes should be newest first: {dates}')
         side = 'beside' if w >= 1100 else 'above'
         if not all(i[side] for i in s['items']):
-            r.fail('blog', f'{w}: each date should sit {side} its title: {s["items"]}')
+            r.fail('notes', f'{w}: each date should sit {side} its title: {s["items"]}')
         if s['clash'] or s['wide']:
-            r.fail('blog', f'{w}: the bar no longer fits with the blog door (clash {s["clash"]}, page wider than the screen {s["wide"]})')
+            r.fail('notes', f'{w}: the bar no longer fits with the notes door (clash {s["clash"]}, page wider than the screen {s["wide"]})')
     ctx, pg = r.page()
     feed = ctx.request.get(r.fix + '/feed.xml')
     status, kind, body = feed.status, feed.headers.get('content-type', ''), feed.text()
     ctx.close()
     if status != 200 or 'xml' not in kind or not body.startswith('<?xml'):
-        r.fail('blog', f'/feed.xml: {status} {kind}')
+        r.fail('notes', f'/feed.xml: {status} {kind}')
 
 def main(names):
     unknown = [n for n in names if n not in CHECKS]

@@ -283,63 +283,63 @@ test('the file bar holds the site\'s doors on every page, worlds too, the curren
   assert.doesNotMatch(nav('now/index.html'), /aria-current/);
 });
 
-const BLOG = { 'blog.md': '# Blog.\n\n> Notes from the work.\n\nFollow it in a feed reader: [feed.xml](feed.xml).\n\n## Posts\n\n<!-- posts -->\n', 'blog/2026-11-29-x.md': PAGE('A post.', 'Body.') };
-test('the blog: a door between work and about once there is a posts page, current on the page and on its posts', async () => {
-  const p = fixture({ ...BLOG, 'cv.md': PAGE('Luca Molluso.') });
+const NOTES = { 'notes.md': '# Notes.\n\n> Notes from the work.\n\nFollow it in a feed reader: [feed.xml](feed.xml).\n\n## All notes\n\n<!-- notes -->\n', 'notes/2026-11-29-x.md': PAGE('A note.', 'Body.') };
+test('the notes: a door between work and about once there is a notes page, current on the page and on its notes', async () => {
+  const p = fixture({ ...NOTES, 'cv.md': PAGE('Luca Molluso.') });
   const res = await run(p);
   assert.equal(res.ok, true, JSON.stringify(res.problems));
   const nav = (rel) => /<nav class="tabs" aria-label="Site">(.*?)<\/nav>/.exec(read(p, rel))?.[1];
-  assert.equal(nav('index.html'), '<a href="/" aria-current="page">home</a><a href="/projects/">work</a><a href="/blog/">blog</a><a href="/about/">about</a><a href="/cv/">cv</a>');
-  for (const f of ['blog/index.html', 'blog/2026-11-29-x/index.html']) assert.match(nav(f), /<a href="\/blog\/" aria-current="page">blog<\/a>/, f);
+  assert.equal(nav('index.html'), '<a href="/" aria-current="page">home</a><a href="/projects/">work</a><a href="/notes/">notes</a><a href="/about/">about</a><a href="/cv/">cv</a>');
+  for (const f of ['notes/index.html', 'notes/2026-11-29-x/index.html']) assert.match(nav(f), /<a href="\/notes\/" aria-current="page">notes<\/a>/, f);
 });
 
-test('the blog: the posts page lists its posts, in the page and in its published Markdown; a post says when it was published', async () => {
-  const p = fixture(BLOG);
+test('the notes: the notes page lists its notes, in the page and in its published Markdown; a note says when it was published', async () => {
+  const p = fixture(NOTES);
   assert.equal((await run(p)).ok, true);
-  assert.match(read(p, 'blog/index.html'), /<ol class="posts"><li class="entry"><p class="when"><time datetime="2026-11-29">2026-11-29<\/time><\/p><h3>.*?<a href="\/blog\/2026-11-29-x\/">A post\.<\/a>/);
-  assert.match(read(p, 'blog/index.html'), /<a href="\/feed\.xml">feed\.xml<\/a>/);
-  assert.match(read(p, 'blog.md'), /## Posts\n\n- \[A post\.\]\(blog\/2026-11-29-x\.md\): d\n/);
-  assert.match(read(p, 'llms-full.txt'), /- \[A post\.\]\(blog\/2026-11-29-x\.md\): d/);
-  assert.match(read(p, 'blog/2026-11-29-x/index.html'), /<footer class="status" id="status"><span><b>2026-11-29-x\.md<\/b><\/span><span>published Nov 29, 2026<\/span><span>1 edit<\/span>/);
+  assert.match(read(p, 'notes/index.html'), /<ol class="notes"><li class="entry"><p class="when"><time datetime="2026-11-29">2026-11-29<\/time><\/p><h3>.*?<a href="\/notes\/2026-11-29-x\/">A note\.<\/a>/);
+  assert.match(read(p, 'notes/index.html'), /<a href="\/feed\.xml">feed\.xml<\/a>/);
+  assert.match(read(p, 'notes.md'), /## All notes\n\n- \[A note\.\]\(notes\/2026-11-29-x\.md\): d\n/);
+  assert.match(read(p, 'llms-full.txt'), /- \[A note\.\]\(notes\/2026-11-29-x\.md\): d/);
+  assert.match(read(p, 'notes/2026-11-29-x/index.html'), /<footer class="status" id="status"><span><b>2026-11-29-x\.md<\/b><\/span><span>published Nov 29, 2026<\/span><span>1 edit<\/span>/);
 });
 
-test('the blog: a post is an article to link previews; every page points feed readers at the feed, and nothing changes without a blog', async () => {
-  const p = fixture(BLOG);
+test('the notes: a note is an article to link previews; every page points feed readers at the feed, and nothing changes without notes', async () => {
+  const p = fixture(NOTES);
   assert.equal((await run(p)).ok, true);
-  const post = read(p, 'blog/2026-11-29-x/index.html');
-  assert.match(post, /<meta property="og:type" content="article">/);
-  assert.match(post, /<meta property="article:published_time" content="2026-11-29">/);
-  for (const f of ['index.html', 'now/index.html', 'blog/index.html', 'blog/2026-11-29-x/index.html']) {
-    assert.match(read(p, f), /<link rel="alternate" type="application\/atom\+xml" title="Blog · Luca Molluso" href="\/feed\.xml">/, f);
+  const note = read(p, 'notes/2026-11-29-x/index.html');
+  assert.match(note, /<meta property="og:type" content="article">/);
+  assert.match(note, /<meta property="article:published_time" content="2026-11-29">/);
+  for (const f of ['index.html', 'now/index.html', 'notes/index.html', 'notes/2026-11-29-x/index.html']) {
+    assert.match(read(p, f), /<link rel="alternate" type="application\/atom\+xml" title="Notes · Luca Molluso" href="\/feed\.xml">/, f);
   }
-  assert.match(read(p, 'blog/index.html'), /<meta property="og:type" content="website">/);
-  for (const f of pages) assert.doesNotMatch(read(root, f), /atom\+xml|article:|blog/, f);
+  assert.match(read(p, 'notes/index.html'), /<meta property="og:type" content="website">/);
+  for (const f of pages) assert.doesNotMatch(read(root, f), /atom\+xml|article:|notes/, f);
 });
 
-test('the blog: /feed.xml is written when there is a blog, never without one', async () => {
-  const p = fixture(BLOG);
+test('the notes: /feed.xml is written when there are notes, never without them', async () => {
+  const p = fixture(NOTES);
   assert.equal((await run(p)).ok, true);
-  assert.match(read(p, 'feed.xml'), /<entry><title>A post<\/title>/);
+  assert.match(read(p, 'feed.xml'), /<entry><title>A note<\/title>/);
   assert.equal(fs.existsSync(path.join(root, 'dist', 'feed.xml')), false);
 });
 
-test('structured data: a post is a blog posting with its dates and breadcrumbs; the posts page is the blog, listing its newest posts', async () => {
-  const many = Object.fromEntries(Array.from({ length: 12 }, (_, k) => [`blog/2026-10-${String(k + 1).padStart(2, '0')}-a-post-with-a-longer-name-${k}.md`, PAGE(`A post with a title as long as most titles get, number ${k}.`, 'Body.')]));
-  const p = fixture({ ...BLOG, ...many });
+test('structured data: a note is a BlogPosting with its dates and breadcrumbs; the notes page is a Blog listing its newest notes (the schema.org words)', async () => {
+  const many = Object.fromEntries(Array.from({ length: 12 }, (_, k) => [`notes/2026-10-${String(k + 1).padStart(2, '0')}-a-note-with-a-longer-name-${k}.md`, PAGE(`A note with a title as long as most titles get, number ${k}.`, 'Body.')]));
+  const p = fixture({ ...NOTES, ...many });
   assert.equal((await run(p)).ok, true);
-  const post = ld(read(p, 'blog/2026-11-29-x/index.html'));
-  const bp = post.find((x) => x['@type'] === 'BlogPosting');
-  assert.equal(bp.headline, 'A post');
+  const note = ld(read(p, 'notes/2026-11-29-x/index.html'));
+  const bp = note.find((x) => x['@type'] === 'BlogPosting');
+  assert.equal(bp.headline, 'A note');
   assert.equal(bp.datePublished, '2026-11-29');
   assert.ok(bp.dateModified >= bp.datePublished, bp.dateModified);
   assert.equal(bp.author['@id'], 'https://lucamolluso.com/#luca');
-  assert.equal(bp.mainEntityOfPage, 'https://lucamolluso.com/blog/2026-11-29-x/');
-  assert.deepEqual(post.find((x) => x['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name), ['Luca Molluso', 'Blog', 'A post']);
-  const html = read(p, 'blog/index.html');
-  const blog = ld(html).find((x) => x['@type'] === 'Blog');
-  assert.equal(blog.url, 'https://lucamolluso.com/blog/');
-  assert.equal(blog.blogPost.length, 10);
-  assert.deepEqual(blog.blogPost[0], { '@type': 'BlogPosting', headline: 'A post', url: 'https://lucamolluso.com/blog/2026-11-29-x/', datePublished: '2026-11-29' });
+  assert.equal(bp.mainEntityOfPage, 'https://lucamolluso.com/notes/2026-11-29-x/');
+  assert.deepEqual(note.find((x) => x['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name), ['Luca Molluso', 'Notes', 'A note']);
+  const html = read(p, 'notes/index.html');
+  const notes = ld(html).find((x) => x['@type'] === 'Blog');
+  assert.equal(notes.url, 'https://lucamolluso.com/notes/');
+  assert.equal(notes.blogPost.length, 10);
+  assert.deepEqual(notes.blogPost[0], { '@type': 'BlogPosting', headline: 'A note', url: 'https://lucamolluso.com/notes/2026-11-29-x/', datePublished: '2026-11-29' });
   const size = Buffer.byteLength(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)[1]);
   assert.ok(size < 3 * 1024, `${size} bytes`); // structured data's own budget (docs/BUILD.md §16)
 });

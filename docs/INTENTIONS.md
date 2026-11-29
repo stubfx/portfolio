@@ -72,7 +72,7 @@ Plus **agents** reading on someone's behalf: recruiter tools, AI screeners, a le
 - Not a GitHub README: the format is Markdown, the typesetting is art direction.
 - Not relying on the look to stand out. Type minimalism and radical brevity are 2026 trends, and AI site builders already sell black-and-white monospace templates. The ideas, the footage of real work and the real history are what make it mine.
 - Not an effects showcase. The grain is the only effect; skies, dithering and scroll animations were tried and dropped.
-- Not a blog, and not a landing page selling a product.
+- Not a blog, and not a landing page selling a product. The notes (/notes/) are process from the work, linked to it, with no promise of a schedule (Luca, 2026-11-29: "notes", not "blog").
 - Not an AI-search traffic play. The agent layer signals craft; it isn't a marketing channel.
 
 ## Visual direction: the portfolio is a Markdown file

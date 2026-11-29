@@ -1,5 +1,7 @@
 # Blog section: design
 
+> **Renamed to notes** the same day (Luca: "yes, rename to notes"): `/notes/`, `content/notes/`, the door `notes`. "Blog" promised a schedule and read as a diary; these are notes from the work. The design below is otherwise what was built.
+
 Approved approach: option 1, a blog section on lucamolluso.com (Luca, 2026-11-29: "go with 1, build the blog section"). No interaction, no database.
 
 ## Intent

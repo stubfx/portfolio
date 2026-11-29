@@ -82,8 +82,8 @@ mark{background:none;color:var(--red)}
 strong{font-weight:700}
 ul,ol{list-style:none;margin:0 0 1.1em}
 li{max-width:31em;margin:0 0 .5em}
-.posts{list-style:none;padding:0;margin:0 0 1.1em} /* the blog's posts: timeline entries, the date in the year column (docs/DESIGN.md) */
-.posts > .entry{max-width:none}
+.notes{list-style:none;padding:0;margin:0 0 1.1em} /* the notes page's list: timeline entries, the date in the year column (docs/DESIGN.md) */
+.notes > .entry{max-width:none}
 h1,h2,h3{text-wrap:balance} /* headings: even lines; site/heads.js then binds a lone last word to the one before it when the two fit (widows and orphans) */
 p,li,blockquote,figcaption,td{text-wrap:pretty} /* body text: where supported, a better rag on top of the glued last words */
 html:not(.world) h2#skills + ul{display:grid;grid-template-columns:1fr;gap:.35em 2.4em;max-width:1180px} /* the CV pattern's skills: 9 to 12 short items in a three-column grid */
