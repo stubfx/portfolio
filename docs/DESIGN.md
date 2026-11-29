@@ -28,7 +28,7 @@ Night values were set in OKLCH at hue 60 (tune there, not in hex): paper L 0.215
 **Rules**
 
 - Black is for the main text in most cases. Not black: machine output and secondary text (`--grey`), syntax markers (`--mk`), the punch line (`--red`).
-- The punch line colour (Maroon by day, coral red by night) appears only in the punch line (one per page) and on link hover. Never on buttons, borders or decoration.
+- The punch line colour (Maroon by day, coral red by night) is **the accent for an idea, an inspiration, an innovation** (Luca, 2026-11-29), used sparingly: the punch line (one per page), the red underline of `==words==` in a sentence (three per page at most: the words stay ink, a red line 0.11 em thick sits 0.17 em under them), and link hover. Never on buttons, borders or decoration.
 - The print marks' process chips (section 8) are the one other colour, at 6 px, in the margin.
 - Images and video keep their own colours: they are content, not chrome.
 - No other colours in the UI.

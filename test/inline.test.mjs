@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseInline, renderInline } from '../lib/inline.mjs';
+import { parseInline, renderInline, inlineText } from '../lib/inline.mjs';
 
 const plain = (h) => ({ href: h, external: /^https?:/.test(h) });
 
@@ -23,7 +23,8 @@ test('escapes', () => {
 
 test('rejected inline', () => {
   for (const [s, msg] of [
-    ['*em*', 'italics'], ['_em_', 'italics'], ['a ==b== c', 'punch'], ['<b>x</b>', 'HTML'],
+    ['*em*', 'italics'], ['_em_', 'italics'], ['a ==b c', 'unclosed'], ['<b>x</b>', 'HTML'],
+    ['a ==**b**== c', 'plain words'], ['a ==[b](b.md)== c', 'plain words'],
     ['**open', 'unclosed'], ['[x](javascript:alert(1))', 'scheme'], ['[x](data:text/html,1)', 'scheme'],
   ]) assert.match(parseInline(s).errors.join(' '), new RegExp(msg, 'i'), s);
 });
@@ -65,4 +66,12 @@ test('a code span may end in a backslash', () => {
 test('no link inside bold, no bold inside link text', () => {
   assert.match(parseInline('**[x](a.md)**').errors.join(' '), /link/i);
   assert.match(parseInline('[**y**](b.md)').errors.join(' '), /bold/i);
+});
+
+test('==words== inside a sentence: a red underline, for an idea, an inspiration, an innovation (Luca: "used sparingly")', () => {
+  const { nodes, errors } = parseInline('I build ==the tools I wish existed== for it.');
+  assert.deepEqual(errors, []);
+  assert.deepEqual(nodes, [{ t: 'text', v: 'I build ' }, { t: 'ul', v: 'the tools I wish existed' }, { t: 'text', v: ' for it.' }]);
+  assert.equal(renderInline(nodes, (h) => ({ href: h, external: false })), 'I build <mark class="ul">the tools I wish existed</mark> for it.');
+  assert.equal(inlineText('a ==b== c'), 'a b c');
 });

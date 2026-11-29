@@ -160,3 +160,8 @@ test('a generic table in the frame look: its label column never splits a word; o
   assert.match(phone, /html:not\(\.world\) \.tbl:not\(\.index\) td\{display:block/);
   assert.match(phone, /html:not\(\.world\) \.tbl:not\(\.index\) thead\{display:none\}/);
 });
+
+test('the red underline: the words stay ink, a red line under them; red is the accent for an idea, an inspiration, an innovation', () => {
+  assert.match(rule('mark.ul'), /background:none/);
+  assert.match(rule('mark.ul'), /text-decoration-color:var\(--red\)/);
+});
