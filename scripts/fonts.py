@@ -39,6 +39,11 @@ FONTS = [
      ({'wght': 600, 'opsz': 40}, '600 700')),
     ('jetbrains-mono.woff2', 'jetbrainsmono', 'JetBrainsMono[wght].ttf', {'wght': 400}, 'OFL-JetBrainsMono.txt', 'JetBrains Mono', '400', 'mono', None),
 ]
+# The instance a regular fallback is measured at, where it isn't the default. DM Sans has an optical-size axis and the
+# browser sets opsz to the font size, so its default (opsz 9) is wider than the body text: 108.3% of Arial against 107.0%
+# at 19 px, the body on a phone. The homepage intro wrapped one line more in the fallback than in DM Sans, and the page
+# jumped 0.063 when the font arrived (the budget is 0.05). Measured at the phone's body size, where a line flips soonest.
+METRICS_AT = {'dm-sans.woff2': {'opsz': 19, 'wght': 400}}
 # Published metrics of the local fonts the fallbacks map onto (as used by capsize and next/font).
 FALLBACK = {
     'sans': {'local': ['Arial', 'Liberation Sans', 'Arimo'], 'upm': 2048, 'x_width_avg': 904},
@@ -114,6 +119,8 @@ def build(scratch):
         if limits:
             font = instancer.instantiateVariableFont(font, limits)
         metrics_font = TTFont(io.BytesIO(_save(font)))  # before subsetting: full hmtx for the fallback maths
+        if out in METRICS_AT:
+            metrics_font = instancer.instantiateVariableFont(metrics_font, METRICS_AT[out])
         unicodes = LATIN | TYPOGRAPHY | wanted | (MONO_EXTRA if kind == 'mono' else set())
         opts = subset.Options()
         opts.flavor = 'woff2'

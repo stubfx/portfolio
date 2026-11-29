@@ -10,7 +10,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   embed     no iframe before a click; after one, a single youtube-nocookie iframe (the player itself is stubbed)
   loops     play when on screen, pause off screen, Space toggles with the tag shown, reduced motion keeps controls
   nojs      readable without JavaScript: text, raw link, videos paused with controls, no JS-only buttons
-  cls       layout shift under 0.05 while fonts load (fonts delayed 800 ms), 1440 and 390 wide
+  cls       layout shift under 0.05 while fonts load (fonts delayed 800 ms), 1440 and 390 wide: home, about, cv, a world, a post
   overflow  no horizontal scrolling at 360 px
   focus     every Tab stop shows an outline of at least 2 px
   graph     logic graphs: hidden until in view, then drawn in full; finished at once with reduced motion or without JavaScript
@@ -241,7 +241,9 @@ def nojs(r):
 @check
 def cls(r):
     for w, h in VIEWS:
-        for url in (r.dist + '/', r.dist + '/work/frammenti/'):
+        # the frame's text pages (the fallback faces must wrap as the fonts do) and a world; a post once there is one
+        post = [u for u in r.dist_pages if '/blog/20' in u][:1]
+        for url in (r.dist + '/', r.dist + '/about/', r.dist + '/cv/', r.dist + '/work/frammenti/', *post):
             ctx, pg = r.page(w, h)
             pg.route('**/*.woff2', lambda route: (time.sleep(0.8), route.continue_()))
             pg.goto(url, wait_until='load')
