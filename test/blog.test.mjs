@@ -5,6 +5,7 @@ import { tmpSite } from './_site.mjs';
 import { loadSite, resolveHref } from '../lib/site.mjs';
 import { validate } from '../lib/validate.mjs';
 import { MARKER, postDate, posts, hasBlog } from '../lib/blog.mjs';
+import { feed } from '../lib/outputs.mjs';
 
 const site = (files) => {
   const root = tmpSite(files);
@@ -75,4 +76,16 @@ test('feed.xml is a link target once there is a blog', () => {
   assert.deepEqual(resolveHref(s, s.byPath.get('blog.md'), 'feed.xml'), { href: '/feed.xml', external: false });
   const none = site({ 'index.md': PAGE('Home') });
   assert.match(resolveHref(none, none.byPath.get('index.md'), 'feed.xml').error, /no such file/);
+});
+
+test('the feed: Atom, newest first, each post with its publish date, its last edit and its description as plain text', () => {
+  const s = site({ 'index.md': PAGE('Home'), 'blog.md': BLOG, ...POSTS, 'blog/2026-01-05-amp.md': PAGE('Fish & chips.', '', 'Salt & vinegar.') });
+  const xml = feed(s);
+  assert.match(xml, /^<\?xml version="1\.0" encoding="utf-8"\?>\n<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">\n/);
+  assert.match(xml, /<title>Blog · Luca Molluso<\/title>\n<subtitle>Notes from the work\.<\/subtitle>\n<link href="https:\/\/lucamolluso\.com\/blog\/"\/>\n<link rel="self" href="https:\/\/lucamolluso\.com\/feed\.xml"\/>\n<id>https:\/\/lucamolluso\.com\/blog\/<\/id>\n<updated>2026-11-29T00:00:00Z<\/updated>\n<author><name>Luca Molluso<\/name><uri>https:\/\/lucamolluso\.com\/<\/uri><\/author>\n/);
+  assert.match(xml, /<entry><title>How this site is built<\/title><link href="https:\/\/lucamolluso\.com\/blog\/2026-11-29-this-site\/"\/><id>https:\/\/lucamolluso\.com\/blog\/2026-11-29-this-site\/<\/id><published>2026-11-29T00:00:00Z<\/published><updated>2026-11-29T00:00:00Z<\/updated><summary>Markdown pages, zero dependencies\.<\/summary><\/entry>/);
+  assert.match(xml, /<title>Fish &amp; chips<\/title>.*<summary>Salt &amp; vinegar\.<\/summary>/);
+  assert.deepEqual([...xml.matchAll(/<published>(.*?)</g)].map((m) => m[1].slice(0, 10)), ['2026-11-29', '2026-10-02', '2026-01-05']);
+  assert.match(xml, /<\/feed>\n$/);
+  assert.equal(feed(site({ 'index.md': PAGE('Home') })), null);
 });

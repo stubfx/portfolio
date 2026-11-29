@@ -311,6 +311,34 @@ test('the blog: a post is an article to link previews; every page points feed re
   for (const f of pages) assert.doesNotMatch(read(root, f), /atom\+xml|article:|blog/, f);
 });
 
+test('the blog: /feed.xml is written when there is a blog, never without one', async () => {
+  const p = fixture(BLOG);
+  assert.equal((await run(p)).ok, true);
+  assert.match(read(p, 'feed.xml'), /<entry><title>A post<\/title>/);
+  assert.equal(fs.existsSync(path.join(root, 'dist', 'feed.xml')), false);
+});
+
+test('structured data: a post is a blog posting with its dates and breadcrumbs; the posts page is the blog, listing its newest posts', async () => {
+  const many = Object.fromEntries(Array.from({ length: 12 }, (_, k) => [`blog/2026-10-${String(k + 1).padStart(2, '0')}-a-post-with-a-longer-name-${k}.md`, PAGE(`A post with a title as long as most titles get, number ${k}.`, 'Body.')]));
+  const p = fixture({ ...BLOG, ...many });
+  assert.equal((await run(p)).ok, true);
+  const post = ld(read(p, 'blog/2026-11-29-x/index.html'));
+  const bp = post.find((x) => x['@type'] === 'BlogPosting');
+  assert.equal(bp.headline, 'A post');
+  assert.equal(bp.datePublished, '2026-11-29');
+  assert.ok(bp.dateModified >= bp.datePublished, bp.dateModified);
+  assert.equal(bp.author['@id'], 'https://lucamolluso.com/#luca');
+  assert.equal(bp.mainEntityOfPage, 'https://lucamolluso.com/blog/2026-11-29-x/');
+  assert.deepEqual(post.find((x) => x['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name), ['Luca Molluso', 'Blog', 'A post']);
+  const html = read(p, 'blog/index.html');
+  const blog = ld(html).find((x) => x['@type'] === 'Blog');
+  assert.equal(blog.url, 'https://lucamolluso.com/blog/');
+  assert.equal(blog.blogPost.length, 10);
+  assert.deepEqual(blog.blogPost[0], { '@type': 'BlogPosting', headline: 'A post', url: 'https://lucamolluso.com/blog/2026-11-29-x/', datePublished: '2026-11-29' });
+  const size = Buffer.byteLength(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)[1]);
+  assert.ok(size < 3 * 1024, `${size} bytes`); // structured data's own budget (docs/BUILD.md §16)
+});
+
 test('a link to a project carries its cover on frame pages, and the hover script comes with it; never on a world', async () => {
   const p = fixture({ 'extra.md': PAGE('Extra', '[See A](work/a.md).') });
   assert.equal((await run(p)).ok, true);

@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { loadSite, pageLinks, resolveHref } from './lib/site.mjs';
 import { validate, formatProblems, mediaWarnings } from './lib/validate.mjs';
 import { renderPage } from './lib/page.mjs';
-import { llmsFull, sitemap, robots } from './lib/outputs.mjs';
+import { llmsFull, sitemap, robots, feed } from './lib/outputs.mjs';
 import { worldStylesheet, worldFiles } from './lib/world.mjs';
 
 function write(file, data) {
@@ -45,6 +45,8 @@ export async function build({ contentDir = 'content', siteDir = 'site', staticDi
   write(path.join(outDir, 'llms-full.txt'), llmsFull(site));
   write(path.join(outDir, 'sitemap.xml'), sitemap(site));
   write(path.join(outDir, 'robots.txt'), robots());
+  const atom = feed(site);
+  if (atom) write(path.join(outDir, 'feed.xml'), atom);
   write(path.join(outDir, '.nojekyll'), '');
 
   const assets = path.join(outDir, 'assets');
