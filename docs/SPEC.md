@@ -52,7 +52,7 @@ A portfolio where every page is a Markdown file: typeset like a bold journal pag
 - Agent files: `/llms.txt`, `/llms-full.txt`, raw `.md` for every page, sitemap, robots.
 - Deploy to GitHub Pages at lucamolluso.com.
 
-**Out of scope:** blog, CMS, analytics, comments, contact form, newsletter, translations, search, an MCP server (possible v2).
+**Out of scope:** CMS, analytics, comments, contact form, newsletter, translations, search, an MCP server (possible v2).
 
 ## 6. Open questions
 
