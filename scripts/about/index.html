@@ -1,0 +1,221 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>about: the About page loop</title>
+<style>
+  @font-face { font-family: "Archivo Black"; src: url(../../site/fonts/archivo-black.woff2) format("woff2"); font-weight: 400; }
+  @font-face { font-family: "JetBrains Mono"; src: url(../../site/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 400; }
+  html, body { margin: 0; background: #eff1f5; }
+  canvas { display: block; max-width: 100%; height: auto; }
+</style>
+<canvas id="c"></canvas>
+<script>
+// The About loop, 10 s at 60 fps, seamless, driven by the timeline (Luca: "more timeline driven"). One shape
+// travels the track: at each year it slides to the next node and morphs on arrival, leaving a stamp of itself on the
+// node it left. A pixel (2015, game mods), a phone (2017, IBM), a cube (2021, real-time 3D), an eye (2022, art
+// direction), a seal (2025, 110/110), a red dot (now). By "now" every era sits above its node; then the stamps pop,
+// the shape slides back to 2015 and the line rewinds. Flat 2D, Latte accents, the homepage loop's shape engine.
+const W = 1920, H = 1080, LOOP = 10, BEAT = 0.25;
+const PAPER = '#eff1f5', INK = '#000000', GREY = '#acb0be', LABEL = '#6c6f85';
+const TAU = Math.PI * 2, N = 128;
+const R = 96;
+// --- deterministic randomness -------------------------------------------------------------------------------
+function pcg(v) {
+  const s = (Math.imul(v >>> 0, 747796405) + 2891336453) >>> 0;
+  const w = Math.imul(((s >>> ((s >>> 28) + 4)) ^ s) >>> 0, 277803737) >>> 0;
+  return ((w >>> 22) ^ w) >>> 0;
+}
+const rnd = (i, j, n, salt) => pcg(pcg(pcg(salt * 1013 + i) + j) + n) / 4294967296;
+
+// --- easing -------------------------------------------------------------------------------------------------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const easeOutBack = (x) => { x = clamp(x) - 1; return 1 + 2.70158 * x * x * x + 1.70158 * x * x; };
+const easeInBack = (x) => { x = clamp(x); return 2.70158 * x * x * x - 1.70158 * x * x; };
+const easeInCubic = (x) => clamp(x) ** 3;
+const easeOutCubic = (x) => 1 - (1 - clamp(x)) ** 3;
+const easeInOutCubic = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2; };
+const spring = (dt, f = 28, d = 14) => (dt < 0 ? 0 : Math.exp(-dt * d) * Math.cos(dt * f));
+const bump = (x) => (x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x));
+function mix(c1, c2, x) {
+  const a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);
+  const ch = (s) => Math.round(lerp((a >> s) & 255, (b >> s) & 255, clamp(x)));
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+}
+
+// --- shapes as radius functions r(θ), so any shape morphs into any other ------------------------------------
+function polyR(pts) {
+  const r = new Float32Array(N);
+  for (let k = 0; k < N; k++) {
+    const a = (k / N) * TAU, dx = Math.cos(a), dy = Math.sin(a);
+    let best = 0;
+    for (let e = 0; e < pts.length; e++) {
+      const [ax, ay] = pts[e], [bx, by] = pts[(e + 1) % pts.length];
+      const ex = bx - ax, ey = by - ay, det = ex * dy - dx * ey;
+      if (Math.abs(det) < 1e-9) continue;
+      const t = (ex * ay - ax * ey) / det, s = (dx * ay - dy * ax) / det;
+      if (t > 0 && s >= -1e-6 && s <= 1 + 1e-6) best = Math.max(best, t);
+    }
+    r[k] = best;
+  }
+  return r;
+}
+const polar = (f) => Float32Array.from({ length: N }, (_, k) => f((k / N) * TAU));
+const ngon = (n, R, rot = -Math.PI / 2) => Array.from({ length: n }, (_, k) => [R * Math.cos(rot + (k * TAU) / n), R * Math.sin(rot + (k * TAU) / n)]);
+const star = (n, R1, R2) => Array.from({ length: 2 * n }, (_, k) => { const R = k % 2 ? R2 : R1, a = -Math.PI / 2 + (k * Math.PI) / n; return [R * Math.cos(a), R * Math.sin(a)]; });
+const plus = (h, L) => [[h, -L], [h, -h], [L, -h], [L, h], [h, h], [h, L], [-h, L], [-h, h], [-L, h], [-L, -h], [-h, -h], [-h, -L]];
+const stadium = (a, b) => [...Array.from({ length: 17 }, (_, k) => { const p = -Math.PI / 2 + (k * Math.PI) / 16; return [a - b + b * Math.cos(p), b * Math.sin(p)]; }),
+  ...Array.from({ length: 17 }, (_, k) => { const p = Math.PI / 2 + (k * Math.PI) / 16; return [-(a - b) + b * Math.cos(p), b * Math.sin(p)]; })];
+const half = (R) => Array.from({ length: 33 }, (_, k) => { const p = (k * Math.PI) / 32; return [R * Math.cos(p), -R * Math.sin(p) + (4 * R) / (3 * Math.PI)]; });
+
+function rounded(hw, hh, cr) {                                // a rounded rectangle, as points
+  const pts = [], arc = (cx, cy, a0) => { for (let k = 0; k <= 8; k++) { const a = a0 + (k * Math.PI) / 16; pts.push([cx + cr * Math.cos(a), cy + cr * Math.sin(a)]); } };
+  arc(hw - cr, hh - cr, 0); arc(-hw + cr, hh - cr, Math.PI / 2); arc(-hw + cr, -hh + cr, Math.PI); arc(hw - cr, -hh + cr, Math.PI * 1.5);
+  return pts;
+}
+const eye = () => [...Array.from({ length: 33 }, (_, k) => { const x = -1.12 + (2.24 * k) / 32; return [x, -0.66 * (1 - (x * x) / 1.2544)]; }),
+  ...Array.from({ length: 31 }, (_, k) => { const x = 1.12 - (2.24 * (k + 1)) / 32; return [x, 0.66 * (1 - (x * x) / 1.2544)]; })];
+const PIXEL = polyR([[0.8, 0.8], [-0.8, 0.8], [-0.8, -0.8], [0.8, -0.8]]);
+const PHONE = polyR(rounded(0.56, 1.02, 0.17));
+const CUBE = polyR(ngon(6, 1.04));
+const EYE = polyR(eye());
+const SEAL = polyR(star(14, 1.04, 0.9));
+const DOT = polar(() => 0.92);
+const ST = [                                                   // the stations: when, what
+  { at: 0.0, year: '2015', label: 'game mods', shape: PIXEL, size: 0.6, color: '#40a02b' },
+  { at: 1.4, year: '2017', label: 'ibm: web, then android', shape: PHONE, size: 1, color: '#1e66f5' },
+  { at: 2.8, year: '2021', label: 'accenture song: real-time 3d', shape: CUBE, size: 1, color: '#fe640b' },
+  { at: 4.2, year: '2022', label: 'aant: art direction', shape: EYE, size: 1, color: '#8839ef' },
+  { at: 5.6, year: '2025', label: '110/110 cum laude', shape: SEAL, size: 1, color: '#df8e1d' },
+  { at: 7.0, year: 'now', label: 'real-time 3d, ai, art direction', shape: DOT, size: 0.62, color: '#e64553' },
+];
+const BACK = 9.55;                                             // the rewind lands on 2015
+const NX = (i) => 360 + i * 240, NY = 840;                     // the track, centred
+const TY = 616, SY = 664, STAMP = 0.6;                         // the traveller's height, the stamps', the stamps' scale
+
+function shapePath(ctx, rA, rB, m, x, y, size, rot) {
+  ctx.beginPath();
+  for (let k = 0; k < N; k++) {
+    const a = (k / N) * TAU, r = lerp(rA[k], rB[k], m) * size;
+    const px = x + r * Math.cos(a + rot), py = y + r * Math.sin(a + rot);
+    k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.closePath();
+}
+
+
+/** Which station holds the frame, since when, and until when. 2015 comes back at BACK. */
+function station(t) {
+  if (t >= BACK) return { k: 0, since: t - BACK, until: LOOP + ST[1].at - t };
+  let k = 0;
+  for (let i = 0; i < ST.length; i++) if (ST[i].at <= t) k = i;
+  const since = k === 0 ? t + (LOOP - BACK) : t - ST[k].at;
+  const until = (k === ST.length - 1 ? BACK : ST[k + 1].at) - t;
+  return { k, since, until };
+}
+
+function overlay(ctx, k, x, y, s, a) {                         // what makes each shape read: a home button, the cube's edges, the pupil
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a;
+  if (k === 1) { ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(x, y + 0.82 * s, 0.09 * s, 0, TAU); ctx.fill(); ctx.fillRect(x - 0.18 * s, y - 0.86 * s, 0.36 * s, 0.05 * s); }
+  if (k === 2) { ctx.strokeStyle = PAPER; ctx.lineWidth = 0.05 * s; ctx.lineCap = 'round'; ctx.beginPath();
+    for (const ang of [Math.PI / 2, Math.PI * 7 / 6, -Math.PI / 6]) { ctx.moveTo(x, y); ctx.lineTo(x + 1.04 * s * Math.cos(ang), y + 1.04 * s * Math.sin(ang)); } ctx.stroke(); }
+  if (k === 3) { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x, y, 0.34 * s, 0, TAU); ctx.fill(); ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(x + 0.11 * s, y - 0.11 * s, 0.08 * s, 0, TAU); ctx.fill(); }
+  if (k === 4) { ctx.strokeStyle = PAPER; ctx.lineWidth = 0.035 * s; ctx.beginPath(); ctx.arc(x, y, 0.66 * s, 0, TAU); ctx.stroke(); }
+  ctx.restore();
+}
+
+function icon(ctx, k, x, y, size, a = 1) {
+  const s = ST[k];
+  shapePath(ctx, s.shape, s.shape, 1, x, y, R * s.size * size, 0);
+  ctx.fillStyle = s.color; ctx.fill();
+  overlay(ctx, k, x, y, R * s.size * size, a);
+}
+
+function drawStamps(ctx, t) {                                  // what the traveller left behind, one per node
+  const { k, since } = station(t);
+  const rewind = t >= 9.0 && t < BACK;
+  const last = rewind ? 4 : k === 0 ? -1 : k - 1;
+  for (let j = 0; j <= last; j++) {
+    let size = STAMP * (j === k - 1 && !rewind ? easeOutBack(ramp(since, 0, 0.2)) : 1);
+    let dy = 0;
+    if (k === 5 || rewind) dy = -38 * bump((t - 7.7 - 0.08 * j) / 0.3);            // a wave at "now"
+    if (rewind) size *= 1 - easeInBack(ramp(t, 9.0 + 0.06 * (4 - j), 9.16 + 0.06 * (4 - j)));
+    if (size > 0.01) icon(ctx, j, NX(j), SY + dy, size);
+  }
+}
+
+function traveller(t) {                                        // where the shape is, and what it is
+  const { k, since } = station(t);
+  if (t >= 9.0 && t < BACK) {                                  // the rewind: back along the track to 2015
+    const g = easeInOutCubic(ramp(t, 9.15, 9.5));
+    return { x: lerp(NX(5), NX(0), g), from: 5, to: 0, m: easeOutBack(ramp(t, 9.3, 9.5)), pop: 0 };
+  }
+  if (k === 0) return { x: NX(0), from: 0, to: 0, m: 1, pop: since < 0.3 ? bump(since / 0.3) : 0, hop: true };
+  const g = easeInOutCubic(ramp(since, 0, 0.32));
+  return { x: lerp(NX(k - 1), NX(k), g), from: k - 1, to: k, m: easeOutBack(ramp(since, 0.14, 0.36)), pop: bump((since - 0.3) / 0.24) };
+}
+
+function drawTraveller(ctx, t) {
+  const v = traveller(t), a = ST[v.from], b = ST[v.to];
+  let y = TY;
+  if (v.hop) y += -70 * bump((t - 0.35) / 0.32) - 44 * bump((t - 0.8) / 0.26);      // the pixel hops, like a sprite
+  if (v.to === 5) y += -10 * bump((t - 7.7) / 0.6);
+  const size = R * lerp(a.size, b.size, clamp(v.m)) * (1 + 0.14 * v.pop);
+  shapePath(ctx, a.shape, b.shape, v.m, v.x, y, size, v.from === v.to ? 0 : lerp(-0.4, 0, clamp(v.m)));
+  ctx.fillStyle = mix(a.color, b.color, ramp(v.m, 0.2, 0.8)); ctx.fill();
+  if (v.m >= 0.98 && v.to !== 5) overlay(ctx, v.to, v.x, y, size, ramp(v.m, 0.98, 1));
+}
+
+function drawYear(ctx, t) {
+  const { k, since, until } = station(t);
+  const cur = ST[k];
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
+  const fall = ramp(since, 0, 0.16);
+  let dy = -420 * (1 - easeInCubic(fall)), sx = 1, sy = 1;
+  if (since < 0.16) { sx = 0.9; sy = 1.16; } else { const s = spring(since - 0.16); sx = 1 + 0.14 * s; sy = 1 - 0.2 * s; }
+  if (until < 0.16) dy += 560 * easeInBack(1 - until / 0.16);
+  ctx.save(); ctx.translate(W / 2, 330 + dy); ctx.scale(sx, sy);
+  ctx.font = '232px "Archivo Black"'; ctx.fillStyle = INK; ctx.fillText(cur.year, 0, 0);
+  ctx.restore();
+  const al = ramp(since, 0.12, 0.28) * (until < 0.1 ? until / 0.1 : 1);
+  ctx.save(); ctx.globalAlpha = al; ctx.font = '34px "JetBrains Mono"'; ctx.fillStyle = LABEL;
+  ctx.fillText(cur.label, W / 2, 410 + 14 * (1 - al)); ctx.restore();
+  ctx.textAlign = 'left';
+}
+
+function drawTrack(ctx, t) {
+  const { k, since } = station(t);
+  const rewind = t >= 9.0 && t < BACK;
+  ctx.strokeStyle = GREY; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(NX(0), NY); ctx.lineTo(NX(5), NY); ctx.stroke();
+  const p = rewind ? traveller(t).x : k === 0 ? NX(0) : traveller(t).x;   // the ink line follows the traveller
+  ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(NX(0), NY); ctx.lineTo(p, NY); ctx.stroke();
+  ctx.font = '24px "JetBrains Mono"'; ctx.textAlign = 'center';
+  for (let i = 0; i < 6; i++) {
+    const x = NX(i), here = i === k && !rewind && (k === 0 || since >= 0.3), passed = x <= p + 0.5;
+    const s = here ? 14 + 6 * bump((since - 0.3) / 0.3) : 10;
+    ctx.fillStyle = here ? ST[i].color : passed ? INK : PAPER;
+    ctx.fillRect(x - s, NY - s, 2 * s, 2 * s);
+    if (!here && !passed) { ctx.strokeStyle = GREY; ctx.lineWidth = 3; ctx.strokeRect(x - s, NY - s, 2 * s, 2 * s); }
+    ctx.fillStyle = here ? INK : LABEL; ctx.fillText(ST[i].year, x, NY + 62);
+  }
+  ctx.textAlign = 'left';
+}
+
+const canvas = document.getElementById('c');
+canvas.width = W; canvas.height = H;
+const ctx = canvas.getContext('2d');
+function drawFrame(t) {
+  t = ((t % LOOP) + LOOP) % LOOP;
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  drawTrack(ctx, t);
+  drawStamps(ctx, t);
+  drawTraveller(ctx, t);
+  drawYear(ctx, t);
+}
+window.renderFrame = (t) => { drawFrame(t); return canvas.toDataURL('image/png'); };
+Promise.all([document.fonts.load('232px "Archivo Black"'), document.fonts.load('34px "JetBrains Mono"')]).then(() => {
+  window.ready = true;
+  if (!navigator.webdriver) { const t0 = performance.now(); const tick = () => { drawFrame((performance.now() - t0) / 1000); requestAnimationFrame(tick); }; tick(); }
+});
+</script>

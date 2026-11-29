@@ -2,6 +2,8 @@
 
 > Technical artist. An art director who builds what he directs.
 
+> Looking for my [cv.md](cv.md)?
+
 Before AI, a person who covered both the art and the engineering of a project was a luxury few companies paid for. The tools changed, and now everyone is looking for one. That's where I work: between the **idea** and the machines that make it real. I design the logic. Agents, tools and people run it.
 
 ==The how is cheap now. The why isn't.==
@@ -10,13 +12,22 @@ Before AI, a person who covered both the art and the engineering of a project wa
 
 ## Work
 
-[My work](projects.md): every project in one place, filtered by kind of work.
+| Discipline | Projects |
+| --- | --- |
+| Advertising | [Yahoo, all you can eat](work/yahoo.md), [Philadelphia](work/philadelphia.md), [Bricks of the Future](work/bricks-of-the-future.md), [WAYLAY](work/waylay.md) |
+| Motion design | [Interstellar credits](work/interstellar-credits.md) |
+| UX/UI | [Bilbo](work/bilbo.md) |
+| Graphic design | [Pieux Établissements](work/pieux-etablissements.md), [TAPE](work/tape.md), [Vessel](work/vessel.md), [Sguardi](work/sguardi.md) |
+| Visual design | [3D](work/3d.md), [Photoshop](work/photoshop.md), [AI gallery](work/ai-gallery.md) |
+| Extra | [Frammenti](work/frammenti.md) for Rai Cultura, [Roma Game Jam](work/roma-game-jam.md) |
+
+[Every project, with pictures](projects.md).
 
 ## Timeline
 
-### 2021–: 3D web developer, Accenture, in Accenture Song.
+### 2021–: Real-time 3D and AI, Accenture Song.
 
-Accenture Song is the Accenture branch focused on delivering innovation. Real-time 3D for global luxury fashion and automotive brands. I run weekly "AI Way of Work" sessions, and I founded the gaming and streaming corner.
+Accenture Song is the Accenture branch focused on delivering innovation. Real-time 3D for global luxury fashion and automotive brands, and the in-house framework behind it. I lead AI adoption for an internal group and teach GenAI to classes of about 50.
 
 ### 2022–2025: BA in Art Direction, AANT.
 
@@ -26,21 +37,23 @@ Accenture Song is the Accenture branch focused on delivering innovation. Real-ti
 
 Five years live, including Minecraft games my chat played.
 
-### 2017–2021: Android developer, IBM.
+### 2017–2021: Web, then Android developer, IBM.
 
-Native apps for a major Italian transport company, from first commit to production. Mods got me in. No joke.
+Two native Android apps for a major Italian transport company, from first commit to production, and an insurance intranet portal before them. Mods got me in. No joke.
 
-### 2015: First Arma 3 mod.
+### 2015–: Game modder and server owner.
 
-High school, side projects, pocket money. It compiled.
+Mods and multiplayer servers for Arma 3, Arma Reforger, FiveM and CS:GO, with real players. High school, pocket money. It compiled.
+
+Every role and date, for recruiters: [the full CV](cv.md).
 
 ## Now
 
-Deep in ComfyUI, building workflows that turn one direction into a thousand on-brand assets. Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture, in Accenture Song. [More in now.md](now.md)
+Deep in ComfyUI, building workflows that turn one direction into a thousand on-brand assets. Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture Song. [More in now.md](now.md)
 
 ## About
 
-Modder since 2015. Engineer since 2017, first at IBM, now at Accenture, in Accenture Song. Real-time 3D for global luxury and automotive brands. A BA in Art Direction, 110/110 cum laude, earned alongside the day job. GenAI trainer. Ten years of transverse flute. Blender, Linux, FOSS.
+Modder since 2015. Engineer since 2017, first at IBM, now at Accenture Song. Real-time 3D for global luxury and automotive brands. A BA in Art Direction, 110/110 cum laude, earned alongside the day job. GenAI trainer. Ten years of transverse flute, trained at the Santa Cecilia Conservatory. Blender, Linux, FOSS.
 
 AI is a tool, not a goal. It makes me faster. It doesn't decide what's good. [More in about.md](about.md)
 

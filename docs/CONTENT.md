@@ -182,7 +182,9 @@ Short bio. AI is a tool, not a goal. It makes me faster. It doesn't decide what'
 
 **`projects.md`:** H1, the blockquote, one tagged file list (the gallery), planned case slots at the end.
 
-**`cv.md`:** the master CV from the Career project's profile doc, in Markdown, same voice (not written yet; the homepage timeline serves for now).
+**`cv.md`** (`/cv/`, the door `cv`): the source of truth for recruiters, from the master CV in the private career repo (stubfx/career, `profile.md`, section "Master CV"; only those facts, never its job-search notes, target studios or NDA context; sectors, never clients). The order is Luca's (2026-11-29: "name, about, skills, timeline, education, languages"): H1 the name ("Luca Molluso.", so the tab reads "CV · Luca Molluso"), the title line as the description, a contact line; `## About` (the profile paragraph); `## Skills` (a table: area, tools and craft); `## Timeline` (the experience as timeline entries, official title and dates under each, then bullets); `## Education`; `## Languages`; `## Also`.
+
+**`about.md`**: the person, in the homepage's look: the positioning as its description, the modder-to-IBM story, the About loop (`about-loop.mp4`, made by `scripts/about/`: the timeline from 2015 to now as one travelling shape), "Three places" (real-time 3D, agentic AI, art direction), tools, beyond work, a pointer to the CV, contact. No timeline of its own.
 
 **Case: Idea · Logic · Proof**
 
@@ -275,9 +277,9 @@ Format each line as `hash  message  date` (two or more spaces between parts). On
 
 ## 9. Facts to use
 
-From the Career project's profile doc (the source of truth): modder since 2015; engineer since 2017 (IBM, then Accenture, in Accenture Song); real-time 3D for global luxury fashion and automotive brands; BA in Art Direction & Visual Communication, AANT Rome, 2022 to 2025, 110/110 cum laude, earned alongside the day job; GenAI trainer for Palestre Digitali (classes of about 50); leads "AI Way of Work" sessions; ten years of transverse flute; Blender, Linux, FOSS. Email info@lucamolluso.com, LinkedIn linkedin.com/in/luca-molluso, Rome, open to remote.
+From the master CV in the private career repo (stubfx/career, `profile.md`; the source of truth, see `cv.md` above for what may be used): modder since 2015; engineer since 2017 (IBM Client Innovation Center, web then Android developer, May 2017 to Dec 2021; then Accenture Song from Dec 2021: Senior Business Analyst · Real-time 3D, then Business Architecture Sr Analyst · Real-time 3D & AI from Nov 2024); real-time 3D for global luxury fashion and automotive brands; BA in Art Direction & Visual Communication, AANT Rome, 2022 to 2025, 110/110 cum laude, earned alongside the day job; GenAI trainer for Palestre Digitali (classes of about 50); leads "AI Way of Work" sessions; ten years of transverse flute; Blender, Linux, FOSS. Email info@lucamolluso.com, LinkedIn linkedin.com/in/luca-molluso, Rome, open to remote.
 
-Accenture is always named with its branch: Accenture, in Accenture Song, the Accenture branch focused on delivering innovation. Both, never one or the other ("Accenture, now Accenture Song" reads as a move; it isn't one). On each page that names it, say once what Accenture Song does. (Luca, 2026-11-28.)
+Accenture is named as **Accenture Song** (Luca, 2026-11-29: "whenever you say \"Accenture, in Accenture Song\" you can write just Accenture Song. easier on the eyes"). Where a page first names it, a line can say what it is: the Accenture branch focused on delivering innovation. This replaces the earlier "Accenture, in Accenture Song" rule of 2026-11-28.
 
 ## 10. Case slots
 

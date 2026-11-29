@@ -39,7 +39,7 @@ Plus **agents** reading on someone's behalf: recruiter tools, AI screeners, a le
 - **I have the idea.** A clear "what if" that a stranger can repeat in one sentence.
 - **I design the logic.** How direction flows through agents, tools and people, and where my calls sit.
 - **I make it run.** Footage of real-time work I shipped, and years of shipping software behind it.
-- **I've done it for real.** Real-time 3D for global luxury fashion and automotive brands, AI adoption and training at Accenture, in Accenture Song, mods and servers with real players.
+- **I've done it for real.** Real-time 3D for global luxury fashion and automotive brands, AI adoption and training at Accenture Song, mods and servers with real players.
 
 ## Intentions
 

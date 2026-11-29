@@ -1,4 +1,35 @@
 {
+  "about-loop.mp4": {
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10,
+    "audio": false,
+    "master": "0e4a08afd99c5f76997f6d272a912bf14c22b45aae7a2bdf4d7512537bcb7c11",
+    "posterAt": 7.9,
+    "variants": [
+      {
+        "file": "about-loop.av1.mp4",
+        "bytes": 262869,
+        "type": "video/mp4; codecs=\"av01.0.09M.08\""
+      },
+      {
+        "file": "about-loop.mp4",
+        "bytes": 405426,
+        "type": "video/mp4; codecs=\"avc1.640032\""
+      }
+    ],
+    "poster": {
+      "jpg": {
+        "file": "about-loop.jpg",
+        "bytes": 50540
+      },
+      "avif": {
+        "file": "about-loop.avif",
+        "bytes": 8985
+      }
+    }
+  },
   "outcomes.mp4": {
     "kind": "video",
     "width": 1920,

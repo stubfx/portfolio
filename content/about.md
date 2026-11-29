@@ -1,32 +1,42 @@
 # About me.
 
-> Art director and senior software developer. I design digital worlds where emotion meets interaction.
+> Technical artist, AI and real-time 3D. An engineer's backbone with an art director's eye.
 
-Storytelling, video games and music brought me here. I blend 3D, design and art direction into things you play with, not just look at.
+I started as a modder. Years of game mods got me hired at IBM in 2017, no joke. I've shipped Android apps, web platforms and real-time 3D ever since, now at Accenture Song, the Accenture branch focused on delivering innovation.
 
-Behind it, more than ten years of writing software, since my first game mod in 2015. I know how the web works under the page, so what I direct can ship.
+![Ten years in ten seconds, along the timeline: game mods, IBM, real-time 3D at Accenture Song, art direction at AANT, the degree, and now. Animation written as code.](about-loop.mp4)
+
+Then writing the code stopped being enough. I wanted to decide how things should look and feel, so I went back to school without letting the job slip: days at work, nights at school, and an Art Direction degree in 2025. That's how I became a technical artist.
+
+## Three places
+
+Real-time 3D for global luxury fashion and automotive brands, and an in-house framework, because building the same thing twice by hand bores me. The part I care about most is the moment a material finally looks right.
+
+Agentic AI: workflows where agents do the heavy lifting and a human eye makes the call. I lead AI adoption for a group inside Accenture and teach GenAI to classes of about 50. AI is a tool, not a goal. It makes me faster. It doesn't get to decide what's good.
+
+Art direction: concept, mood, type, colour, and knowing when to say no.
 
 ## Tools
 
 | For | I use |
 | --- | --- |
-| 3D and real time | Blender, Unreal Engine |
-| Design | Figma, Photoshop, Illustrator |
-| Motion and video | After Effects, Premiere Pro |
-| AI | ChatGPT, ComfyUI, Midjourney, Runway |
+| 3D and real time | Blender, Unreal Engine, Unity, Babylon.js |
+| AI | Claude Code, ComfyUI, local models, Midjourney |
+| Design | Figma, Adobe Creative Cloud |
+| Code | JavaScript, Vue 3, Kotlin |
 
-I work in Italian and English.
+Italian, native. English, C2.
 
-## Timeline
+## Beyond work
 
-The whole CV, year by year, is [on the homepage](index.md#timeline), and every project is [on one page](projects.md).
+Ten years of transverse flute, trained at the Santa Cecilia Conservatory. Five years streaming on Twitch, and the gaming corner at Accenture Song. I play games half for fun, half to work out how they were built. Linux, OBS, Blender: FOSS whenever it does the job.
+
+## CV
+
+Roles, dates and tools are all in [the full CV](cv.md). Most of my client work is under NDA, so the best stories happen over a call.
 
 ## Contact
 
 - [info@lucamolluso.com](mailto:info@lucamolluso.com)
 - [linkedin.com/in/luca-molluso](https://www.linkedin.com/in/luca-molluso)
 - Rome. Open to remote.
-
----
-
-[index](index.md)
