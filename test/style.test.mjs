@@ -165,3 +165,9 @@ test('the doors never move: the path has a column of its own, wide enough for th
   const frame = src.slice(src.indexOf('@layer frame{'));
   assert.match(frame, /\.bar\{[^}]*display:grid;grid-template-columns:minmax\(0,46ch\) auto 1fr/);
 });
+
+test('a list under a ## Skills heading sets in a grid: three columns from 900 px, two from 600 px (the CV pattern: "9 to 12 short items in a three-column grid")', () => {
+  const src = fs.readFileSync('site/style.css', 'utf8');
+  assert.match(src, /html:not\(\.world\) h2#skills \+ ul\{[^}]*display:grid/);
+  assert.match(src, /@media \(min-width:900px\)\{html:not\(\.world\) h2#skills \+ ul\{grid-template-columns:repeat\(3,1fr\)\}\}/);
+});

@@ -10,7 +10,7 @@ Then writing the code stopped being enough. I wanted to decide how things should
 
 ## Three places
 
-Real-time 3D for global luxury fashion and automotive brands, and an in-house agentic 3D framework, because building the same thing twice by hand bores me. The part I care about most is the moment a material finally looks right.
+Real-time 3D for global brands in luxury fashion, automotive, and aerospace and defense, and an in-house agentic 3D framework, because building the same thing twice by hand bores me. The part I care about most is the moment a material finally looks right.
 
 Agentic AI: workflows where agents do the heavy lifting and a human eye makes the call. I lead AI adoption for a group inside Accenture and teach GenAI to classes of about 50. AI is a tool, not a goal. It makes me faster. It doesn't get to decide what's good.
 
@@ -29,7 +29,7 @@ Italian, native. English, C2.
 
 ## Beyond work
 
-Ten years of transverse flute, trained at the Santa Cecilia Conservatory. Five years streaming on Twitch, and the gaming corner at Accenture Song. I play games half for fun, half to work out how they were built. Linux, OBS, Blender: FOSS whenever it does the job.
+Ten years of transverse flute, trained at the Santa Cecilia Conservatory. Five years streaming on Twitch, and the gaming corner at Accenture Song. I play games half for fun, half to work out how they were built. Linux, OBS, Blender: FOSS whenever it does the job. I use paid software too, and it deserves to be paid for. But no person or business should make an outside tool their only source of truth: that's a dangerous bet.
 
 ## CV
 

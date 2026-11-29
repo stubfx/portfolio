@@ -1,68 +1,73 @@
 # Luca Molluso.
 
-> Technical Artist, AI and real-time 3D. Rome, open to remote.
+> Technical Artist · AI and real-time 3D.
 
-[info@lucamolluso.com](mailto:info@lucamolluso.com) · [linkedin.com/in/luca-molluso](https://www.linkedin.com/in/luca-molluso) · [lucamolluso.com](index.md)
-
-## About
+> Rome, open to remote · [info@lucamolluso.com](mailto:info@lucamolluso.com) · [linkedin.com/in/luca-molluso](https://www.linkedin.com/in/luca-molluso) · [lucamolluso.com](index.md)
 
 Technical artist with an engineer's backbone. Nine years shipping software at IBM and Accenture Song, with a BA in Art Direction earned alongside the day job. I build the tools I wish existed, such as an in-house agentic 3D framework for product configurators. I work across real-time 3D, agentic AI pipelines and art direction. AI is a tool, not a goal: it speeds up the work, and the eye decides.
 
 ## Skills
 
-| Area | Tools and craft |
-| --- | --- |
-| Real-time 3D and look-dev | Blender (Geometry Nodes, shader nodes, modifiers; procedural, non-destructive workflows), Unreal Engine, Unity, Enfusion, Babylon.js and WebGL, PBR materials, node-based shading |
-| AI and agentic workflows | Claude Code, MCP servers, local LLMs and diffusion models, ComfyUI, Midjourney, Higgsfield, OpenAI; generative textures, human-in-the-loop pipelines |
-| Art direction and design | Concept, moodboards, typography, colour, brand identity, UX/UI, design systems; Figma, Adobe Creative Cloud |
-| Engineering | JavaScript, Vue 3, HTML/CSS, Java, Kotlin, Android SDK, AngularJS, Node.js; Linux, OBS, multiplayer game servers |
+- Real-time 3D: Babylon.js, WebGL
+- Unreal Engine, Unity, Enfusion
+- Blender: Geometry Nodes, shader nodes
+- Look-dev and PBR materials
+- Agentic AI: Claude Code, MCP servers
+- Local LLMs, diffusion models, ComfyUI
+- Art direction and visual storytelling
+- Brand identity and typography
+- UX/UI and design systems in Figma
+- JavaScript, Vue 3, Node.js
+- Kotlin, Java, Android SDK
+- Linux, OBS, multiplayer game servers
 
 ## Timeline
 
-### 2021–: Real-time 3D and AI, Accenture Song. Rome.
+### 2024–: Accenture Song, Rome.
 
-Accenture Song is the Accenture branch focused on delivering innovation. Business Architecture Sr Analyst, Real-time 3D and AI, since Nov 2024. Senior Business Analyst, Real-time 3D, Dec 2021 to Dec 2024.
+Business Architecture Sr Analyst · Real-time 3D and AI, since Nov 2024. Accenture Song is the Accenture branch focused on delivering innovation.
 
-- Led the development of 5+ interactive 3D product configurators for global luxury fashion and automotive brands, with Babylon.js, Vue 3, Unreal Engine and Blender.
-- Built an in-house agentic 3D framework for creating configurators, made for developers and their coding agents, turning one-off builds into a repeatable pipeline for a handful of top-tier luxury brands.
 - Lead AI adoption in an internal group: weekly "AI Way of Work" sessions and live demos of agentic workflows with Claude Code, MCP and local models.
 - GenAI trainer for Palestre Digitali, Accenture Italia's training program for humanities graduates, teaching classes of about 50 since Nov 2026.
-- Designed and built e-commerce experiences for global brands, and interactive digital brochures for an enterprise client.
+- Design and build e-commerce experiences for global brands, from UI to front-end.
+- Designed and built interactive digital brochures for a global aerospace and defense group.
+
+### 2021–2024: Accenture Song, Rome.
+
+Senior Business Analyst · Real-time 3D, Dec 2021 to Dec 2024.
+
+- Led the development of 5+ interactive 3D product configurators for global brands in luxury fashion, automotive, and aerospace and defense, with Babylon.js, Vue 3, Unreal Engine and Blender.
+- Built an in-house agentic 3D framework for creating configurators, made for developers and their coding agents, turning one-off builds into a repeatable pipeline for a handful of top-tier luxury brands.
+- Worked with design teams on materials, lighting and look-dev, so every brand looked right in real time.
 - Founded the Accenture Song gaming and streaming corner in 2024, drawing on five years of Twitch streaming.
 
-### 2017–2021: Android and web developer, IBM Client Innovation Center. Rome.
+### 2017–2021: IBM Client Innovation Center, Rome.
 
 Android Developer, Dec 2017 to Dec 2021. Web Developer, May to Dec 2017.
 
-- Built two native Android apps for a major Italian transport company, from first commit to production, with Java, Kotlin and the Android SDK.
+- Built two native Android apps for a major Italian transport company, used by more than 150,000 people a day, from the first commit to production, with Java, Kotlin and the Android SDK.
 - Built an insurance intranet portal from scratch, handling data for thousands of vehicles, with AngularJS and Bootstrap.
 - Worked across transport, insurance, postal and banking clients.
 
-### 2015–: Game modder and server owner. Independent.
+### 2015–: Independent game modding.
+
+Game modder and server owner.
 
 - Mods and multiplayer servers for Arma 3, Arma Reforger (Enfusion), FiveM and CS:GO, plus interactive Minecraft games my Twitch audience played live. Modding is what got me hired at IBM.
 
 ## Education
 
-### BA in Art Direction and Visual Communication. Rome, 2022 to 2025.
-
-AANT, Accademia delle Arti e Nuove Tecnologie. 110/110 cum laude, completed alongside my job at Accenture Song. [The projects](projects.md).
-
-### Diploma in Computer Science. Rome, 2017.
-
-ITIS M. Faraday.
-
-### Transverse flute, pre-academic course. Rome, 2015.
-
-Conservatorio di Santa Cecilia. Admitted to the academic courses in 2016.
+- BA, Art Direction and Visual Communication, AANT Accademia delle Arti e Nuove Tecnologie, Rome, 2022 to 2025. 110/110 cum laude, earned alongside my job at Accenture Song. [The projects](projects.md).
+- Diploma in Computer Science, ITIS M. Faraday, Rome, 2017.
+- Transverse flute, pre-academic course, Conservatorio di Santa Cecilia, Rome, completed 2015; admitted to the academic courses in 2016.
 
 ## Languages
 
 Italian, native. English, C2 (self-assessed).
 
-## Also
+## Other
 
-Twitch streamer for five years. I play games to break down how they're built. FOSS advocate: Blender, Linux, OBS.
+Twitch streamer for five years. I play games to break down how they're built. FOSS advocate: Blender, Linux, OBS. I use paid software too, and it deserves to be paid for. But no person or business should make an outside tool their only source of truth: that's a dangerous bet.
 
 ---
 

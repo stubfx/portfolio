@@ -82,6 +82,10 @@ mark{background:none;color:var(--red)}
 strong{font-weight:700}
 ul,ol{list-style:none;margin:0 0 1.1em}
 li{max-width:31em;margin:0 0 .5em}
+html:not(.world) h2#skills + ul{display:grid;grid-template-columns:1fr;gap:.35em 2.4em;max-width:1180px} /* the CV pattern's skills: 9 to 12 short items in a three-column grid */
+html:not(.world) h2#skills + ul li{margin:0}
+@media (min-width:600px){html:not(.world) h2#skills + ul{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){html:not(.world) h2#skills + ul{grid-template-columns:repeat(3,1fr)}}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
 a:hover{color:var(--red)}
 code{font-family:var(--mono);font-size:.8em}
