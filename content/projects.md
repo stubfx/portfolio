@@ -15,7 +15,7 @@
 - [Vessel](work/vessel.md): Twenty One Pilots' obsession, on repeat. #packaging
 - [Roma Game Jam](work/roma-game-jam.md): The identity of a game jam in Rome. Three m's and an arch of pixels. #branding
 - [3D](work/3d.md): Renders and loops from Blender, built grey first. #3d
-- [AI gallery](work/ai-gallery.md): One look, held across a whole project. #ai
+- [AI gallery](work/ai-gallery.md): Experiments with AI: some series hold one look, some are just play. #ai
 - [Photoshop](work/photoshop.md): Retouching and compositing, before and after. Someone had to hold the cape. #retouch
 - Direction as code: What if the art direction were the input, not the review?
 - Live, in the browser: A luxury object, directed and running in real time.

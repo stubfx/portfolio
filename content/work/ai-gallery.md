@@ -1,6 +1,6 @@
 # Hold **the look.**
 
-> AI gallery: academy work made with AI. Each series keeps one look, from its first frame to its last.
+> AI gallery: experiments with AI from the academy years. Some series set out to hold one look; some are just play.
 
 ![A hero in a red cape leaps clear of a building as it comes apart.](ai-gallery/hero.jpg)
 
@@ -89,7 +89,7 @@ The watch is a father's promise to his daughter, carried across time.
 
 ## One **figure.**
 
-Nine takes of one toy Spartan: the same crested helmet, the same soft studio light. The pose, the weapon and the colours change.
+Pure experimentation: one toy Spartan, asked for nine times, to see where the machine would take it. The pose, the weapon, the colours and the place all wander.
 
 ![The Spartan with a spear, on a sandstone base.](ai-gallery/spartan-1.jpg)
 
