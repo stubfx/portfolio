@@ -23,22 +23,15 @@ Technical artist with an engineer's backbone. Nine years shipping software at IB
 
 ## Timeline
 
-### 2024–: Accenture Song, Rome.
+### 2021–: Accenture Song, Rome.
 
-Business Architecture Sr Analyst · Real-time 3D and AI, since Nov 2024. Accenture Song is the Accenture branch focused on delivering innovation.
-
-- Lead AI adoption in an internal group: weekly "AI Way of Work" sessions and live demos of GenAI and agentic workflows, from code generation to image and video generation (Claude Code, MCP, ComfyUI and local models among the tools).
-- GenAI trainer for Palestre Digitali, Accenture Italia's training program for humanities graduates, teaching classes of about 50 since Nov 2026.
-- Design and build e-commerce experiences for global brands, from UI to front-end.
-- Designed and built interactive digital brochures for a global aerospace and defense group.
-
-### 2021–2024: Accenture Song, Rome.
-
-Senior Business Analyst · Real-time 3D, Dec 2021 to Dec 2024.
+Business Architecture Sr Analyst · Real-time 3D and AI, since Nov 2024. Senior Business Analyst · Real-time 3D, Dec 2021 to Dec 2024. Accenture Song is the Accenture branch focused on delivering innovation.
 
 - Led the development of 5+ interactive 3D product configurators for global brands in luxury fashion, automotive, and aerospace and defense, with Babylon.js, Vue 3, Unreal Engine and Blender.
 - Built an in-house agentic 3D framework for creating configurators, made for developers and their coding agents, turning one-off builds into a repeatable pipeline for a handful of top-tier luxury brands.
-- Worked with design teams on materials, lighting and look-dev, so every brand looked right in real time.
+- Lead AI adoption in an internal group: weekly "AI Way of Work" sessions and live demos of GenAI and agentic workflows, from code generation to image and video generation (Claude Code, MCP, ComfyUI and local models among the tools).
+- GenAI trainer for Palestre Digitali, Accenture Italia's training program for humanities graduates, teaching classes of about 50 since Nov 2026.
+- Designed and built e-commerce experiences for global brands, plus interactive digital brochures for a global aerospace and defense group.
 - Founded the Accenture Song gaming and streaming corner in 2024, drawing on five years of Twitch streaming.
 
 ### 2017–2021: IBM Client Innovation Center, Rome.

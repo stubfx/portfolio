@@ -7,7 +7,7 @@ Luca asked for this on 2026-11-29: "create an instruction file to follow wheneve
 1. **Machine rules** (from Luca's global instructions; pass them to every agent you dispatch): run version control as `gitt`, never `git`; HTTP as `carlo`, never `curl` (in a non-interactive shell: `zsh -ic 'gitt …'`); browsers only through the Playwright server on the host (section 1). The portfolio's own build and tests may spawn git themselves; that is the only exception.
 2. **Every page is its own world.** A project page has its own palette, type, composition and motion, made by an art director (WORLDS.md). Only the file bar (the header) is shared. No day and night on a project.
 3. **Facts only.** Nothing invented: no numbers, clients, awards, quotes or results that aren't in the source. An exercise in style set on a real brand says so in its description and talks in conditionals about what never ran ("would sell", "in the mock-up"); it is never presented as client work, nor as homework. Real work under NDA names sectors, never clients ("global luxury fashion and automotive brands").
-4. **The career repo is private.** `stubfx/career` (`profile.md`) is the source of truth for CV facts. Use only its "Master CV" facts on the site, never its job-search notes, target studios or NDA context, and never copy a file from it into this repo.
+4. **The career repo is private.** `stubfx/career` (`cv.md`) is the source of truth for CV facts (its `profile.md` is LinkedIn only, never a source). Use only its "Master CV" facts on the site, never its job-search notes, target studios or NDA context, and never copy a file from it into this repo.
 5. **One page, one commit, and every commit builds alone.** CI deploys whatever is pushed to `main`, and pushing `main` publishes the live site.
 6. **The voice** (CONTENT.md): first person, short sentences, verbs and specifics; no em dashes; no adjective you can't prove; AI is a tool, not a goal.
 7. **Show the work, not people who aren't the work.** Real people's photos only when they are the group's own designed work (Luca confirmed the Roma Game Jam speaker posts); no memes; no fully AI-generated work presented as Luca's (he took those down: "ai is not ready to do everything alone").
@@ -197,4 +197,4 @@ Tell Luca in plain words: the live URL (`https://lucamolluso.com/work/<slug>/`),
 | The art-direction process and its lessons; the art director's brief; each world's record | `docs/WORLDS.md`, `docs/worlds/BRIEF.md`, `docs/worlds/<slug>/` |
 | How the build works, budgets, deploy, CSP | `docs/BUILD.md` |
 | Who the site is for and why | `docs/INTENTIONS.md`, `docs/SPEC.md` |
-| The CV's facts | `stubfx/career`, `profile.md`, "Master CV" (private: facts only) |
+| The CV's facts | `stubfx/career`, `cv.md`, "Master CV" (private: facts only; `profile.md` is LinkedIn only) |
