@@ -158,10 +158,20 @@ function traveller(t) {                                        // where the shap
 
 function drawTraveller(ctx, t) {
   const v = traveller(t), a = ST[v.from], b = ST[v.to];
-  let y = TY;
+  const { k, since } = station(t);
+  const rewind = t >= 9.0 && t < BACK;
+  let y = TY, scale = 1;
   if (v.hop) y += -70 * bump((t - 0.35) / 0.32) - 44 * bump((t - 0.8) / 0.26);      // the pixel hops, like a sprite
-  if (v.to === 5) y += -10 * bump((t - 7.7) / 0.6);
-  const size = R * lerp(a.size, b.size, clamp(v.m)) * (1 + 0.14 * v.pop);
+  if (k === 5 && !rewind) {                                    // "now" settles into the row of stamps and rides their wave
+    const j = easeInOutCubic(ramp(since, 0.32, 0.62));
+    y = lerp(TY, SY, j) - 38 * bump((t - 7.7 - 0.08 * 5) / 0.3);
+    scale = lerp(1, 0.82, j);
+  }
+  if (rewind) {                                                // and rises back to the traveller's height on the way home
+    const g = easeInOutCubic(ramp(t, 9.15, 9.5));
+    y = lerp(SY, TY, g); scale = lerp(0.82, 1, g);
+  }
+  const size = R * lerp(a.size, b.size, clamp(v.m)) * (1 + 0.14 * v.pop) * scale;
   shapePath(ctx, a.shape, b.shape, v.m, v.x, y, size, v.from === v.to ? 0 : lerp(-0.4, 0, clamp(v.m)));
   ctx.fillStyle = mix(a.color, b.color, ramp(v.m, 0.2, 0.8)); ctx.fill();
   if (v.m >= 0.98 && v.to !== 5) overlay(ctx, v.to, v.x, y, size, ramp(v.m, 0.98, 1));
