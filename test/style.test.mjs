@@ -152,3 +152,11 @@ test('a second blockquote right under the description is a small note in mono (t
 test('day only, for now: the theme switch is hidden (Luca: "you can remove the day night selector [...] this is paper after all")', () => {
   assert.match(rule('#themeseg'), /display:none/);
 });
+
+test('a generic table in the frame look: its label column never splits a word; on a phone each row stacks, the label above its value', () => {
+  const src = fs.readFileSync('site/style.css', 'utf8');
+  assert.match(src, /@media \(min-width:721px\)\{html:not\(\.world\) \.tbl:not\(\.index\) td\.c0\{overflow-wrap:normal/);
+  const phone = src.slice(src.indexOf('@media (max-width:720px){\n'));
+  assert.match(phone, /html:not\(\.world\) \.tbl:not\(\.index\) td\{display:block/);
+  assert.match(phone, /html:not\(\.world\) \.tbl:not\(\.index\) thead\{display:none\}/);
+});

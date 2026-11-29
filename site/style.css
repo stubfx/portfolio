@@ -116,6 +116,7 @@ figure video{display:block;width:100%;height:auto;background:none} /* no placeho
 /* any other table: content, so it reads as text (header AA grey, cells in ink) */
 .tbl:not(.index) th{color:var(--grey)}
 .tbl:not(.index) td{font-size:clamp(16px,1.5vw,22px);line-height:1.35}
+@media (min-width:721px){html:not(.world) .tbl:not(.index) td.c0{overflow-wrap:normal}} /* the label column takes its longest word; long cells still break on a phone, where rows stack */
 /* the index (a file list): number and year are typesetting, in the marker grey */
 .tbl.index th{color:var(--mk)}
 .tbl.index .c0{font:13px/1.4 var(--mono);color:var(--mk);width:3.2em}
@@ -227,6 +228,10 @@ pre .m,pre .k{color:var(--grey)}
   .tbl.index td.c1{white-space:normal}
   .tbl.index td.c2{grid-column:2/4;margin-top:.25em}
   .tbl.index .c3{grid-row:1;grid-column:3}
+  html:not(.world) .tbl:not(.index) thead{display:none} /* a label table stacks: the area above its tools, no squeezed column (the words check) */
+  html:not(.world) .tbl:not(.index) tr{display:block;padding:.75em 0;border-bottom:1px solid var(--line)}
+  html:not(.world) .tbl:not(.index) td{display:block;border:0;padding:0}
+  html:not(.world) .tbl:not(.index) td.c0{font:12px/1.5 var(--mono);color:var(--grey);margin-bottom:.3em}
   .entry{grid-template-columns:minmax(0,1fr)}
   .entry > *,.entry > .when{grid-column:1}
   .entry > .when{grid-row:auto;margin-top:1.8em}
