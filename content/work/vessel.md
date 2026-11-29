@@ -1,6 +1,6 @@
 # Vessel, **on repeat.**
 
-> An academy brief: packaging for Twenty One Pilots' album Vessel. Our answer repeats itself, the way an obsession does.
+> An exercise in style: packaging for Twenty One Pilots' album Vessel, made to repeat itself the way an obsession does.
 
 ![The record, half out of its sleeve. The tracklist loops across the sleeve, around a window of fire where a figure in a balaclava stands.](vessel/record.jpg)
 
@@ -68,4 +68,4 @@ Rendered open: the record inside, the cards on their ring.
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

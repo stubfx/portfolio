@@ -1,6 +1,6 @@
 # Read with your eyes closed.
 
-> Bilbo, an audiobook app for a break from reality. An academy UX/UI project, from market research to a clickable prototype.
+> Bilbo, an audiobook app for a break from reality. An exercise in style in UX/UI, from market research to a clickable prototype.
 
 ![The key visual: Bilbo, where dreams become feelings. A girl in headphones reads above a sea of violet clouds. Beside her, the app's onboarding on glass cards.](bilbo/key-visual.jpg)
 
@@ -66,4 +66,4 @@ The prototype runs in Figma, from sign-up to the home screen.
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

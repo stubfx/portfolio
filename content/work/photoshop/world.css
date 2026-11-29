@@ -119,14 +119,14 @@ figure:is([data-m^=bay-],[data-m^=exam-]) .alt::before{content:counter(step,deci
 
 /* ---------- the exam's last words, and the screen in the dark ---------- */
 /* the bacon line is set as a small Photoshop panel: grey, tight, a properties readout */
-.s[data-s=the-exam] figure[data-m=exam-9] + p{justify-self:start;width:fit-content;max-width:min(100%,24em);margin:clamp(48px,7vw,104px) 0 0;
+.s[data-s=one-file] figure[data-m=exam-9] + p{justify-self:start;width:fit-content;max-width:min(100%,24em);margin:clamp(48px,7vw,104px) 0 0;
   padding:.75em 1em .8em;background:var(--ps);color:#fff;font-size:clamp(16px,calc(.4vw + 12px),19px);line-height:1.4;border-radius:2px}
-.s[data-s=the-exam] figure[data-m=exam-9] + p::before{content:"Properties";content:"Properties" / "";display:block;margin:0 0 .45em;font-size:12px;letter-spacing:.02em;color:#e0e0e0}
-.s[data-s=the-exam] figure[data-m=desk]{margin:clamp(72px,10vw,160px) calc(-1 * var(--padx)) 0}
-.s[data-s=the-exam] figure[data-m=desk] figcaption{padding:0 var(--padx)}
-.s[data-s=the-exam] > p:last-child{justify-self:center;text-align:center;font-size:14px;line-height:1.5;color:var(--dim);margin:clamp(64px,8vw,120px) 0 0}
+.s[data-s=one-file] figure[data-m=exam-9] + p::before{content:"Properties";content:"Properties" / "";display:block;margin:0 0 .45em;font-size:12px;letter-spacing:.02em;color:#e0e0e0}
+.s[data-s=one-file] figure[data-m=desk]{margin:clamp(72px,10vw,160px) calc(-1 * var(--padx)) 0}
+.s[data-s=one-file] figure[data-m=desk] figcaption{padding:0 var(--padx)}
+.s[data-s=one-file] > p:last-child{justify-self:center;text-align:center;font-size:14px;line-height:1.5;color:var(--dim);margin:clamp(64px,8vw,120px) 0 0}
 @media (min-width:900px){
-  .s[data-s=the-exam] figure[data-m=exam-9] + p{grid-column:9/13}
+  .s[data-s=one-file] figure[data-m=exam-9] + p{grid-column:9/13}
 }
 
 /* ---------- status line: Photoshop's document status bar ---------- */
@@ -145,19 +145,19 @@ figure:is([data-m^=bay-],[data-m^=exam-]) .alt::before{content:counter(step,deci
 @media (prefers-reduced-motion:no-preference){
 
   /* --- shared stage geometry --- */
-  .s:is([data-s=retouch],[data-s=green-screen],[data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]){
+  .s:is([data-s=retouch],[data-s=green-screen],[data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]){
     display:grid;align-items:start;grid-column:1/-1;margin:clamp(24px,4vw,56px) 0 0;
     height:calc(100svh + var(--travel));padding:var(--top) 0 calc(100svh - var(--top) - var(--stageh));
     --top:calc(var(--barh) + (100svh - var(--barh) - var(--stageh)) / 2);
     view-timeline:--stage block}
-  .s:is([data-s=retouch],[data-s=green-screen],[data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]) > *,
+  .s:is([data-s=retouch],[data-s=green-screen],[data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]) > *,
   .s:is([data-s=retouch],[data-s=green-screen]) figure::before{
     grid-row:1;position:sticky;top:calc(var(--top) + var(--o,0px));margin:var(--o,0px) 0 0;order:0}
-  .s:is([data-s=retouch],[data-s=green-screen],[data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]) picture{
+  .s:is([data-s=retouch],[data-s=green-screen],[data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]) picture{
     --o:var(--co,0px);width:var(--cw);height:var(--ch);margin-bottom:calc(var(--stageh) - var(--ch) - var(--co,0px))}
-  .s:is([data-s=retouch],[data-s=green-screen],[data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]) img{width:100%;height:100%;object-fit:cover}
+  .s:is([data-s=retouch],[data-s=green-screen],[data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]) img{width:100%;height:100%;object-fit:cover}
   /* the figures of a stage share one grid cell, so each lies on the one before it */
-  .s:is([data-s=retouch],[data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]){grid-row:3}
+  .s:is([data-s=retouch],[data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]){grid-row:3}
   .s[data-s=green-screen] figure{grid-row:4}
 
   /* --- the pairs: before | canvas | after --- */
@@ -186,15 +186,15 @@ figure:is([data-m^=bay-],[data-m^=exam-]) .alt::before{content:counter(step,deci
     animation:edge linear both;animation-timeline:--stage;animation-range:contain 8% contain 88%}
 
   /* --- the builds: canvas | Layers panel --- */
-  .s:is([data-s=the-bay],[data-s=the-exam]){--travel:190svh;--n:9;--rowh:52px;--headh:32px;--pw:clamp(250px,26cqi,360px);--gap2:clamp(24px,3vw,48px)}
+  .s:is([data-s=the-bay],[data-s=one-file]){--travel:190svh;--n:9;--rowh:52px;--headh:32px;--pw:clamp(250px,26cqi,360px);--gap2:clamp(24px,3vw,48px)}
   .s[data-s=the-bay]{--aspect:1.5991;--maxw:960px}
-  .s[data-s=the-exam]{--aspect:1.7393;--maxw:1101px}
-  .s:is([data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]){
+  .s[data-s=one-file]{--aspect:1.7393;--maxw:1101px}
+  .s:is([data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]){
     --cw:min(calc(100cqi - var(--pw) - var(--gap2)),calc((100svh - var(--barh) - 64px) * var(--aspect)),var(--maxw));
     --ch:calc(var(--cw) / var(--aspect));
     --panelh:calc(var(--headh) + var(--n) * var(--rowh));--stageh:max(var(--ch),var(--panelh));
     grid-template-columns:var(--cw) var(--pw);justify-content:center;column-gap:var(--gap2)} /* canvas and panel stay together; on wide screens they centre */
-  .s:is([data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]) picture{grid-column:1;justify-self:start}
+  .s:is([data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]) picture{grid-column:1;justify-self:start}
   /* each step switches on at its point: 2 at 10%, 3 at 20% … 9 at 80%, then the finished picture holds */
   figure:is([data-m^=bay-],[data-m^=exam-]):not([data-m$="-1"]) picture{animation:step-on linear both;animation-timeline:--stage;animation-range:contain var(--p) contain calc(var(--p) + .4%)}
   figure:is([data-m=bay-1],[data-m=exam-1]){--p:0%;--q:10%;--r:8}
@@ -243,10 +243,10 @@ figure:is([data-m^=bay-],[data-m^=exam-]) .alt::before{content:counter(step,deci
   .s:is([data-s=retouch],[data-s=green-screen]) figure[data-m$=-before] figcaption{animation:cap-off linear both;animation-timeline:--stage;animation-range:contain 47% contain 50%}
   .s:is([data-s=retouch],[data-s=green-screen]) figure[data-m$=-after] figcaption{animation:cap-on linear both;animation-timeline:--stage;animation-range:contain 50% contain 53%}
 
-  .s:is([data-s=the-bay],[data-s=the-exam]){--travel:150svh}
-  .s:is([data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]){
+  .s:is([data-s=the-bay],[data-s=one-file]){--travel:150svh}
+  .s:is([data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]){
     --cw:calc(100cqi + 2 * var(--padx));--ch:calc(var(--cw) / var(--aspect));--caph:76px;--stageh:calc(var(--ch) + var(--caph));grid-template-columns:minmax(0,1fr);justify-content:stretch}
-  .s:is([data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]) picture{margin-left:calc(-1 * var(--padx))} /* the canvas runs edge to edge */
+  .s:is([data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]) picture{margin-left:calc(-1 * var(--padx))} /* the canvas runs edge to edge */
   figure:is([data-m^=bay-],[data-m^=exam-]) figcaption{--o:calc(var(--ch) + 12px);grid-column:1;height:calc(var(--caph) - 12px);margin-bottom:0;
     align-items:flex-start;padding:0;background:none;border:0;animation-name:row-show}
   figure:is([data-m^=bay-],[data-m^=exam-]) figcaption::before,figure:is([data-m=bay-9],[data-m=exam-9]) figcaption::after{display:none}
@@ -279,9 +279,9 @@ figure:is([data-m^=bay-],[data-m^=exam-]) .alt::before{content:counter(step,deci
    and its caption below the fold. It is now never taller than the screen allows, and centres when the height limits it */
 @supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
 @media (prefers-reduced-motion:no-preference) and (max-width:899.98px){
-  .s:is([data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]){
+  .s:is([data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]){
     --cw:min(calc(100cqi + 2 * var(--padx)),calc((100svh - var(--barh) - var(--caph) - 16px) * var(--aspect)))}
-  .s:is([data-s=the-bay],[data-s=the-exam]) figure:not([data-m=desk]) picture{margin-left:calc((100cqi - var(--cw)) / 2)}
+  .s:is([data-s=the-bay],[data-s=one-file]) figure:not([data-m=desk]) picture{margin-left:calc((100cqi - var(--cw)) / 2)}
   figure:is([data-m^=bay-],[data-m^=exam-]) figcaption{justify-self:center;width:min(100%,var(--cw))}
 }
 /* review fix 2: the same screens, pairs: a smaller label row and caption leave the canvas more height */
@@ -291,7 +291,7 @@ figure:is([data-m^=bay-],[data-m^=exam-]) .alt::before{content:counter(step,deci
 }
 /* review fix 3: short desktop windows (under about 560 px tall): the Layers rows tighten so the panel never slides under the header */
 @media (prefers-reduced-motion:no-preference){
-  .s:is([data-s=the-bay],[data-s=the-exam]){--rowh:clamp(40px,calc((100svh - var(--barh) - 96px) / 9),52px)}
+  .s:is([data-s=the-bay],[data-s=one-file]){--rowh:clamp(40px,calc((100svh - var(--barh) - 96px) / 9),52px)}
 }}
 
 /* sweep review fixes, 2026-11-28 */
@@ -302,5 +302,5 @@ figure:is([data-m^=bay-],[data-m^=exam-]) .alt::before{content:counter(step,deci
    after the picture had gone (1440 and up, every desktop width) */
 @supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
 @media (prefers-reduced-motion:no-preference) and (min-width:900px){
-  .s:is([data-s=the-bay],[data-s=the-exam]) figure:is([data-m^=bay-],[data-m^=exam-]) figcaption{margin-bottom:calc(var(--stageh) - var(--o) - var(--rowh))}
+  .s:is([data-s=the-bay],[data-s=one-file]) figure:is([data-m^=bay-],[data-m^=exam-]) figcaption{margin-bottom:calc(var(--stageh) - var(--o) - var(--rowh))}
 }}

@@ -1,6 +1,6 @@
 # Hold **the look.**
 
-> AI gallery: experiments with AI from the academy years. Some series set out to hold one look; some are just play.
+> AI gallery: exercises in style with AI. Some series set out to hold one look; some are just play.
 
 ![A hero in a red cape leaps clear of a building as it comes apart.](ai-gallery/hero.jpg)
 
@@ -57,7 +57,7 @@ The film in eleven shots, one per frame on the board. Behind them, hundreds of t
 
 ## One **story.**
 
-An academy brief: [credits for Interstellar](interstellar-credits.md). We made these frames for them with AI, with one look and a story to follow. Sepia dust, black space, and rose petals falling through every frame.
+Another exercise: [credits for Interstellar](interstellar-credits.md). We made these frames for them with AI, with one look and a story to follow. Sepia dust, black space, and rose petals falling through every frame.
 
 ![A dark red rose breaks apart in a cloud of dust, half in black space.](ai-gallery/rose.jpg)
 
@@ -115,7 +115,7 @@ Then the other way round: one astronaut, one pose, and a hundred worlds around h
 
 ## One **symbol.**
 
-The life symbol from [WAYLAY](waylay.md), our Black Mirror brief. We kept the shape and let AI change everything inside it and around it.
+The life symbol from [WAYLAY](waylay.md), our Black Mirror exercise. We kept the shape and let AI change everything inside it and around it.
 
 ![The life symbol on every face of a black cube, turning, a new scene inside each symbol.](ai-gallery/cube.mp4)
 
@@ -125,4 +125,4 @@ The life symbol from [WAYLAY](waylay.md), our Black Mirror brief. We kept the s
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

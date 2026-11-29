@@ -1,6 +1,6 @@
 # A face, from fragments.
 
-> Frammenti: the search for Alexander the Great's true face, with AI. An academy project with Rai Cultura, for a documentary that aired on Rai 5.
+> Frammenti: the search for Alexander the Great's true face, with AI. A project with Rai Cultura, for a documentary that aired on Rai 5.
 
 ![Alexander's marble portrait as a 3D model, coming apart into fragments. Frammenti is Italian for fragments.](frammenti/hero.jpg)
 
@@ -115,4 +115,4 @@ Il volto di Alessandro, on the restoration of the mosaic of Alexander and Darius
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+With Rai Cultura, for Rai 5. [index](../index.md)

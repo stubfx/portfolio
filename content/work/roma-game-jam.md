@@ -94,4 +94,4 @@ On the jury and mentor posts, a curve of colour cuts into the photo. The wordmar
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

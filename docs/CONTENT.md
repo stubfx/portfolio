@@ -239,15 +239,15 @@ a3f9c21  redirect: what changed and why          Nov 21
 
 The `log` block is optional: past projects have no direction history.
 
-**Academy pages** (the AANT work, 2022 to 2025, recovered from the old Readymag site in `~/porcofolio/readymag-archive/`): each page follows its own content (brief, idea, solution, the pieces), not the Idea · Logic · Proof template. Fixed parts: the H1, the intro blockquote, at most one punch line, and the closing line:
+**Exercises in style** (the work of 2022 to 2025, made during the BA at AANT, recovered from the old Readymag site in `~/porcofolio/readymag-archive/`; Luca, 2026-11-29: "i don't really like all those project when sold as academic ones [...] sell them as project, the dream and the essence of them but as Exercises in style. So they become way more powerful for me, as someone that never stops"): each page sells the project, its idea and its dream, never the homework. No "academy", "assignment", "exam" or "our answer". Each page follows its own content (the brief, the idea, the pieces), not the Idea · Logic · Proof template. Fixed parts: the H1, the intro blockquote, at most one punch line, and the closing line:
 
 ```markdown
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)
 ```
 
-A brief set on a real brand says so ("An academy brief: …"), so it never reads as client work. Group work says "we", without naming anyone. Translated from the Italian into the voice below.
+A brief set on a real brand says so in its description ("An exercise in style: launch Black Mirror’s seventh season."), so it never reads as client work, and what never ran stays in conditionals ("a recipe book the cooks would write and sign"). Real work made in those years says what it was (Frammenti: "A project with Rai Cultura, for a documentary that aired on Rai 5."). Group work says "we", without naming anyone. Translated from the Italian into the voice below.
 
 ## 6. Logic diagrams
 

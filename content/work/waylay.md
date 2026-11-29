@@ -1,6 +1,6 @@
 # A live event **you’ll die for.**
 
-> An academy brief: launch Black Mirror’s seventh season. Our answer is WAYLAY, a live episode streamed once, never recorded.
+> An exercise in style: launch Black Mirror’s seventh season. WAYLAY is a live episode, streamed once, never recorded.
 
 ![The audience, a bear head each, under one light. One by one, they turn red.](waylay/audience.mp4)
 
@@ -76,4 +76,4 @@ We printed a prototype.
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

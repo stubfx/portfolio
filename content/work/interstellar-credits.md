@@ -14,7 +14,7 @@ In 1968, Stanley Kubrick made 2001: A Space Odyssey.
 
 ==What if he had shot **Interstellar** instead?==
 
-Our answer is its opening titles. White lines on black, one red, and the names in tall capitals.
+The answer is its opening titles. White lines on black, one red, and the names in tall capitals.
 
 ## Storyboard
 
@@ -82,4 +82,4 @@ The circles stand for gravitational waves, and for love as a force you can measu
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

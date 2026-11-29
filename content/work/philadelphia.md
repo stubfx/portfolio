@@ -1,6 +1,6 @@
 # From **invisible** to **indispensable.**
 
-> An academy brief: get Philadelphia onto street-food menus. Our answer is Philly d’autore, a recipe book the cooks would write and sign.
+> An exercise in style: get Philadelphia onto street-food menus. The answer is Philly d’autore, a recipe book the cooks would write and sign.
 
 ![The cover, in our mock-up: Philly d’autore, Vol. 1, on a ribbon of cream cheese. Under the title, the cooks’ signatures in gold.](philadelphia/cover.jpg)
 
@@ -85,4 +85,4 @@ And the trade would get one message: choosing Philadelphia means choosing better
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

@@ -4,7 +4,7 @@
 
 > Rome, open to remote · [info@lucamolluso.com](mailto:info@lucamolluso.com) · [linkedin.com/in/luca-molluso](https://www.linkedin.com/in/luca-molluso) · [lucamolluso.com](index.md)
 
-Technical artist with an engineer's backbone. Nine years shipping software at IBM and Accenture Song, with a BA in Art Direction earned alongside the day job. I build the tools I wish existed, such as an in-house agentic 3D framework for product configurators. I work across real-time 3D, agentic AI pipelines and art direction. AI is a tool, not a goal: it speeds up the work, and the eye decides.
+Technical artist with an engineer's backbone. Nine years shipping software at IBM and Accenture Song, with a BA in Art Direction earned alongside the day job. I build the tools I wish existed, such as an in-house agentic 3D framework for product configurators, and I lead: I've led the development of more than five real-time 3D configurators with design teams, and I lead AI adoption for a group at Accenture Song. I work across real-time 3D, agentic AI pipelines and art direction. AI is a tool, not a goal: it speeds up the work, and the eye decides.
 
 ## Skills
 
@@ -15,8 +15,8 @@ Technical artist with an engineer's backbone. Nine years shipping software at IB
 - Agentic AI and code generation, local LLMs
 - Image and video generation in ComfyUI
 - LoRA training, ControlNet, upscaling
-- Art direction and visual storytelling
-- Brand identity and typography
+- Art direction, brand identity, typography
+- Leading builds, from brief to delivery
 - UX/UI and design systems in Figma
 - JavaScript, Vue 3, Node.js, Kotlin, Android
 - Linux, OBS, multiplayer game servers
@@ -57,7 +57,7 @@ Game modder and server owner.
 
 ## Education
 
-- BA, Art Direction and Visual Communication, AANT Accademia delle Arti e Nuove Tecnologie, Rome, 2022 to 2025. 110/110 cum laude, earned alongside my job at Accenture Song. [The projects](projects.md).
+- BA, Art Direction and Visual Communication, AANT Accademia delle Arti e Nuove Tecnologie, Rome, 2022 to 2025. 110/110 cum laude, earned alongside my job at Accenture Song. [Fifteen exercises in style](projects.md).
 - Diploma in Computer Science, ITIS M. Faraday, Rome, 2017.
 - Transverse flute, pre-academic course, Conservatorio di Santa Cecilia, Rome, completed 2015; admitted to the academic courses in 2016.
 

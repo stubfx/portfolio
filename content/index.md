@@ -4,7 +4,7 @@
 
 > Looking for my [cv.md](cv.md)?
 
-Before AI, a person who covered both the art and the engineering of a project was a luxury few companies paid for. The tools changed, and now everyone is looking for one. That's where I work: between the **idea** and the machines that make it real. I design the logic. Agents, tools and people run it.
+Before AI, a person who covered both the art and the engineering of a project was a luxury few companies paid for. The tools changed, and now everyone is looking for one. That's where I work: between the **idea** and the machines that make it real. I design the logic. Agents, tools and people run it. I hold the direction from the first line to the last frame.
 
 ==The how is cheap now. The why isn't.==
 
@@ -27,11 +27,11 @@ Before AI, a person who covered both the art and the engineering of a project wa
 
 ### 2021–: Real-time 3D and AI, Accenture Song.
 
-Accenture Song is the Accenture branch focused on delivering innovation. Real-time 3D for global brands in luxury fashion, automotive, and aerospace and defense, and the in-house agentic framework behind it. I lead AI adoption for an internal group and teach GenAI to classes of about 50.
+Accenture Song is the Accenture branch focused on delivering innovation. I led the development of more than five real-time 3D configurators for global brands in luxury fashion, automotive, and aerospace and defense, and built the in-house agentic framework behind them. I lead AI adoption for an internal group and teach GenAI to classes of about 50.
 
 ### 2022–2025: BA in Art Direction, AANT.
 
-110/110 cum laude, earned alongside the day job. Days at work, nights at school. [The projects](projects.md).
+110/110 cum laude, earned alongside the day job. Days at work, nights at school, and [fifteen exercises in style](projects.md).
 
 ### 2019–2024: Streamer, Twitch.
 
@@ -65,6 +65,6 @@ AI is a tool, not a goal. It makes me faster. It doesn't decide what's good. [Mo
 
 ---
 
-<!-- Every project, tagged, is in projects.md. The academy pages are real: fifteen projects, each its own world. -->
+<!-- Every project, tagged, is in projects.md: fifteen exercises in style, each its own world. -->
 
 <!-- This page is a markdown file. People read it here. Agents read the same words at /index.md and /llms.txt. -->

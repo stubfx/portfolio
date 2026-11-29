@@ -1,6 +1,6 @@
 # A sentence you can build.
 
-> An academy brief: LEGO meets OpenAI in Bricks of the Future, a museum where a sentence goes home as a box of bricks.
+> An exercise in style: LEGO meets OpenAI in Bricks of the Future, a museum where a sentence goes home as a box of bricks.
 
 A generated picture weighs nothing. It lands on a screen, and the next one replaces it.
 
@@ -104,4 +104,4 @@ We designed a shop where every product has an author: a visitor.
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

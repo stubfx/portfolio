@@ -1,8 +1,8 @@
 # Nothing here was shot like this.
 
-> Photoshop at the academy: retouching and compositing, with the befores left in.
+> Exercises in style in Photoshop: retouching and compositing, with the befores left in.
 
-![The exam, open in Photoshop: a city growing out of a book, and the layers that built it.](photoshop/window.jpg)
+![The final file, open in Photoshop: a city growing out of a book, and the layers that built it.](photoshop/window.jpg)
 
 ## Fire
 
@@ -32,7 +32,7 @@ Shot in a studio, with the studio still in the frame.
 
 ![The finished poster: shattered glass with her own faces in the shards, a red rune behind her, and nobody holding the cape.](photoshop/witch-after.jpg)
 
-An academy exercise: a fan poster for Doctor Strange in the Multiverse of Madness.
+An exercise in style: a fan poster for Doctor Strange in the Multiverse of Madness.
 
 ## The bay
 
@@ -56,9 +56,9 @@ A wreck in a bay, in nine steps.
 
 ![Clouds. The bay is finished.](photoshop/bay-9.jpg)
 
-## The exam
+## One file
 
-The exam was one Photoshop file, 2560 by 1440 pixels. It was built from a photo of a book on a desk.
+One Photoshop file, 2560 by 1440 pixels, built from a photo of a book on a desk.
 
 ![An empty backdrop.](photoshop/exam-1.jpg)
 
@@ -84,4 +84,4 @@ Every layer is still in the file, down to one called bacon: 30 by 16 pixels.
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

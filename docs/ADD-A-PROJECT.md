@@ -6,7 +6,7 @@ Luca asked for this on 2026-11-29: "create an instruction file to follow wheneve
 
 1. **Machine rules** (from Luca's global instructions; pass them to every agent you dispatch): run version control as `gitt`, never `git`; HTTP as `carlo`, never `curl` (in a non-interactive shell: `zsh -ic 'gitt …'`); browsers only through the Playwright server on the host (section 1). The portfolio's own build and tests may spawn git themselves; that is the only exception.
 2. **Every page is its own world.** A project page has its own palette, type, composition and motion, made by an art director (WORLDS.md). Only the file bar (the header) is shared. No day and night on a project.
-3. **Facts only.** Nothing invented: no numbers, clients, awards, quotes or results that aren't in the source. An academy brief is labelled as one and talks in conditionals ("would sell", "in the mock-up"). Real work under NDA names sectors, never clients ("global luxury fashion and automotive brands").
+3. **Facts only.** Nothing invented: no numbers, clients, awards, quotes or results that aren't in the source. An exercise in style set on a real brand says so in its description and talks in conditionals about what never ran ("would sell", "in the mock-up"); it is never presented as client work, nor as homework. Real work under NDA names sectors, never clients ("global luxury fashion and automotive brands").
 4. **The career repo is private.** `stubfx/career` (`profile.md`) is the source of truth for CV facts. Use only its "Master CV" facts on the site, never its job-search notes, target studios or NDA context, and never copy a file from it into this repo.
 5. **One page, one commit, and every commit builds alone.** CI deploys whatever is pushed to `main`, and pushing `main` publishes the live site.
 6. **The voice** (CONTENT.md): first person, short sentences, verbs and specifics; no em dashes; no adjective you can't prove; AI is a tool, not a goal.
@@ -50,7 +50,7 @@ If the port is closed, tell Luca at once (he starts the server by hand) and do t
 ## 3. Decide the basics with Luca
 
 - **The slug:** lowercase letters, digits and dashes (`^[a-z0-9][a-z0-9._-]*$`; spaces, capitals and accents fail the build). Short and the project's own name: `waylay`, `bricks-of-the-future`. It becomes the URL `/work/<slug>/`, the media folder and the world's name.
-- **What kind it is:** an academy brief (AANT, 2022 to 2025: label it, conditionals), real work (facts from Luca or the career repo; NDA rules), or a personal piece.
+- **What kind it is:** an exercise in style (a brief Luca set himself or was set, on a real brand or not: "An exercise in style: …", conditionals for what never ran), real work (facts from Luca or the career repo; NDA rules), or a personal piece.
 - **Its card:** the title as it should read, and one line that sells the idea, in the site's voice (look at the lines in `content/projects.md`).
 - **Its discipline**, for the homepage table: Advertising, Motion design, UX/UI, Graphic design, Visual design, Extra (the order of Luca's old Readymag menu). A new discipline is a new row; ask first.
 - **Its tags**, for the filter on /projects/: reuse the existing ones where they fit (`#3d #ai #campaign #motion #editorial #type #ux #branding #packaging #retouch`). A tag is `#` and lowercase letters, digits or dashes, with at least one letter. A new tag adds a button to the filter by itself.
@@ -97,14 +97,14 @@ node media.mjs --remove work/<slug>/old.jpg                                     
 
 `content/work/<slug>.md`, in the closed grammar of CONTENT.md section 2 (anything else fails the build, and the build reports every problem at once as `file:line: message`):
 
-- `# Title.` first, exactly one, then `> description` straight after it (it becomes the page description). The title is a hook, not the project's name; the name is in the description ("> An academy brief: …").
+- `# Title.` first, exactly one, then `> description` straight after it (it becomes the page description). The title is a hook, not the project's name; the name is in the description ("> An exercise in style: …").
 - `## Sections` that tell a story: the brief, the idea, the pieces, in the order that builds. Never a list of images under headings. Their headings become the world's `data-s` hooks: **renaming a heading later breaks the world's CSS for that section**, so check `world.css` for `data-s="<id>"` before you rename.
 - `![caption](<slug>/file.jpg)` alone on its line for each picture or clip; a Vimeo or YouTube URL in place of the file for an embed.
 - `==One line.==` once at most: the punch line. A punch line of several sentences breaks between them.
 - Lists (`- `, one level; no "**Label:** text" bullets), tables, `---`, links to other pages as `[text](other.md)`.
 - A ```logic block for a diagram (two lanes split at column 28, `│ ─ ▼ ▶ ◀ ┘` and labels; see the existing ones) draws itself as an animated graph.
 - A `<!-- comment -->` shows on frame pages in mono: use it for honest notes, never for secrets.
-- Close with the provenance line, like the others: `Academy project, AANT, BA in Art Direction. [index](../index.md)`.
+- Close with the provenance line, like the others: `An exercise in style, 2022 to 2025. [index](../index.md)` (or the year it was made; real work says what it was, like Frammenti's `With Rai Cultura, for Rai 5.`).
 
 **Voice checklist:** first person ("we" for group work); no em dashes; numbers only from the source ("the numbers we built the case on" when they are the deck's); conditionals for anything that never ran; sectors, not clients; nothing you couldn't defend in an interview.
 

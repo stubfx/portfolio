@@ -1,6 +1,6 @@
 # Yahoo becomes edible
 
-> An academy brief: millions use Yahoo every day, and nobody sees it. Our answer is a fast food joint called All Yahoo Can Eat.
+> An exercise in style: millions use Yahoo every day, and nobody sees it. So it becomes a fast food joint called All Yahoo Can Eat.
 
 ![The pop-up on its street, all in Yahoo purple: ALL yahoo! CAN EAT over the door, and the logo’s exclamation mark painted up the tower.](yahoo/storefront.jpg)
 
@@ -81,4 +81,4 @@ For once, people would see Yahoo while they use it.
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

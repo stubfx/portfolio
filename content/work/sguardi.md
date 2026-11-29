@@ -50,4 +50,4 @@ In the mock-up, the issue lies open on a grey table. Roma Meravigliosa opens on 
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)

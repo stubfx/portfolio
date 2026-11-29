@@ -1,6 +1,6 @@
 # Eighteen doors, **one arch.**
 
-> An academy brief: one identity for the Pieux Établissements de la France à Rome et à Lorette, five churches and thirteen palaces in the heart of Rome.
+> An exercise in style: one identity for the Pieux Établissements de la France à Rome et à Lorette, five churches and thirteen palaces in the heart of Rome.
 
 ![A dark baroque nave, crowded with figures. At the far end, an arched door full of light.](pieux-etablissements/nave.jpg)
 
@@ -80,4 +80,4 @@ The arch is also a frame. Pictures sit inside it, and sometimes lean out.
 
 ---
 
-Academy project, AANT, BA in Art Direction. [index](../index.md)
+An exercise in style, 2022 to 2025. [index](../index.md)
