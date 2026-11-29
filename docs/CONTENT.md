@@ -103,7 +103,7 @@ An item may end with tags, after its note and its year: `#` and lowercase letter
 
 ## 4. Media
 
-Photos and clips go through `media.mjs`, on your machine (it needs ffmpeg). Masters (your original exports) stay wherever you keep them: they never enter the repo. The script writes the web files next to the page and records them in `content/media.json`. The build refuses media that skipped it.
+Photos and clips go through `media.mjs`, on your machine (it needs ffmpeg). Masters (your original exports) never enter this repo: they live in the private repo `stubfx/portfolio-masters`, cloned at `~/porcofolio/masters`. The script writes the web files next to the page and records them in `content/media.json`. The build refuses media that skipped it.
 
 ```sh
 node media.mjs <master> <content path> [--poster <seconds>] [--bg <hex>] [--sample] [--force]

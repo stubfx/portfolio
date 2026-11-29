@@ -38,7 +38,7 @@ If the port is closed, tell Luca at once (he starts the server by hand) and do t
 | The media manifest | `content/media.json` | `node media.mjs` only; never edit by hand |
 | An embed's poster | `content/work/vimeo-<id>.jpg`, `youtube-<id>.jpg` (beside the page, not in its folder) | `node media.mjs --embed` |
 | Its world | `content/work/<slug>/world.css`, `fonts/*.woff2` with `ofl.txt` or `license.txt`, small `url()` images, optional `world.js` | The art director, then you |
-| Masters (originals) | `~/porcofolio/masters/<slug>/` on the VM; never in the repo | Luca's exports, or renders |
+| Masters (originals) | `~/porcofolio/masters/<slug>/`, a clone of the private repo `stubfx/portfolio-masters`; never in this repo | Luca's exports, or renders; commit and push them there |
 | Sources of anything made as code | `scripts/<name>/` (an animation page plus its `render.py`, like `scripts/outcomes/` and `scripts/about/`) | You |
 | Its record | `docs/worlds/<slug>/assessment.md`, `spec.md`, `media.md` | The art director, copied in |
 | The projects page | `content/projects.md`: one line with tags | You |
@@ -59,7 +59,7 @@ If the port is closed, tell Luca at once (he starts the server by hand) and do t
 
 1. **Luca's files come through `tmp/`.** He commits them there and pushes; pull (`gitt pull`), then move each file to where it belongs: masters to `~/porcofolio/masters/<slug>/`, notes to your scratch folder. Then empty `tmp/` again (keep `tmp/.gitkeep`) in a commit of its own (`chore: tmp emptied, files moved to …`). The files stay in git history; that's expected. Files over 100 MB can't go through GitHub: ask Luca for another way.
 2. **For the academy work** the original page is on Readymag, recovered in `~/porcofolio/readymag-archive/` (text, images, videos per page). The live Readymag site can be opened in the host browser for the feeling of the original.
-3. **Masters never enter the repo.** Keep the originals in `~/porcofolio/masters/<slug>/` (the scratch disk gets cleared). Only `media.mjs`'s outputs are committed.
+3. **Masters never enter this repo; they live in the private `stubfx/portfolio-masters`**, cloned at `~/porcofolio/masters` (Luca, 2026-11-29: push the masters, privately). Put the originals in `~/porcofolio/masters/<slug>/` (the scratch disk gets cleared), and when the page ships, commit and push them there too, with the same one-shot credential helper as for the site (section 11): `cd ~/porcofolio/masters && gitt add -A && gitt commit -m "masters: <slug>"`, then push `main`. If the folder is missing, clone it there first. Files over 100 MB can't go to GitHub; ask Luca. Only `media.mjs`'s outputs are committed to the site.
 
 ## 5. The art direction: the world
 
@@ -168,7 +168,7 @@ Tell Luca in plain words: the live URL (`https://lucamolluso.com/work/<slug>/`),
 
 **Before committing:** the page builds; `node --test` is green; viewport captures at 1440 and 390 look right to you; the art director said aligned; every media line has a caption; no word splits, no sideways scroll; the card line and tags are in `projects.md`; the homepage table links it; the record is in `docs/worlds/<slug>/`; nothing private (career notes, NDA names, tokens) anywhere.
 
-**Before pushing:** the exact commit was verified in the worktree (tests plus every browser check); each commit in the push builds alone; Luca asked for this change or agreed to it.
+**Before pushing:** the exact commit was verified in the worktree (tests plus every browser check); each commit in the push builds alone; Luca asked for this change or agreed to it; the page's new masters are pushed to `stubfx/portfolio-masters`.
 
 ## 15. When something goes wrong
 
