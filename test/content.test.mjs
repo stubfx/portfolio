@@ -15,3 +15,11 @@ test('the CV keeps Accenture Song as one timeline entry, both titles under it, n
   const titles = cv.blocks[cv.blocks.indexOf(entries[0]) + 1].text;
   assert.ok(titles.indexOf('Business Architecture Sr Analyst') >= 0 && titles.indexOf('Business Architecture Sr Analyst') < titles.indexOf('Senior Business Analyst'), titles);
 });
+
+test('the homepage links the note about the site from its Now section, where now.md lists building it', () => {
+  const home = loadSite({ contentDir: 'content', repoDir: '.' }).byPath.get('index.md');
+  const at = home.blocks.findIndex((b) => b.type === 'heading' && b.level === 2 && b.text === 'Now');
+  const end = home.blocks.findIndex((b, i) => i > at && b.type === 'heading' && b.level === 2);
+  const now = home.blocks.slice(at + 1, end).map((b) => b.text || '').join('\n');
+  assert.match(now, /\]\(notes\/2026-11-29-this-site\.md\)/, now);
+});

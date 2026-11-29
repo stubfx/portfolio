@@ -49,7 +49,7 @@ Every role and date, for recruiters: [the full CV](cv.md).
 
 ## Now
 
-Deep in ComfyUI, building workflows that turn one direction into a thousand on-brand assets. Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture Song. [More in now.md](now.md)
+Deep in ComfyUI, building workflows that turn one direction into a thousand on-brand assets. Teaching GenAI to classes of about 50 graduates. Running "AI Way of Work" sessions at Accenture Song. Building this site, one markdown file at a time: [how it's built](notes/2026-11-29-this-site.md). [More in now.md](now.md)
 
 ## About
 
