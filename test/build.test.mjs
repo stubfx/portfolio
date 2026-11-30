@@ -366,6 +366,18 @@ test('the head script paints day, whatever an old visit stored (the switch is hi
   assert.match(HEAD_SCRIPT, /dataset\.theme="day"/);
 });
 
+test('?nograin turns the grain off from the first paint, for performance tests: the head script marks <html>, before the body exists', () => {
+  const run = (search) => {
+    const classes = new Set();
+    const document = { documentElement: { dataset: {}, classList: { add: (c) => classes.add(c) } } };
+    new Function('document', 'location', HEAD_SCRIPT)(document, { search });
+    return classes;
+  };
+  for (const q of ['?nograin', '?nograin=1', '?a=1&nograin']) assert.ok(run(q).has('nograin'), q);
+  for (const q of ['', '?a=1', '?nograins']) assert.ok(!run(q).has('nograin'), q);
+  assert.ok(run('?nograin').has('js'));
+});
+
 // search engines: who Luca is and what each page is, in their own formats (Luca: "make sure this portfolio is literally
 // a SEO spammer without altering the words in it"), and nothing that could read as spam
 const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap((m) => { const j = JSON.parse(m[1]); return j['@graph'] ?? [j]; });

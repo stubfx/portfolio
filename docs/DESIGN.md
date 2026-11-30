@@ -145,6 +145,7 @@ The only effect. Ported unchanged from the previous site (see [BUILD.md](BUILD.m
 - Jumped to a random offset with transforms 8 times a second.
 - Night: opacity 0.05, normal blending. Day: opacity 0.07, multiply blending.
 - Still with reduced motion, paused when the tab is hidden, hidden when printing.
+- Off with `?nograin` in the URL, for performance tests only: no layer, no timer (see [BUILD.md](BUILD.md) section 11).
 
 ### The pencil
 

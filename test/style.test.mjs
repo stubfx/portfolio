@@ -182,3 +182,7 @@ test('the notes list is a list of timeline entries: no bullets, no indent (the d
   assert.match(rule('.notes'), /list-style:none/);
   assert.match(rule('.notes'), /padding:0/);
 });
+
+test('?nograin hides the grain layer on every page, over any world\'s own #grain rule', () => {
+  assert.match(rule('html.nograin #grain'), /display:none/);
+});

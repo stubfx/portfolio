@@ -29,6 +29,8 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
             in a weird way"), at 360 to 2560 px
   notes      the fixture's /notes/: the door, current; notes newest first; each date beside its title at 1440, above it on a
             phone; the bar still fits at 360; /feed.xml served as XML
+  nograin   ?nograin, for performance tests: no grain layer, no tile, no timer, on a frame page and a world; without it the
+            grain is drawn and moves
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
@@ -790,6 +792,35 @@ def notes(r):
     ctx.close()
     if status != 200 or 'xml' not in kind or not body.startswith('<?xml'):
         r.fail('notes', f'/feed.xml: {status} {kind}')
+
+GRAIN_PROBE = """async () => {
+    const g = document.getElementById('grain'), at = () => g.style.transform;
+    const t0 = at(); await new Promise(r => setTimeout(r, 400));
+    return { marked: document.documentElement.classList.contains('nograin'), display: getComputedStyle(g).display,
+             tile: !!g.style.backgroundImage, moved: at() !== t0 };
+}"""
+
+
+@check
+def nograin(r):
+    # sguardi is a world that keeps the grain (its world.css tunes #grain); the switch has to beat that rule too
+    for path in ('/', '/work/sguardi/'):
+        ctx, pg = r.page()
+        errors = []
+        pg.on('console', lambda m: m.type == 'error' and errors.append(m.text))
+        pg.on('pageerror', lambda e: errors.append(str(e)))
+        pg.goto(r.dist + path, wait_until='networkidle')
+        on = pg.evaluate(GRAIN_PROBE)
+        pg.goto(r.dist + path + '?nograin', wait_until='networkidle')
+        off = pg.evaluate(GRAIN_PROBE)
+        ctx.close()
+        if on != {'marked': False, 'display': 'block', 'tile': True, 'moved': True}:
+            r.fail('nograin', f'{path}: without the switch the grain should be drawn and moving: {on}')
+        if off != {'marked': True, 'display': 'none', 'tile': False, 'moved': False}:
+            r.fail('nograin', f'{path}?nograin: no layer, no tile, no timer expected: {off}')
+        if errors:
+            r.fail('nograin', f'{path}: {errors[:3]}')
+
 
 def main(names):
     unknown = [n for n in names if n not in CHECKS]

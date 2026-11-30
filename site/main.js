@@ -5,4 +5,5 @@ import { startGrain } from './grain.js';
 
 initTheme();
 initCopy();
-startGrain(document.getElementById('grain'));
+// ?nograin (the head script marks <html>): no tile, no timer, for performance tests
+if (!document.documentElement.classList.contains('nograin')) startGrain(document.getElementById('grain'));

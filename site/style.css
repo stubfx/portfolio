@@ -26,6 +26,7 @@ body{min-height:100vh;overflow-x:clip} /* rows bleed to the screen edges; the pa
 /* the human layer: film grain on top (ported from the previous site) */
 #grain{position:fixed;left:-50%;top:-50%;width:200%;height:200%;z-index:50;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-repeat:repeat}
 html[data-theme="night"] #grain{opacity:.05;mix-blend-mode:normal}
+html.nograin #grain{display:none} /* ?nograin, for performance tests: beats any world's #grain rule */
 
 /* the pencil (site/pencil.js): the mouse draws on the page, over the text and the pictures, and the line fades */
 html:not(.world) body{background:none}

@@ -159,7 +159,7 @@ The site's build and tests call `git` directly (Luca's exemption from the machin
 
 ## 11. Grain
 
-Port, don't rewrite. From this repo's history at commit `5ed1192`: `src/client/grain-core.mjs`, `src/client/grain.js`, the `rng` function from `src/client/sky-core.mjs`, the `#grain` rules in `src/styles/hud.css`, and the grain tests in `test/texture.test.mjs`. No toggle: the new file bar has none, so the toggle code path and the `nograin` head script are left out. Theme-specific opacity and blending are in [DESIGN.md](DESIGN.md) section 8.
+Port, don't rewrite. From this repo's history at commit `5ed1192`: `src/client/grain-core.mjs`, `src/client/grain.js`, the `rng` function from `src/client/sky-core.mjs`, the `#grain` rules in `src/styles/hud.css`, and the grain tests in `test/texture.test.mjs`. No toggle for visitors: the new file bar has none, so the toggle code path is left out. For performance tests, `?nograin` on any URL turns it off (Luca, 2026-11-30: "yes, add the ?nograin switch"): the head script adds `nograin` to `<html>` before the body exists, `html.nograin #grain{display:none}` hides the layer over any world's own `#grain` rule, and `main.js` never starts it, so there's no layer, no tile and no timer from the first paint. It is linked nowhere and remembered nowhere: each URL to test without grain carries it (`/?nograin`, `/work/sguardi/?nograin`). The `nograin` browser check holds it. Theme-specific opacity and blending are in [DESIGN.md](DESIGN.md) section 8.
 
 ## 12. Budgets
 
@@ -245,7 +245,7 @@ frame-src https://www.youtube-nocookie.com https://player.vimeo.com;
 object-src 'none'; base-uri 'none'; form-action 'none'
 ```
 
-`data:` images are the grain's noise tile, drawn in the page. Markup has no inline `style` attributes and no inline scripts besides the theme script and the JSON-LD data block.
+`data:` images are the grain's noise tile, drawn in the page. Markup has no inline `style` attributes and no inline scripts besides the theme script (day, the `js` mark, `?nograin`) and the JSON-LD data block.
 
 ## 16. Search engines
 
