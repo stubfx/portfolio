@@ -186,3 +186,7 @@ test('the notes list is a list of timeline entries: no bullets, no indent (the d
 test('?nograin hides the grain layer on every page, over any world\'s own #grain rule', () => {
   assert.match(rule('html.nograin #grain'), /display:none/);
 });
+
+test('a caption below its media keeps the 12 px gap on top, none below', () => {
+  assert.match(rule('figcaption.below'), /margin:12px 0 0/);
+});

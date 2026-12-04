@@ -98,6 +98,7 @@ code{font-family:var(--mono);font-size:.8em}
 /* media: the ![alt](file) line is the caption */
 figure{margin:1.3em 0 2.2em}
 figcaption{font:13px/1.45 var(--mono);color:var(--mk);margin-bottom:12px;max-width:84ch;overflow-wrap:anywhere}
+figcaption.below{margin:12px 0 0} /* the homepage's loop: its line under the video (Luca, 2026-12-04: "with a tiny line below") */
 figcaption .alt{color:var(--grey)}
 figure .mk{font-size:inherit}
 img{display:block;width:100%;height:auto;background:var(--line)}

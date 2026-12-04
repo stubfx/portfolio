@@ -406,3 +406,11 @@ test('structured data: the homepage says who Luca is; a project is a creative wo
 test('every page lets search engines show large previews of its images', async () => {
   for (const f of pages) assert.match(read(root, f), /<meta name="robots" content="index, follow, max-image-preview:large">/, f);
 });
+
+test('only the homepage puts the caption of the figure under its punch line below the media', async () => {
+  const root = fixture({ 'index.md': INDEX.replace('Intro.', '==Intro.=='), 'now.md': PAGE('Now', '==Big.==\n\n![A loop.](work/a/clip.mp4)') });
+  const res = await run(root);
+  assert.equal(res.ok, true, JSON.stringify(res.problems));
+  assert.match(read(root, 'index.html'), /<\/video><figcaption aria-hidden="true" class="below">/);
+  assert.doesNotMatch(read(root, 'now/index.html'), /class="below"/);
+});

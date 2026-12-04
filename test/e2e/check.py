@@ -31,6 +31,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
             phone; the bar still fits at 360; /feed.xml served as XML
   nograin   ?nograin, for performance tests: no grain layer, no tile, no timer, on a frame page and a world; without it the
             grain is drawn and moves
+  home      the homepage's loop: caption below the video, at 390 and 1440 px
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
@@ -820,6 +821,25 @@ def nograin(r):
             r.fail('nograin', f'{path}?nograin: no layer, no tile, no timer expected: {off}')
         if errors:
             r.fail('nograin', f'{path}: {errors[:3]}')
+
+
+HOME_PROBE = """() => {
+  const f = document.querySelector('p.punch + figure'), v = f && f.querySelector('video'), c = f && f.querySelector('figcaption');
+  if (!v || !c) return {figure: Boolean(f), video: Boolean(v), caption: Boolean(c)};
+  return {below: c.classList.contains('below'), gap: Math.round(c.getBoundingClientRect().top - v.getBoundingClientRect().bottom)};
+}"""
+
+
+@check
+def home(r):
+    # the homepage's loop shows its caption below it, every other figure above (spec 2026-12-04-idea-loop-design.md)
+    for w in (390, 1440):
+        ctx, pg = r.page(w, 900)
+        pg.goto(r.dist + '/', wait_until='load')
+        s = pg.evaluate(HOME_PROBE)
+        ctx.close()
+        if not s.get('below') or s.get('gap', -1) < 0:
+            r.fail('home', f'at {w}: the caption should sit below the video: {s}')
 
 
 def main(names):

@@ -264,3 +264,12 @@ test('the notes page: each note an entry, its date in the year column, its title
   const html = renderBlocks([{ type: 'notes', line: 9, items }], { link: (href) => ({ href: `/${href.replace(/\.md$/, '/')}`, external: false }), media: () => null });
   assert.match(html, /^<ol class="notes"><li class="entry"><p class="when"><time datetime="2026-11-29">2026-11-29<\/time><\/p><h3><span class="mk hang" aria-hidden="true">-<\/span><a href="\/notes\/2026-11-29-this-site\/">How this site is built\.<\/a><\/h3><p>Markdown pages, <strong>zero<\/strong>\u00a0dependencies\.<\/p><\/li><li class="entry">.*2026-10-02.*<\/li><\/ol>$/);
 });
+
+test('on the homepage, the figure right after the punch line shows its caption below the media; every other figure above', () => {
+  const md = '==Big.==\n\n![Cap](l.mp4)\n\n![Cap](p.jpg)\n';
+  const home = renderBlocks(parse(md).blocks, ctx, { home: true });
+  assert.match(home, /<figure><video [^>]*>.*?<\/video><figcaption aria-hidden="true" class="below"><span class="mk">!\[<\/span><span class="alt">Cap<\/span><span class="mk">\]\(<\/span>l\.mp4<span class="mk">\)<\/span><\/figcaption><\/figure>/);
+  assert.match(home, /<figure><figcaption aria-hidden="true"><span class="mk">!\[<\/span><span class="alt">Cap<\/span><span class="mk">\]\(<\/span>p\.jpg/);
+  assert.doesNotMatch(renderBlocks(parse(md).blocks, ctx), /class="below"/);
+  assert.doesNotMatch(renderBlocks(parse('==Big.==\n\nText.\n\n![Cap](l.mp4)\n').blocks, ctx, { home: true }), /class="below"/);
+});
