@@ -127,6 +127,7 @@ A master that hasn't changed is skipped (same file, same `--poster` time, same `
 **Budgets** (the build fails above them): a loop file 10 MB (warning above 6 MB), a player file 60 MB, a photo file 600 KB, all media 700 MB. Long videos belong on YouTube or Vimeo.
 
 - **Alt text** is the caption people see and the only thing agents get. Write it like a caption: what it is and why it matters. Empty alt text fails the build.
+- **On the homepage, the figure right after the punch line shows its line below the media;** everywhere else it sits above (Luca, 2026-12-04: "with a tiny line below").
 - **Portrait-orientation** media render narrower (440 px).
 - **Portrait:** one, art-directed like the work. No stock photo, no avatar.
 
@@ -141,9 +142,9 @@ A master that hasn't changed is skipped (same file, same `--poster` time, same `
 
 I work in the middle: between the **idea** and the machines that make it real. …
 
-==Anything can be made now. The why is where change begins.==
+==The **how** is cheap now. The **why** is what matters most.==
 
-![The machine makes outcomes on a beat. I keep one, and it becomes the idea.](outcomes.mp4)
+![It starts here, before any tool.](idea.mp4)
 
 ## Work
 

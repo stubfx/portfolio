@@ -39,7 +39,7 @@ If the port is closed, tell Luca at once (he starts the server by hand) and do t
 | An embed's poster | `content/work/vimeo-<id>.jpg`, `youtube-<id>.jpg` (beside the page, not in its folder) | `node media.mjs --embed` |
 | Its world | `content/work/<slug>/world.css`, `fonts/*.woff2` with `ofl.txt` or `license.txt`, small `url()` images, optional `world.js` | The art director, then you |
 | Masters (originals) | `~/porcofolio/masters/<slug>/`, a clone of the private repo `stubfx/portfolio-masters`; never in this repo | Luca's exports, or renders; commit and push them there |
-| Sources of anything made as code | `scripts/<name>/` (an animation page plus its `render.py`, like `scripts/outcomes/` and `scripts/about/`) | You |
+| Sources of anything made as code | `scripts/<name>/` (an animation page plus its `render.py`, like `scripts/idea/` and `scripts/about/`) | You |
 | Its record | `docs/worlds/<slug>/assessment.md`, `spec.md`, `media.md` | The art director, copied in |
 | The projects page | `content/projects.md`: one line with tags | You |
 | The homepage | `content/index.md`, `## Work`: the project's name in its discipline's row | You |

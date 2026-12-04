@@ -27,7 +27,7 @@ How the site is built, served and deployed.
 | --- | --- | --- |
 | `media.mjs` | Photos, transparent images (WebP and PNG, transparency kept), loops, players, embed posters, the manifest. Names Luca as author in every JPEG, PNG and MP4 it writes. Masters stay outside the repo (`~/porcofolio/masters/`, `~/porcofolio/readymag-archive/`) | ffmpeg and ffprobe |
 | `scripts/fonts.py` | Subsetting the fonts, fallback metrics, glyph coverage | `uv run --with fonttools --with brotli` |
-| `scripts/outcomes/` | The homepage loop: a 2D canvas animation, rendered frame by frame, then through `media.mjs` | `uv run --with playwright==1.64.1`, the Playwright server on the host, ffmpeg |
+| `scripts/idea/` | The homepage loop: a 2D canvas animation, rendered frame by frame, then through `media.mjs` | `uv run --with playwright==1.64.1`, the Playwright server on the host, ffmpeg |
 | `scripts/worlds/` | Making a world (docs/WORLDS.md): `screens.py` (viewport captures while scrolling), `sheet.py` (contact sheets), `hold.py` (commit one page while others are in review) | `uv run --with playwright==1.64.1` or `--with pillow`; `hold.py` needs plain Python |
 | `test/e2e/check.py` | Browser checks | `uv run --with playwright==1.64.1` and the Playwright server on the host |
 
@@ -55,7 +55,7 @@ static/                   copied as-is: CNAME, favicon.svg, og.jpg
 build.mjs
 media.mjs
 scripts/fonts.py
-scripts/outcomes/         the homepage loop: index.html (the animation), render.py
+scripts/idea/             the homepage loop: index.html (the animation), render.py
 scripts/worlds/           screens.py, sheet.py, hold.py: making a world (docs/WORLDS.md)
 test/                     node --test files, fixtures, test/e2e/ (browser checks)
 .github/workflows/pages.yml
@@ -71,7 +71,7 @@ node build.mjs --serve    # build, serve dist/ on :8080, rebuild and reload on c
 node --test               # every test
 node media.mjs …          # encode media (CONTENT.md section 4)
 uv run -q --with fonttools --with brotli python -I scripts/fonts.py
-uv run -q --with playwright==1.64.1 python -I scripts/outcomes/render.py   # usage in its docstring
+uv run -q --with playwright==1.64.1 python -I scripts/idea/render.py   # usage in its docstring
 uv run -q --with playwright==1.64.1 python test/e2e/check.py
 ```
 
@@ -100,7 +100,7 @@ Every URL is root-relative; absolute URLs use `https://lucamolluso.com`.
 | `- i` / `1. i` | `<ul>` / `<ol>`, each `<li>` with a hanging marker |
 | File list | `<div class="tbl index">` with a `<table>`: labels `# · case · idea · year`; each row a hanging `-`, the number, the title (a link, or `<span class="planned">`), the note, the year |
 | Table | `<div class="tbl">` with a hanging `|`, then `<table>`; cells get `c0`, `c1`… classes |
-| `![a](f.jpg)` | `<figure>` with `<figcaption aria-hidden="true">` showing the whole line, then `<picture>` (AVIF `srcset`) with `<img src srcset alt width height loading decoding>`; `class="narrow"` for portrait orientation. The page's first media is eager |
+| `![a](f.jpg)` | `<figure>` with `<figcaption aria-hidden="true">` showing the whole line (on the homepage, the figure right after the punch line puts it after the media, `class="below"`), then `<picture>` (AVIF `srcset`) with `<img src srcset alt width height loading decoding>`; `class="narrow"` for portrait orientation. The page's first media is eager |
 | `![a](f.mp4)`, loop | `<video class="loop" muted loop playsinline preload="metadata" controls poster width height aria-label>` with the AV1 `<source>` first, then H.264 |
 | `![a](f.mp4)`, player | `<video class="player" preload="none" controls poster width height aria-label>`, same sources |
 | `![a](YouTube or Vimeo URL)` | `<a class="embed" href="<url>" data-embed="<player URL>" data-title="a" aria-label="Play: a (YouTube)">` holding the poster `<picture>`, a `▶` and the tag |

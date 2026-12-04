@@ -51,7 +51,7 @@ Other accessibility rules: one H1 per page; real headings, lists, tables and fig
 | Role | Family | Notes |
 | --- | --- | --- |
 | Display (H1, H2) | Archivo Black (OFL) | Weight 400, tracking about -0.045em |
-| Punch line | DM Sans (OFL) at 600 | The text face, large and red: lighter than the display face (Luca: "that font looks a bit too heavy on my eyes"). Tracking -0.035em |
+| Punch line | DM Sans (OFL) at 600 | The text face, large and red: lighter than the display face (Luca: "that font looks a bit too heavy on my eyes"). Tracking -0.035em; bold words in Archivo Black on frame pages |
 | Text (body, lists, blockquote, table) | DM Sans (OFL), variable | Optical sizing on; bold 700 for `**strong**` |
 | Mono (syntax markers, captions, code, file bar, status line) | JetBrains Mono (OFL), weight 400 | Self-hosted. Covers the box-drawing lines and the `▲ ▶ ▼ ◀` triangles of the logic diagrams; IBM Plex Mono lacks the triangles |
 
@@ -94,7 +94,7 @@ The page shows its own Markdown, quietly.
 
 **Status line** (bottom, mono 12 px, `--mk`): file name in `--ink`, edit count, last edit date, a `history` link in `--ink`.
 
-**Punch line:** a paragraph that is only `==text==`. DM Sans 600, Maroon, grey `==` on both sides. It breaks between its sentences, never inside one when the sentence fits a line; a sentence too long for one line wraps evenly, with no word left alone (Luca: "make sure to not break the phrase in a weird way"). The `punch` browser check holds it from 360 to 2560 px. Worlds set their own.
+**Punch line:** a paragraph that is only `==text==`. DM Sans 600, Maroon, grey `==` on both sides. It breaks between its sentences, never inside one when the sentence fits a line; a sentence too long for one line wraps evenly, with no word left alone (Luca: "make sure to not break the phrase in a weird way"). The `punch` browser check holds it from 360 to 2560 px. On a frame page, bold words in it are set in the display face, Archivo Black at 400 with the h1's tracking (Luca, 2026-12-04: "how and why in bold"). Plain bold can't show: the line sits at 600 and DM Sans is subset to 400 to 700. Worlds set their own.
 
 **Index** (the Work file list, rendered as a table): column labels `# · case · idea · year` in 11 px mono caps `--mk` over a 1 px `--ink` rule; rows separated by `--line` hairlines; a hanging `-` in `--mk` on each row. Columns: number from the row's position (mono, `--mk`), case title (link, large body size), idea (`--grey`, smaller), year (mono, `--mk`, right-aligned). **Planned** rows (no link yet): title in `--grey`, no underline, not a link. Below 720 px: no header; each row stacks as number, title and year on one line, the idea below.
 
@@ -116,7 +116,7 @@ The page shows its own Markdown, quietly.
 
 **Table** (any other Markdown table): content, so it reads as text. Header from the table itself in 11 px mono caps `--grey` over a 1 px `--ink` rule; cells in body text, `--ink`, separated by `--line` hairlines; one hanging `|`. Long words and URLs wrap anywhere, in every table, so nothing widens the page.
 
-**Figure:** the `![alt](file)` line in 13 px mono above the media (alt in `--grey`, syntax in `--mk`), then the photo or video at full content width. Portrait-orientation media max 440 px wide.
+**Figure:** the `![alt](file)` line in 13 px mono above the media (alt in `--grey`, syntax in `--mk`), then the photo or video at full content width. Portrait-orientation media max 440 px wide. One exception: on the homepage, the figure right after the punch line (the idea loop) shows the line below the media, 12 px under it (Luca, 2026-12-04).
 
 **Loop** (a silent clip of 30 s or less): no chrome. It plays while at least half of it is on screen and pauses otherwise. It is focusable; click, Enter or Space toggles it. A small tag bottom right (`pause` or `play`, mono 11 px) shows on hover and keyboard focus and stays while paused. With reduced motion, or without JavaScript, it shows its poster with native controls.
 
