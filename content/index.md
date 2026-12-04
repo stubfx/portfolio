@@ -6,7 +6,7 @@
 
 Before AI, a person who covered both the art and the engineering of a project was a luxury few companies paid for. The tools changed, and now everyone is looking for one. That's where I work: between the **idea** and the machines that make it real. I design the logic. Agents, tools and people run it. I hold the direction from the first line to the last frame.
 
-==The how is cheap now. The why isn't.==
+==The **how** is cheap now. The **why** is what matters most.==
 
 ![The machine makes outcomes on a beat. I keep one, and it becomes the idea. Sample animation, written as code.](outcomes.mp4)
 

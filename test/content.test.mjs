@@ -23,3 +23,8 @@ test('the homepage links the note about the site from its Now section, where now
   const now = home.blocks.slice(at + 1, end).map((b) => b.text || '').join('\n');
   assert.match(now, /\]\(notes\/2026-11-29-this-site\.md\)/, now);
 });
+
+test('the homepage punch line: the how is cheap now, the why is what matters most (Luca, 2026-12-04)', () => {
+  const home = loadSite({ contentDir: 'content', repoDir: '.' }).byPath.get('index.md');
+  assert.equal(home.blocks.find((b) => b.type === 'punch').text, 'The **how** is cheap now. The **why** is what matters most.');
+});

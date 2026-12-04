@@ -79,6 +79,7 @@ blockquote{font-size:clamp(24px,2.9vw,46px);line-height:1.12;letter-spacing:-.02
 p.punch{font-family:var(--sans);font-weight:600;font-optical-sizing:none;font-variation-settings:"opsz" 40;font-size:clamp(32px,5.6vw,92px);line-height:1;letter-spacing:-.035em;max-width:14em;margin:.6em 0 .75em} /* the text face at 600: red, large, never heavy */
 html:not(.world) p.punch{text-wrap:balance}
 html:not(.world) p.punch mark>span{display:inline-block;text-wrap:balance} /* sentences stay whole; one too long for a line wraps evenly. Worlds set their own */
+html:not(.world) p.punch strong{font-family:var(--display);font-weight:400;letter-spacing:-.045em} /* bold in the punch line: the headline face (Luca, 2026-12-04: "how and why in bold"); DM Sans stops at 700, the line sits at 600 */
 mark{background:none;color:var(--red)}
 strong{font-weight:700}
 ul,ol{list-style:none;margin:0 0 1.1em}

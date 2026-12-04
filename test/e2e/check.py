@@ -31,7 +31,8 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
             phone; the bar still fits at 360; /feed.xml served as XML
   nograin   ?nograin, for performance tests: no grain layer, no tile, no timer, on a frame page and a world; without it the
             grain is drawn and moves
-  home      the homepage's loop: caption below the video, at 390 and 1440 px
+  home      the homepage's loop: caption below the video, at 390 and 1440 px; the punch line's bold words in Archivo Black,
+            a world's (/work/ai-gallery/) in its own face
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
@@ -840,6 +841,16 @@ def home(r):
         ctx.close()
         if not s.get('below') or s.get('gap', -1) < 0:
             r.fail('home', f'at {w}: the caption should sit below the video: {s}')
+    # the bold words of the punch line: the headline face on the homepage (Luca: "how and why in bold"); a world keeps its own
+    for path, want in (('/', True), ('/work/ai-gallery/', False)):
+        ctx, pg = r.page()
+        pg.goto(r.dist + path, wait_until='load')
+        fonts = pg.evaluate("[...document.querySelectorAll('p.punch strong')].map((s) => getComputedStyle(s).fontFamily)")
+        ctx.close()
+        if want and (len(fonts) != 2 or not all(f.startswith('"Archivo Black"') for f in fonts)):
+            r.fail('home', f'{path}: the punch line should have 2 bold words in Archivo Black: {fonts}')
+        if not want and (not fonts or any('Archivo Black' in f for f in fonts)):
+            r.fail('home', f'{path}: a world keeps its own face for the punch line\'s bold: {fonts}')
 
 
 def main(names):

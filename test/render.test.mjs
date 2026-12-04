@@ -51,6 +51,7 @@ test('quote, paragraph, punch', () => {
 test('a punch line of several sentences: each sentence in its own span, so the line can break between them', () => {
   const mark = (s) => /<mark>(.*)<\/mark>/.exec(r(s))[1];
   assert.equal(mark("==The how is cheap now. The why isn't.==\n"), "<span>The how is cheap\u00a0now.</span> <span>The why\u00a0isn&#39;t.</span>"); // each sentence ends glued (display type: no binding)
+  assert.equal(mark('==The **how** is cheap now. The **why** is what matters most.==\n'), '<span>The <strong>how</strong> is cheap\u00a0now.</span> <span>The <strong>why</strong> is what matters\u00a0most.</span>'); // the homepage's line (2026-12-04)
   assert.equal(mark('==The world changes. **The look holds.**==\n'), '<span>The world\u00a0changes.</span> <span><strong>The look\u00a0holds.</strong></span>');
   assert.equal(mark('==**Play all day.** **Jam all night.**==\n'), '<span><strong>Play all\u00a0day.</strong></span> <span><strong>Jam all\u00a0night.</strong></span>');
   assert.equal(mark('==What if he had shot **Interstellar** instead?==\n'), 'What if he had shot <strong>Interstellar</strong>\u00a0instead?');
