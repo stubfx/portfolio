@@ -8,7 +8,7 @@ Before AI, a person who covered both the art and the engineering of a project wa
 
 ==The **how** is cheap now. The **why** is what matters most.==
 
-![The machine makes outcomes on a beat. I keep one, and it becomes the idea. Sample animation, written as code.](outcomes.mp4)
+![It starts here, before any tool.](idea.mp4)
 
 ## Work
 

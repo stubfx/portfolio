@@ -1,17 +1,18 @@
-"""Renders the homepage loop (content/outcomes.mp4) from scripts/outcomes/index.html, frame by frame.
+"""Renders the homepage loop (content/idea.mp4) from scripts/idea/index.html, frame by frame.
 
 Local only, never part of the build or CI. The animation is flat 2D on a canvas, a pure function of time
-(index.html): the machine makes outcomes on a beat, I keep one, it floods the frame and becomes "idea", then
-the machine starts again from it. 10 s at 60 fps, seamless. It renders in Chromium on the host's Playwright
-server (see the global CLAUDE.md).
+(index.html): "idea" lands, holds, drops out. 5.5 s at 60 fps (330 frames), seamless. It renders in Chromium on
+the host's Playwright server (see the global CLAUDE.md). $S is a scratch folder; the master goes to the private
+masters repo (~/porcofolio/masters).
 
-    uv run -q --with playwright==1.64.1 python -I scripts/outcomes/render.py sheet 1,3.2,4.7,7.4 /tmp/look.png
-    uv run -q --with playwright==1.64.1 python -I scripts/outcomes/render.py frames 0 599 /tmp/outcomes
-    ffmpeg -framerate 60 -i /tmp/outcomes/f%04d.png -c:v ffv1 /tmp/outcomes.mkv
-    node media.mjs /tmp/outcomes.mkv outcomes.mp4 --poster 5.4 --sample
+    uv run -q --with playwright==1.64.1 python -I scripts/idea/render.py sheet 0,0.3,0.62,1.2,2.5,4.7,4.9,5.48 $S/idea-sheet.png
+    uv run -q --with playwright==1.64.1 python -I scripts/idea/render.py frames 0 329 $S/idea
+    ffmpeg -framerate 60 -i $S/idea/f%04d.png -c:v ffv1 $S/idea.mkv
+    cp $S/idea.mkv ~/porcofolio/masters/idea.mkv
+    node media.mjs ~/porcofolio/masters/idea.mkv idea.mp4 --poster 2.5
 
 sheet: single times tiled into one image, to look at. frames: PNGs, skipping frames already there (resumable).
-To watch it live, serve the repo root (python -m http.server) and open /scripts/outcomes/index.html.
+To watch it live, serve the repo root (python -m http.server) and open /scripts/idea/index.html.
 """
 import base64
 import socket
@@ -48,7 +49,7 @@ def main(args):
             page = browser.new_page(viewport={'width': 800, 'height': 600})
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
-            page.goto(f'http://127.0.0.1:{port}/scripts/outcomes/index.html')
+            page.goto(f'http://127.0.0.1:{port}/scripts/idea/index.html')
             page.wait_for_function('window.ready')
             frame = lambda t: base64.b64decode(page.evaluate('t => renderFrame(t)', t).split(',', 1)[1])
             if args[0] == 'sheet':

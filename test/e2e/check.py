@@ -32,7 +32,7 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   nograin   ?nograin, for performance tests: no grain layer, no tile, no timer, on a frame page and a world; without it the
             grain is drawn and moves
   home      the homepage's loop: caption below the video, at 390 and 1440 px; the punch line's bold words in Archivo Black,
-            a world's (/work/ai-gallery/) in its own face
+            a world's (/work/ai-gallery/) in its own face; og:image is the loop's poster, /idea.jpg
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
@@ -841,6 +841,13 @@ def home(r):
         ctx.close()
         if not s.get('below') or s.get('gap', -1) < 0:
             r.fail('home', f'at {w}: the caption should sit below the video: {s}')
+    # a shared link previews the loop's poster (the first media's), the word landed and still
+    ctx, pg = r.page()
+    pg.goto(r.dist + '/', wait_until='load')
+    og = pg.evaluate("document.querySelector('meta[property=\"og:image\"]')?.content || ''")
+    ctx.close()
+    if not og.endswith('/idea.jpg'):
+        r.fail('home', f'/: og:image should be the idea loop\'s poster: {og}')
     # the bold words of the punch line: the headline face on the homepage (Luca: "how and why in bold"); a world keeps its own
     for path, want in (('/', True), ('/work/ai-gallery/', False)):
         ctx, pg = r.page()

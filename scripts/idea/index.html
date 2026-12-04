@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>idea: the homepage loop</title>
+<style>
+  @font-face { font-family: "Archivo Black"; src: url(../../site/fonts/archivo-black.woff2) format("woff2"); font-weight: 400; }
+  html, body { margin: 0; background: #eff1f5; }
+  canvas { display: block; max-width: 100%; height: auto; }
+</style>
+<canvas id="c"></canvas>
+<script>
+// The homepage loop, 5.5 s at 60 fps, seamless: "idea" lands, holds, drops out. The letters drop in one after another
+// with a squash, the dot of the i lands last with its bounce and a small shake of the word; from 4.65 s the dot and
+// the letters drop out, and the field is empty again before the loop starts over (Luca, 2026-12-04: "just the idea
+// frame (as a video), animated, same colors"). Flat 2D, the site's Maroon and paper, Archivo Black from site/fonts.
+// drawFrame(t) is a pure function of t. Open this file through a local server to watch it live; render.py renders it
+// frame by frame. Its line, "It starts here, before any tool.", is the figure's caption on the page, not in the frame.
+const W = 1920, H = 1080, LOOP = 5.5, FONT = 420, TAU = Math.PI * 2;
+const PAPER = '#eff1f5', MAROON = '#e64553', INK = '#000000';
+
+// --- easing -------------------------------------------------------------------------------------------------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const easeInCubic = (x) => clamp(x) ** 3;
+const easeInBack = (x) => { x = clamp(x); return 2.70158 * x * x * x - 1.70158 * x * x; };
+const spring = (dt, f = 28, d = 14) => (dt < 0 ? 0 : Math.exp(-dt * d) * Math.cos(dt * f)); // a damped bounce after a landing
+
+// --- the word -----------------------------------------------------------------------------------------------
+// Per letter its left edge and advance; the i's stem, for the dot (where it goes, and how big).
+let G = null;
+function layout(ctx) {
+  ctx.font = `${FONT}px "Archivo Black"`;
+  const letters = [...'idea'], adv = letters.map((ch) => ctx.measureText(ch).width), total = adv.reduce((a, b) => a + b, 0);
+  let x = W / 2 - total / 2;
+  const asc = ctx.measureText('d').actualBoundingBoxAscent, xh = ctx.measureText('x').actualBoundingBoxAscent, i = ctx.measureText('i');
+  const stem = { offset: -adv[0] / 2 + (i.actualBoundingBoxRight - i.actualBoundingBoxLeft) / 2, width: i.actualBoundingBoxRight + i.actualBoundingBoxLeft };
+  G = { base: H / 2 + asc / 2 - 6, xh, stem, r: stem.width * 0.56, letters: letters.map((ch, k) => { const g = { ch, x, w: adv[k] }; x += adv[k]; return g; }) };
+}
+
+/** One letter at its place plus a pose: dx, dy, scale x and y from its baseline. The i is drawn as its stem only: the dot is ours. */
+function letter(ctx, k, p) {
+  const g = G.letters[k];
+  ctx.save();
+  ctx.translate(g.x + g.w / 2 + (p.dx || 0), G.base + (p.dy || 0));
+  ctx.scale(p.sx ?? 1, p.sy ?? 1);
+  ctx.fillStyle = PAPER; ctx.font = `${FONT}px "Archivo Black"`; ctx.textBaseline = 'alphabetic';
+  if (g.ch === 'i') { ctx.beginPath(); ctx.rect(-g.w, -G.xh - 4, g.w * 2, G.xh + 40); ctx.clip(); }
+  ctx.fillText(g.ch, -g.w / 2, 0);
+  ctx.restore();
+}
+
+/** The dot of the i, black, at its place plus a pose. */
+function dot(ctx, p) {
+  const g = G.letters[0];
+  ctx.save();
+  ctx.translate(g.x + g.w / 2 + G.stem.offset + (p.dx || 0), G.base - G.xh - G.r * 0.5 + (p.dy || 0));
+  ctx.scale(p.sx ?? 1, p.sy ?? 1);
+  ctx.beginPath(); ctx.arc(0, -G.r, G.r, 0, TAU); ctx.fillStyle = INK; ctx.fill();
+  ctx.restore();
+}
+
+const canvas = document.getElementById('c');
+canvas.width = W; canvas.height = H;
+const ctx = canvas.getContext('2d');
+
+function drawFrame(t) {
+  t = ((t % LOOP) + LOOP) % LOOP;
+  ctx.fillStyle = MAROON; ctx.fillRect(0, 0, W, H);
+  const shake = t >= 0.55 ? 9 * Math.exp(-(t - 0.55) * 16) * Math.sin((t - 0.55) * 95) : 0; // the dot's landing shakes the word
+  for (let k = 0; k < 4; k++) {
+    const land = 0.22 + 0.07 * k, fall = ramp(t, land - 0.16, land), out = 4.7 + 0.045 * k;
+    let dy = -900 * (1 - easeInCubic(fall)), sx = 1, sy = 1;
+    if (t < land) { sx = 0.86; sy = 1.22; } else { const s = spring(t - land); sx = 1 + 0.22 * s; sy = 1 - 0.3 * s; }
+    if (t >= out) { const e = easeInBack(ramp(t, out, out + 0.3)); dy += 1000 * e; sy *= 1 + 0.25 * e; sx *= 1 - 0.12 * e; }
+    letter(ctx, k, { dx: shake, dy, sx, sy });
+  }
+  const tl = 0.6, f = ramp(t, tl - 0.18, tl);
+  let ty = -900 * (1 - easeInCubic(f)), tsx = 1, tsy = 1;
+  if (t < tl) { tsx = 0.85; tsy = 1.2; } else { const s = spring(t - tl, 30, 12); tsx = 1 + 0.3 * s; tsy = 1 - 0.35 * s; }
+  if (t >= 4.65) ty += 1000 * easeInBack(ramp(t, 4.65, 4.95));
+  dot(ctx, { dx: shake, dy: ty, sx: tsx, sy: tsy });
+}
+
+window.renderFrame = (t) => { drawFrame(t); return canvas.toDataURL('image/png'); };
+document.fonts.load(`${FONT}px "Archivo Black"`).then(() => {
+  layout(ctx);
+  window.ready = true;
+  if (!navigator.webdriver) { const t0 = performance.now(); const tick = () => { drawFrame((performance.now() - t0) / 1000); requestAnimationFrame(tick); }; tick(); }
+});
+</script>
