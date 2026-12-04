@@ -35,8 +35,12 @@ BUDGET = 150 * 1024
 # The bold fallback, where a page sets the family heavy: the instance it's measured from, and the CSS weights it covers.
 # The punch line is DM Sans 600 at 32 px and up (optical size 40): without its own fallback the browser fakes a bold
 # Arial whose widths differ, the line re-wraps when DM Sans arrives, and the page shifts.
+# Archivo Black has one weight, so its bold fallback is a family of its own, "Archivo Black bold fallback" (no instance, no
+# weights), for the punch line's bold words: the line around them falls back to Arial Bold, and in Arial Regular they
+# would read lighter than it (spec 2026-12-04-idea-loop-design.md).
 FONTS = [
-    ('archivo-black.woff2', 'archivoblack', 'ArchivoBlack-Regular.ttf', None, 'OFL-ArchivoBlack.txt', 'Archivo Black', '400', 'sans', None),
+    ('archivo-black.woff2', 'archivoblack', 'ArchivoBlack-Regular.ttf', None, 'OFL-ArchivoBlack.txt', 'Archivo Black', '400', 'sans',
+     (None, None)),
     ('dm-sans.woff2', 'dmsans', 'DMSans[opsz,wght].ttf', {'wght': (400, 700)}, 'OFL-DMSans.txt', 'DM Sans', '400 700', 'sans',
      ({'wght': 600, 'opsz': 40}, '600 700')),
     ('jetbrains-mono.woff2', 'jetbrainsmono', 'JetBrainsMono[wght].ttf', {'wght': 400}, 'OFL-JetBrainsMono.txt', 'JetBrains Mono', '400', 'mono', None),
@@ -110,7 +114,8 @@ def fallback_face(css_family, font, kind, weight=None):
     pct = lambda v: f'{v / (upm * size_adjust) * 100:.2f}%'
     src = ','.join(f'local("{name}")' for name in fb['local'])
     w = f'font-weight:{weight};' if weight else ''
-    return (f'@font-face{{font-family:"{css_family} fallback";src:{src};{w}size-adjust:{size_adjust * 100:.2f}%;'
+    family = f'{css_family} bold fallback' if kind == 'sans-bold' and not weight else f'{css_family} fallback'  # see FONTS
+    return (f'@font-face{{font-family:"{family}";src:{src};{w}size-adjust:{size_adjust * 100:.2f}%;'
             f'ascent-override:{pct(hhea.ascent)};descent-override:{pct(abs(hhea.descent))};line-gap-override:{pct(hhea.lineGap)}}}')
 
 
@@ -131,7 +136,9 @@ def build(scratch):
     for out, family, name, limits, licence, css_family, weight, kind, bold in FONTS:
         bold_face = None
         if bold:  # measured from the full source, at the weight and optical size the page sets it
-            heavy = instancer.instantiateVariableFont(TTFont(fetch(family, name, scratch)), bold[0])
+            heavy = TTFont(fetch(family, name, scratch))
+            if bold[0]:
+                heavy = instancer.instantiateVariableFont(heavy, bold[0])
             bold_face = fallback_face(css_family, heavy, 'sans-bold', bold[1])
         font = TTFont(fetch(family, name, scratch))
         if limits:

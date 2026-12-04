@@ -76,6 +76,12 @@ test('fonts.css declares the three faces and their fallbacks', () => {
   for (const lic of ['OFL-ArchivoBlack.txt', 'OFL-DMSans.txt', 'OFL-JetBrainsMono.txt']) assert.ok(fs.existsSync(path.join(DIR, lic)), lic);
 });
 
+test('the punch line\'s bold words have their own fallback, Arial Bold: the line around them (DM Sans 600) falls back to Arial Bold too', () => {
+  const css = fs.readFileSync(path.join(DIR, 'fonts.css'), 'utf8');
+  // no weight descriptor: it matches the words at 400, Archivo Black's one weight
+  assert.match(css, /@font-face\{font-family:"Archivo Black bold fallback";src:local\("Arial Bold"\),local\("Arial-BoldMT"\),local\("Liberation Sans Bold"\),local\("Arimo Bold"\);size-adjust:[\d.]+%;ascent-override:[\d.]+%;descent-override:[\d.]+%;line-gap-override:[\d.]+%\}/);
+});
+
 test('the frame fonts never swap in late: font-display optional, so a page keeps its matched fallback instead of jumping (layout shift budget)', () => {
   const css = fs.readFileSync(path.join(DIR, 'fonts.css'), 'utf8');
   const faces = [...css.matchAll(/@font-face\{font-family:"(Archivo Black|DM Sans|JetBrains Mono)";[^}]*\}/g)];

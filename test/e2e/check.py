@@ -32,7 +32,8 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   nograin   ?nograin, for performance tests: no grain layer, no tile, no timer, on a frame page and a world; without it the
             grain is drawn and moves
   home      the homepage's loop: caption below the video, at 390 and 1440 px; the punch line's bold words in Archivo Black,
-            a world's (/work/ai-gallery/) in its own face; og:image is the loop's poster, /idea.jpg
+            a world's (/work/ai-gallery/) in its own face, and without the web fonts no lighter than the line; og:image is
+            the loop's poster, /idea.jpg
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
@@ -871,6 +872,24 @@ def home(r):
             r.fail('home', f'{path}: the punch line should have 2 bold words in Archivo Black: {fonts}')
         if not want and (not fonts or any('Archivo Black' in f for f in fonts)):
             r.fail('home', f'{path}: a world keeps its own face for the punch line\'s bold: {fonts}')
+    # without the web fonts (font-display optional, a slow first visit) the bold words fall back no lighter than the line
+    # around them: DM Sans 600 falls back to Arial Bold, so the words do too, never Arial Regular. Read from the renderer.
+    ctx, pg = r.page()
+    pg.route('**/*.woff2', lambda route: route.abort())
+    pg.goto(r.dist + '/', wait_until='load')
+    pg.wait_for_timeout(300)
+    cdp = ctx.new_cdp_session(pg)
+    cdp.send('DOM.enable')
+    cdp.send('CSS.enable')
+    doc = cdp.send('DOM.getDocument')['root']['nodeId']
+    used = sorted({f.get('postScriptName') or f['familyName']  # every face drawn in each sentence, its bold word included
+                   for node in cdp.send('DOM.querySelectorAll', {'nodeId': doc, 'selector': 'p.punch mark > span'})['nodeIds']
+                   for f in cdp.send('CSS.getPlatformFontsForNode', {'nodeId': node})['fonts']})
+    ctx.close()
+    if not used or any('Archivo' in n or 'DMSans' in n for n in used):
+        r.fail('home', f'/ without web fonts: expected only fallback faces in the punch line: {used}')
+    elif not all('Bold' in n or 'Black' in n for n in used):
+        r.fail('home', f'/ without web fonts: the punch line falls back to a regular face somewhere (its bold words?): {used}')
 
 
 def main(names):

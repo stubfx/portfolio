@@ -193,7 +193,8 @@ test('a caption below its media keeps the 12 px gap on top, none below', () => {
 
 test('on a frame page, bold words in the punch line are set in the display face (Luca, 2026-12-04: "how and why in bold", option 3); worlds keep their own', () => {
   const r = rule('html:not(.world) p.punch strong');
-  assert.match(r, /font-family:var\(--display\)/);
+  assert.match(r, /font-family:var\(--display-bold\)/); // the headline face, falling back to Arial Bold like the line around it
+  assert.match(css, /--display-bold:"Archivo Black","Archivo Black bold fallback",sans-serif;/);
   assert.match(r, /font-weight:400/);
   assert.match(r, /letter-spacing:-\.045em/);
   assert.equal(rules.filter((x) => /p\.punch strong/.test(x.sel) && !/html:not\(\.world\)/.test(x.sel)).length, 0);
