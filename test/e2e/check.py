@@ -37,6 +37,10 @@ which the real content doesn't have yet), serves both with build.mjs's server (R
   rows      timeline rows span the screen edge to edge, show no scrollbar, never scroll the page, keep long titles inside cards; arrows scroll
 
 Usage: uv run -q --with playwright==1.64.1 python test/e2e/check.py [name ...]   (no names: all but reference)
+
+Each check prints its time. The sweeps (overflow, nojs, words, punch, orphans, header) load page after page in one tab per
+viewport, warm, parked on a blank page when the run moves on; console and offsite share one cold-start pass over every
+page. A fresh context per page and waiting for network quiet took the whole run past 35 minutes (2026-12-04).
 """
 import shutil
 import subprocess
@@ -82,6 +86,9 @@ class Run:
         self.dist_pages = pages(dist_url, dist_dir)
         self.fix_pages = pages(fix_url, fix_dir)
         self.failures = []
+        self.tabs = {}
+        self._last = None
+        self._visits = None
 
     def fail(self, name, msg):
         self.failures.append(f'{name}: {msg}')
@@ -89,6 +96,47 @@ class Run:
     def page(self, w=1440, h=900, **ctx):
         context = self.browser.new_context(viewport={'width': w, 'height': h}, **ctx)
         return context, context.new_page()
+
+    def tab(self, w=1440, h=900, **opts):
+        """A tab kept for the whole run, one per viewport and options: a sweep loads page after page in it, with a warm cache.
+        A fresh context per page cost about 0.45 s to open over the tunnel, plus every file again."""
+        key = (w, h, tuple(sorted(opts.items())))
+        if key != self._last:
+            self.park()
+        if key not in self.tabs:
+            self.tabs[key] = self.page(w, h, **opts)
+        self._last = key
+        return self.tabs[key][1]
+
+    def park(self):
+        """Send the last tab used to a blank page: a page left open keeps its loops, grain and pencil running on the host,
+        and slowed what came after it about fourfold (orphans: 25 s alone, 97 s after the other sweeps)."""
+        if self._last:
+            self.tabs[self._last][1].goto('about:blank')
+            self._last = None
+
+    def load(self, pg, url):
+        """Load a page and wait for its fonts and two frames: the heading fix (heads.js) runs on fonts.ready."""
+        pg.goto(url, wait_until='load')
+        pg.evaluate('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))')
+
+    def visits(self):
+        """Every page once, from a cold start and scrolled to the end: its console errors and every URL it asked for.
+        console and offsite read the same pass."""
+        if self._visits is None:
+            self._visits = {}
+            for url in self.dist_pages + self.fix_pages:
+                ctx, pg = self.page()
+                errors, asked = [], []
+                pg.on('console', lambda m: m.type == 'error' and errors.append(m.text))
+                pg.on('pageerror', lambda e: errors.append(str(e)))
+                pg.on('request', lambda q: asked.append(q.url))
+                pg.goto(url, wait_until='networkidle')
+                self.scroll_through(pg)
+                pg.wait_for_timeout(300)
+                ctx.close()
+                self._visits[url] = (errors, asked)
+        return self._visits
 
     def scroll_through(self, pg):
         pg.evaluate("""async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
@@ -139,29 +187,15 @@ def reference(r):
 
 @check
 def console(r):
-    for url in r.dist_pages + r.fix_pages:
-        ctx, pg = r.page()
-        errors = []
-        pg.on('console', lambda m: m.type == 'error' and errors.append(m.text))
-        pg.on('pageerror', lambda e: errors.append(str(e)))
-        pg.goto(url, wait_until='networkidle')
-        r.scroll_through(pg)
-        pg.wait_for_timeout(300)
-        ctx.close()
+    for url, (errors, _) in r.visits().items():
         if errors:
             r.fail('console', f'{url}: {errors[:3]}')
 
 
 @check
 def offsite(r):
-    for url in r.dist_pages + r.fix_pages:
-        ctx, pg = r.page()
-        seen = []
-        pg.on('request', lambda q: q.url.startswith('http') and not q.url.startswith('http://127.0.0.1') and seen.append(q.url))
-        pg.goto(url, wait_until='networkidle')
-        r.scroll_through(pg)
-        pg.wait_for_timeout(300)
-        ctx.close()
+    for url, (_, asked) in r.visits().items():
+        seen = [q for q in asked if q.startswith('http') and not q.startswith('http://127.0.0.1')]
         if seen:
             r.fail('offsite', f'{url}: {seen[:3]}')
 
@@ -227,9 +261,9 @@ def loops(r):
 
 @check
 def nojs(r):
+    pg = r.tab(java_script_enabled=False)
     for url in r.dist_pages + r.fix_pages:
-        ctx, pg = r.page(java_script_enabled=False)
-        pg.goto(url, wait_until='networkidle')
+        pg.goto(url, wait_until='load')
         if not pg.locator('main h1').is_visible():
             r.fail('nojs', f'{url}: no visible H1')
         if not pg.locator('a.rawlink').is_visible():
@@ -240,7 +274,6 @@ def nojs(r):
         for vid in pg.locator('video').all():
             if vid.get_attribute('controls') is None or vid.get_attribute('autoplay') is not None:
                 r.fail('nojs', f'{url}: a video without controls or with autoplay')
-        ctx.close()
 
 
 @check
@@ -264,11 +297,10 @@ def cls(r):
 
 @check
 def overflow(r):
+    pg = r.tab(360, 740)
     for url in r.dist_pages + r.fix_pages:
-        ctx, pg = r.page(360, 740)
-        pg.goto(url, wait_until='networkidle')
+        r.load(pg, url)
         sw, iw = pg.evaluate('[document.documentElement.scrollWidth, innerWidth]')
-        ctx.close()
         if sw > iw:
             r.fail('overflow', f'{url}: {sw}px wide at {iw}px')
 
@@ -362,12 +394,10 @@ SPLIT_WORDS = r"""(() => {
 @check
 def words(r):
     for w in (360, 390, 768, 1024, 1280, 1440, 1920, 2560):
+        pg = r.tab(w, 900)
         for url in r.dist_pages:
-            ctx, pg = r.page(w, 900)
-            pg.goto(url, wait_until='networkidle')
-            pg.wait_for_timeout(150)
+            r.load(pg, url)
             split = pg.evaluate(SPLIT_WORDS)
-            ctx.close()
             if split:
                 r.fail('words', f'{url.replace(r.dist, "")} at {w}: {", ".join(split[:6])}')
 
@@ -399,34 +429,28 @@ def punch(r):
     # Luca: "make sure to not break the phrase in a weird way". The frame look's punch line breaks between its
     # sentences, and a sentence too long for one line wraps evenly (no orphan); the worlds set their own.
     urls = []
+    pg = r.tab()
     for url in r.dist_pages:
-        ctx, pg = r.page()
         pg.goto(url, wait_until='load')
         if pg.evaluate("!document.documentElement.classList.contains('world') && !!document.querySelector('p.punch')"):
             urls.append(url)
-        ctx.close()
     if not urls:
         r.fail('punch', 'no page in the frame look has a punch line to check')
     # the probe itself: a bold word starting a sentence mid-line is caught at any size. The headline face's box sits
     # 0.037 em higher than DM Sans's (3.4 px at the line's 92 px); planted at 140 px it's 6 px, past a fixed 4 px tolerance
-    ctx, pg = r.page(1920, 900)
-    pg.goto(r.dist + '/', wait_until='load')
-    pg.evaluate('document.fonts.ready.then(() => 0)')
+    pg = r.tab(1920, 900)
+    r.load(pg, r.dist + '/')
     pg.evaluate("""(() => { const m = document.querySelector('p.punch mark');
       m.innerHTML = 'No. <strong>Why</strong> not.'; m.style.fontSize = '140px'; })()""")
     pg.wait_for_timeout(100)
     planted = pg.evaluate(PUNCH_BREAKS)
-    ctx.close()
     if 'a sentence starts mid-line: Why' not in planted:
         r.fail('punch', f'the probe misses a bold word starting a sentence mid-line: {planted!r}')
     for w in (360, 390, 430, 600, 768, 1024, 1280, 1440, 1920, 2560):
+        pg = r.tab(w, 900)
         for url in urls:
-            ctx, pg = r.page(w, 900)
-            pg.goto(url, wait_until='load')
-            pg.evaluate('document.fonts.ready.then(() => 0)')
-            pg.wait_for_timeout(100)
+            r.load(pg, url)
             bad = pg.evaluate(PUNCH_BREAKS)
-            ctx.close()
             if bad:
                 r.fail('punch', f'{url.replace(r.dist, "")} at {w}: {bad}')
 
@@ -516,13 +540,10 @@ LONE_WORDS = """(() => {
 @check
 def orphans(r):
     for w in (360, 390, 768, 1024, 1440, 1920):
+        pg = r.tab(w, 900)
         for url in r.dist_pages:
-            ctx, pg = r.page(w, 900)
-            pg.goto(url, wait_until='load')
-            pg.evaluate('document.fonts.ready.then(() => 0)')
-            pg.wait_for_timeout(120)
+            r.load(pg, url)
             lone = pg.evaluate(LONE_WORDS)
-            ctx.close()
             if lone:
                 r.fail('orphans', f'{url.replace(r.dist, "")} at {w}: {len(lone)} lone last words: {", ".join(lone[:5])}')
 
@@ -722,23 +743,22 @@ HEADER_PROBE = """(() => {
 @check
 def header(r):
     for w in (390, 1440):  # the copy button never changes width when its label changes (Luca: "it should stay fixed")
-        ctx, pg = r.page(w, 900)
-        pg.goto(r.dist + '/', wait_until='networkidle')
+        pg = r.tab(w, 900)
+        r.load(pg, r.dist + '/')
         widths = pg.evaluate("(() => { const b = document.getElementById('copy'); return ['copy.md', 'copied', 'selected'].map((t) => { b.textContent = t; return Math.round(b.getBoundingClientRect().width * 10) / 10; }); })()")
-        ctx.close()
         if len(set(widths)) != 1:
             r.fail('header', f'{w}: the copy button changes width with its label: {widths}')
     # the doors never move from page to page, whatever the file path's length (Luca: "the menu should not move when the page changes")
     for w in (1440, 1024, 390):
         xs = {}
         note_pages = [u.replace(r.dist, '') for u in r.dist_pages if '/notes/' in u][:2]  # the notes page and a note, once there are notes
+        pg = r.tab(w, 900)
         for path in ('/', '/work/pieux-etablissements/', '/cv/', '/projects/', *note_pages):
-            ctx, pg = r.page(w, 900)
-            pg.goto(r.dist + path, wait_until='networkidle')
+            r.load(pg, r.dist + path)
             xs[path] = pg.evaluate("Math.round(document.querySelector('.bar .tabs').getBoundingClientRect().left)")
-            ctx.close()
         if len(set(xs.values())) != 1:
             r.fail('header', f'{w}: the doors move from page to page: {xs}')
+    r.park()
     ctx = r.browser.new_context(viewport={'width': 1440, 'height': 900})
     ctx.add_init_script("try { localStorage.setItem('theme', 'night') } catch (e) {}")
     pg = ctx.new_page()
@@ -909,10 +929,15 @@ def main(names):
         with sync_playwright() as p:
             browser = p.chromium.connect(f'ws://{h}:3333/', expose_network='<loopback>')
             r = Run(browser, dist_url, dist_dir, fix_url, fix_dir)
+            start = time.monotonic()
             for n in names:
-                before = len(r.failures)
+                before, t = len(r.failures), time.monotonic()
                 CHECKS[n](r)
-                print(f'{n}: ' + ('ok' if len(r.failures) == before else 'FAIL'))
+                r.park()
+                print(f'{n}: ' + ('ok' if len(r.failures) == before else 'FAIL') + f' ({time.monotonic() - t:.0f} s)', flush=True)
+            print(f'{len(names)} checks in {time.monotonic() - start:.0f} s', flush=True)
+            for ctx, _ in r.tabs.values():
+                ctx.close()
             browser.close()
     finally:
         dist.terminate()
