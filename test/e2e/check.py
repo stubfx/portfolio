@@ -376,9 +376,10 @@ PUNCH_BREAKS = """(() => { const m = document.querySelector('p.punch mark'); if 
   const words = []; const tw = document.createTreeWalker(m, NodeFilter.SHOW_TEXT); let n;
   while ((n = tw.nextNode())) { const re = /\\S+/g; let x; while ((x = re.exec(n.data))) {
     const r = document.createRange(); r.setStart(n, x.index); r.setEnd(n, x.index + x[0].length);
-    words.push({ t: x[0], y: r.getBoundingClientRect().top }); } }
+    const b = r.getBoundingClientRect(); words.push({ t: x[0], c: (b.top + b.bottom) / 2, h: b.height }); } }
+  // one line: centres within half a word's box (a face's box can sit higher than its neighbours', lines are a box apart)
   const lines = []; words.forEach((w, i) => { const l = lines.at(-1);
-    if (l && Math.abs(l.y - w.y) < 4) l.w.push(i); else lines.push({ y: w.y, w: [i] }); });
+    if (l && Math.abs(l.c - w.c) < Math.min(l.h, w.h) / 2) l.w.push(i); else lines.push({ c: w.c, h: w.h, w: [i] }); });
   const end = (i) => i < 0 || /[.?!]$/.test(words[i].t);
   const problems = [];
   for (const l of lines) {
@@ -405,6 +406,18 @@ def punch(r):
         ctx.close()
     if not urls:
         r.fail('punch', 'no page in the frame look has a punch line to check')
+    # the probe itself: a bold word starting a sentence mid-line is caught at any size. The headline face's box sits
+    # 0.037 em higher than DM Sans's (3.4 px at the line's 92 px); planted at 140 px it's 6 px, past a fixed 4 px tolerance
+    ctx, pg = r.page(1920, 900)
+    pg.goto(r.dist + '/', wait_until='load')
+    pg.evaluate('document.fonts.ready.then(() => 0)')
+    pg.evaluate("""(() => { const m = document.querySelector('p.punch mark');
+      m.innerHTML = 'No. <strong>Why</strong> not.'; m.style.fontSize = '140px'; })()""")
+    pg.wait_for_timeout(100)
+    planted = pg.evaluate(PUNCH_BREAKS)
+    ctx.close()
+    if 'a sentence starts mid-line: Why' not in planted:
+        r.fail('punch', f'the probe misses a bold word starting a sentence mid-line: {planted!r}')
     for w in (360, 390, 430, 600, 768, 1024, 1280, 1440, 1920, 2560):
         for url in urls:
             ctx, pg = r.page(w, 900)
